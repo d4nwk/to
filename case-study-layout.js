@@ -28,8 +28,11 @@
     scroll.addEventListener('scroll',sendGridPhase,{passive:true});
     sendGridPhase();
     window.addEventListener('message',event=>{
-      if(event.source===parent&&event.data?.type==='case-directory-state'){
+      if(event.source!==parent)return;
+      if(event.data?.type==='case-directory-state'){
         document.documentElement.classList.toggle('case-directory-open',event.data.expanded===true);
+      }else if(event.data?.type==='case-mobile-clearance'&&Number.isFinite(event.data.space)){
+        document.documentElement.style.setProperty('--case-end-clearance',event.data.space+'px');
       }
     });
     observeScrollIntent(document,()=>parent.postMessage({type:'case-scroll-intent'},'*'));
@@ -114,12 +117,17 @@
     nav.append(back,directory);
     const stage=view.querySelector('.case-mobile-stage');
     frame.title=shell.querySelector('main').getAttribute('aria-label');
-    const url=new URL(location.href);
+    const url=new URL(window.portfolioCaseRoutes.currentDocument);
+    url.search=location.search;
+    url.hash=location.hash;
     url.searchParams.set('case-canvas','');
     frame.src=url.href;
     frame.style.width=canvasWidth+'px';
+    let endClearance=0;
+    const sendClearance=()=>frame.contentWindow.postMessage({type:'case-mobile-clearance',space:endClearance},'*');
     frame.addEventListener('load',()=>{
       frame.contentWindow.postMessage({type:'portfolio-case-preload'},'*');
+      sendClearance();
     },{once:true});
     stage.append(frame);
     document.body.append(view);
@@ -141,13 +149,16 @@
       }
     });
     new ResizeObserver(([entry])=>{
-      const {width,height}=entry.contentRect;
+      const {width}=entry.contentRect;
+      const height=stage.clientHeight;
       if(!width||!height)return;
       const scale=width/mobileCropWidth;
+      endClearance=Math.max(0,height-entry.contentRect.height)/scale;
       frame.style.height=(height/scale)+'px';
       frame.style.left=(-mobileCropLeft*scale)+'px';
       frame.style.setProperty('--case-mobile-scale',scale);
       view.style.setProperty('--case-grid-scale',scale);
+      sendClearance();
     }).observe(stage);
     return view;
   }

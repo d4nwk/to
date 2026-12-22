@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e9efeb">
 <meta name="description" content="Dan Stollenwerk — Product designer, San Francisco. Making complex information easier to understand.">
 <title>Dan Stollenwerk — Product Designer</title>
+<script src="./case-routes.js" data-portfolio></script>
 <link rel="preload" as="image" href="./assets/website/phone.png">
 <link rel="preload" as="image" href="./assets/general/hero.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,15 +15,17 @@
 <link rel="stylesheet" href="./shared.css">
 <script src="./case-glyph-transition.js"></script>
 <script src="./case-study-layout.js"></script>
-<link rel="icon" href="data:,">
+<link rel="icon" href="./favicon.ico">
 <style>
-html.portfolio-dev-restoring :is(#stage,.portfolio-case-shell,#glyph-transition){visibility:hidden!important}
+html.portfolio-dev-restoring :is(#stage,.portfolio-case-shell,#glyph-transition),
+html.case-route-loading #stage{visibility:hidden!important}
 </style>
 <script>
 window.setPortfolioBackgroundInert=inert=>{
  document.getElementById('stage').toggleAttribute('data-case-open',inert);
  document.querySelectorAll('#stage > .site-header,#stage > main > .scene,#stage > .bottom')
   .forEach(element=>{element.inert=inert});
+ window.syncPortfolioThemeColor?.();
 };
 window.warmPortfolioCase=(scene,button,prepare)=>{
  let timer;
@@ -93,7 +96,7 @@ window.loadPortfolioCaseFrame=(frame,url)=>new Promise((resolve,reject)=>{
   <a class="wordmark" id="logo" href="#" aria-label="Dan Stollenwerk, hover to reveal dans.to"><span class="brand-dan">DAN</span><span class="brand-s">S</span><span class="brand-period" aria-hidden="true">.</span><span class="brand-to">TO</span><span class="brand-tail">LLENWERK</span></a>
   <span class="location"><span class="location-label" id="location-label">SAN FRANCISCO</span><img id="location-icon" class="location-icon" width="14" height="14" alt="" aria-hidden="true"></span>
  </div>
- <nav class="site-nav" aria-label="Primary navigation"><button id="work-nav" type="button">WORK</button><button id="about-nav" type="button">ABOUT</button><a id="resume-nav" href="./assets/general/Dan%20Stollenwerk%20Re%CC%81sume%CC%81.pdf" target="_blank" rel="noopener" aria-label="Open résumé PDF in a new tab">RÉSUMÉ</a><div class="contact-wrap" id="contact-wrap">
+ <nav class="site-nav" aria-label="Primary navigation"><button id="work-nav" type="button">WORK</button><button id="about-nav" type="button">ABOUT</button><a id="resume-nav" href="./assets/general/Dan%20Stollenwerk.pdf" target="_blank" rel="noopener" aria-label="Open résumé PDF in a new tab">RÉSUMÉ</a><div class="contact-wrap" id="contact-wrap">
     <button class="contact-trigger" id="contact-trigger" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="contact-menu">CONTACT</button>
     <div class="contact-menu" id="contact-menu" aria-label="Contact details">
       <a class="contact-option" href="mailto:dan@dans.to">dan@dans.to</a>
@@ -113,7 +116,7 @@ window.loadPortfolioCaseFrame=(frame,url)=>new Promise((resolve,reject)=>{
     <div class="project-topline"><div class="project-count" role="group" aria-label="Project 1 of 4"><span class="project-step project-step-static"><span>01</span></span><span class="count-slash" aria-hidden="true">/</span><button class="project-step project-step-next" type="button" data-step="2" aria-label="Next project: Custom dashboards"><span>04</span><span class="count-chevron" aria-hidden="true">›</span></button></div></div>
     <h2 class="project-name">I’m building a mobile app that helps people learn languages through everyday reading.</h2>
     <p class="project-description">Founded and independently designed a native iOS app that connects multilingual articles with contextual vocabulary learning, pronunciation practice, and personalized review.</p>
-    <a class="cta project-cta project-cta--open" id="open-rtcl-case-study" href="./case-studies/rtcl.html" aria-haspopup="dialog" aria-controls="rtcl-case-shell">VIEW PROJECT ›</a>
+    <a class="cta project-cta project-cta--open" id="open-rtcl-case-study" href="./rtcl/" aria-haspopup="dialog" aria-controls="rtcl-case-shell">VIEW PROJECT ›</a>
     <div class="project-visual project-visual--phone" aria-hidden="true">
       <div class="mockup-frame mockup-frame--phone">
         <div class="mockup-slot"></div>
@@ -129,7 +132,7 @@ window.loadPortfolioCaseFrame=(frame,url)=>new Promise((resolve,reject)=>{
     <div class="project-topline"><div class="project-count" role="group" aria-label="Project 2 of 4"><button class="project-step project-step-prev" type="button" data-step="1" aria-label="Previous project: rtcl"><span class="count-chevron" aria-hidden="true">‹</span><span>02</span></button><span class="count-slash" aria-hidden="true">/</span><button class="project-step project-step-next" type="button" data-step="3" aria-label="Next project: Curate"><span>04</span><span class="count-chevron" aria-hidden="true">›</span></button></div></div>
     <h2 class="project-name">I designed a university analytics platform for building, comparing, and sharing reports.</h2>
     <p class="project-description">Led end-to-end product design across the dashboard builder, component library, historical analysis interface, and sharing workflows.</p>
-    <a class="cta project-cta project-cta--open" id="open-dashboards-case-study" href="./case-studies/dashboards.html" aria-haspopup="dialog" aria-controls="customDashboards-case-shell">VIEW PROJECT ›</a>
+    <a class="cta project-cta project-cta--open" id="open-dashboards-case-study" href="./dashboards/" aria-haspopup="dialog" aria-controls="customDashboards-case-shell">VIEW PROJECT ›</a>
     <div class="project-visual project-visual--escentral project-visual--dashboard" aria-hidden="true">
       <div class="mockup-frame mockup-frame--escentral escentral-device-pair">
         <img class="project-mockup escentral-device-laptop" width="2048" height="1212" data-asset="laptop" alt="Custom dashboards on a MacBook">
@@ -140,7 +143,7 @@ window.loadPortfolioCaseFrame=(frame,url)=>new Promise((resolve,reject)=>{
     <div class="project-topline"><div class="project-count" role="group" aria-label="Project 3 of 4"><button class="project-step project-step-prev" type="button" data-step="2" aria-label="Previous project: Custom dashboards"><span class="count-chevron" aria-hidden="true">‹</span><span>03</span></button><span class="count-slash" aria-hidden="true">/</span><button class="project-step project-step-next" type="button" data-step="4" aria-label="Next project: Website redesign"><span>04</span><span class="count-chevron" aria-hidden="true">›</span></button></div></div>
     <h2 class="project-name">I designed a curriculum management platform to simplify data collection and approval workflows.</h2>
     <p class="project-description">Led UX/UI design across adaptive forms, contextual validation, and intuitive review tools.</p>
-    <a class="cta project-cta project-cta--open" id="open-curate-case-study" href="./case-studies/curate.html" aria-haspopup="dialog" aria-controls="curate-case-shell">VIEW PROJECT ›</a>
+    <a class="cta project-cta project-cta--open" id="open-curate-case-study" href="./curate/" aria-haspopup="dialog" aria-controls="curate-case-shell">VIEW PROJECT ›</a>
     <div class="project-visual project-visual--escentral project-visual--dashboard" aria-hidden="true">
       <div class="mockup-frame mockup-frame--escentral escentral-device-pair">
         <img class="project-mockup escentral-device-laptop" width="5312" height="3123" data-asset="curate" alt="">
@@ -151,7 +154,7 @@ window.loadPortfolioCaseFrame=(frame,url)=>new Promise((resolve,reject)=>{
     <div class="project-topline"><div class="project-count" role="group" aria-label="Project 4 of 4"><button class="project-step project-step-prev" type="button" data-step="3" aria-label="Previous project: Curate"><span class="count-chevron" aria-hidden="true">‹</span><span>04</span></button><span class="count-slash" aria-hidden="true">/</span><span class="project-step project-step-static"><span>04</span></span></div></div>
     <h2 class="project-name">I redesigned a company’s website to clarify its market positioning and strengthen its brand identity.</h2>
     <p class="project-description">Reworked the site’s information architecture, navigation, and visual hierarchy to help prospective university clients better understand Escentral’s services.</p>
-    <button class="cta project-cta project-cta--open" id="open-escentral-case-study" type="button" aria-haspopup="dialog" aria-controls="case-study-shell">VIEW PROJECT ›</button>
+    <a class="cta project-cta project-cta--open" id="open-escentral-case-study" href="./website/" aria-haspopup="dialog" aria-controls="case-study-shell">VIEW PROJECT ›</a>
     <div class="project-visual project-visual--escentral" aria-hidden="true">
       <div class="mockup-frame mockup-frame--escentral escentral-device-pair">
         <img class="project-mockup escentral-device-laptop" width="2048" height="1284" data-asset="website" alt="">
@@ -165,7 +168,7 @@ window.loadPortfolioCaseFrame=(frame,url)=>new Promise((resolve,reject)=>{
     <h2 class="about-heading"><span class="about-heading-art" role="img" aria-label="Nice to meet you."></span></h2>
     <p class="about-copy">I’m Dan, a product designer with a background in mathematics, philosophy, and data analytics. I began my career designing analytical tools for universities, where I discovered that I was more interested in how people interacted with interfaces than in the analysis itself.</p>
     <p class="about-copy">My technical background gives me a particular affinity for complex systems, and I enjoy making them easier to navigate and understand. I approach design with a balance of analytical thinking, creativity, and curiosity.</p>
-    <p class="about-copy">Beyond design, though often influencing it, I’m fascinated by languages. Having achieved TOPIK Level 6, the highest level of Korean proficiency, I’m now dabbling in Mandarin and Japanese. This passion inspired me to build <a id="about-rtcl-link" href="./case-studies/rtcl.html" aria-haspopup="dialog" aria-controls="rtcl-case-shell" style="text-decoration: underline; text-decoration-thickness: 1.25px; text-underline-offset: 3px;">rtcl</a>, bringing together my interests in language, technology, and lifelong learning.</p>
+    <p class="about-copy">Beyond design, though often influencing it, I’m fascinated by languages. Having achieved TOPIK Level 6, the highest level of Korean proficiency, I’m now dabbling in Mandarin and Japanese. This passion inspired me to build <a id="about-rtcl-link" href="./rtcl/" aria-haspopup="dialog" aria-controls="rtcl-case-shell" style="text-decoration: underline; text-decoration-thickness: 1.25px; text-underline-offset: 3px;">rtcl</a>, bringing together my interests in language, technology, and lifelong learning.</p>
     <a class="cta about-cta" href="mailto:dan@dans.to">GET IN TOUCH ›</a>
   </div>
 </section>
@@ -184,9 +187,9 @@ window.loadPortfolioCaseFrame=(frame,url)=>new Promise((resolve,reject)=>{
   <div class="case-study-topbar">
     <button class="case-back" id="case-study-back" type="button"><span class="case-back-chevron" aria-hidden="true">‹</span><span>BACK</span></button>
     <div class="case-header-links case-directory" role="navigation" aria-label="Case studies">
-      <a href="./case-studies/rtcl.html" data-case-destination="1" class="case-directory-previous"><span class="case-directory-chevron" aria-hidden="true">‹</span><span class="case-directory-label">LANGUAGE LEARNING APPLICATION</span></a>
-      <a href="./case-studies/dashboards.html" data-case-destination="2" class="case-directory-previous"><span class="case-directory-chevron" aria-hidden="true">‹</span><span class="case-directory-label">UNIVERSITY ANALYTICS PLATFORM</span></a>
-      <a href="./case-studies/curate.html" data-case-destination="3" class="case-directory-previous"><span class="case-directory-chevron" aria-hidden="true">‹</span><span class="case-directory-label">CURRICULUM MANAGEMENT SYSTEM</span></a>
+      <a href="./rtcl/" data-case-destination="1" class="case-directory-previous"><span class="case-directory-chevron" aria-hidden="true">‹</span><span class="case-directory-label">LANGUAGE LEARNING APPLICATION</span></a>
+      <a href="./dashboards/" data-case-destination="2" class="case-directory-previous"><span class="case-directory-chevron" aria-hidden="true">‹</span><span class="case-directory-label">UNIVERSITY ANALYTICS PLATFORM</span></a>
+      <a href="./curate/" data-case-destination="3" class="case-directory-previous"><span class="case-directory-chevron" aria-hidden="true">‹</span><span class="case-directory-label">CURRICULUM MANAGEMENT SYSTEM</span></a>
       <span aria-current="page"><span class="case-directory-label">CORPORATE MARKETING WEBSITE</span></span>
     </div>
   </div>
@@ -218,8 +221,8 @@ const landRegions=[[178.6,180.0,-17.01,-16.07,[[180.0,-16.07],[180.0,-16.56],[17
 const usRegions=[[-124.69,-66.96,25.08,49.39,[[-122.84,49.0],[-95.16,49.0],[-95.16,49.38],[-94.82,49.39],[-94.64,48.84],[-94.33,48.67],[-91.64,48.14],[-90.83,48.27],[-89.27,48.02],[-88.38,48.3],[-84.88,46.9],[-84.6,46.44],[-84.14,46.51],[-83.89,46.12],[-83.47,45.99],[-83.59,45.82],[-82.55,45.35],[-82.14,43.57],[-83.12,42.08],[-82.69,41.68],[-78.94,42.86],[-79.17,43.47],[-78.72,43.63],[-76.82,43.63],[-76.5,44.02],[-74.87,45.0],[-71.51,45.01],[-71.41,45.25],[-70.66,45.46],[-70.0,46.69],[-69.24,47.45],[-68.91,47.19],[-68.23,47.35],[-67.79,47.07],[-67.79,45.7],[-66.96,44.81],[-70.12,43.68],[-70.81,42.87],[-70.82,42.33],[-70.49,41.81],[-70.08,41.78],[-70.19,42.15],[-69.88,41.92],[-69.97,41.64],[-72.88,41.22],[-73.71,40.93],[-72.24,41.12],[-71.94,40.93],[-73.34,40.63],[-73.98,40.63],[-73.95,40.75],[-74.26,40.47],[-73.96,40.43],[-74.18,39.71],[-74.91,38.94],[-74.98,39.2],[-75.53,39.5],[-75.07,38.78],[-75.06,38.4],[-75.94,37.22],[-75.72,37.94],[-76.23,38.32],[-76.35,39.15],[-76.54,38.72],[-76.33,38.08],[-76.99,38.24],[-76.3,37.92],[-76.26,36.97],[-75.97,36.9],[-75.73,35.55],[-76.36,34.81],[-77.4,34.51],[-78.05,33.93],[-78.55,33.86],[-79.06,33.49],[-79.2,33.16],[-80.3,32.51],[-81.34,31.44],[-81.49,30.73],[-81.31,30.04],[-80.54,28.47],[-80.06,26.88],[-80.13,25.82],[-80.38,25.21],[-80.68,25.08],[-81.17,25.2],[-81.33,25.64],[-81.71,25.87],[-82.86,27.89],[-82.65,28.55],[-83.71,29.94],[-84.1,30.09],[-85.11,29.64],[-86.4,30.4],[-88.42,30.38],[-89.59,30.16],[-89.22,29.29],[-89.41,29.16],[-89.78,29.31],[-90.15,29.12],[-90.88,29.15],[-91.63,29.68],[-92.5,29.55],[-93.23,29.78],[-94.69,29.48],[-97.14,27.83],[-97.37,27.38],[-97.38,26.69],[-97.14,25.87],[-97.53,25.84],[-99.02,26.37],[-99.52,27.54],[-100.96,29.38],[-101.66,29.78],[-102.48,29.76],[-103.11,28.97],[-103.94,29.27],[-104.46,29.57],[-105.04,30.64],[-106.51,31.75],[-108.24,31.75],[-108.24,31.34],[-111.02,31.33],[-114.81,32.53],[-114.72,32.72],[-117.13,32.54],[-117.3,33.05],[-117.94,33.62],[-118.41,33.74],[-118.52,34.03],[-120.62,34.61],[-120.74,35.16],[-121.71,36.16],[-122.55,37.55],[-122.51,37.78],[-123.73,38.95],[-123.87,39.77],[-124.4,40.31],[-124.18,41.14],[-124.21,42.0],[-124.53,42.77],[-124.14,43.71],[-123.9,45.52],[-124.08,46.86],[-124.69,48.18],[-124.57,48.38],[-123.12,48.04],[-122.59,47.1],[-122.34,47.36],[-122.84,49.0]]],[-156.07,-154.81,18.92,20.27,[[-155.86,20.27],[-154.81,19.51],[-155.69,18.92],[-155.94,19.06],[-156.07,19.7],[-155.86,20.27]]],[-156.71,-156.0,20.57,21.01,[[-156.0,20.76],[-156.41,20.57],[-156.71,20.93],[-156.61,21.01],[-156.0,20.76]]],[-157.33,-156.79,21.07,21.22,[[-157.25,21.22],[-156.79,21.07],[-157.33,21.1],[-157.25,21.22]]],[-158.29,-157.65,21.26,21.72,[[-158.03,21.72],[-157.65,21.32],[-157.71,21.26],[-158.13,21.31],[-158.29,21.58],[-158.03,21.72]]],[-159.8,-159.37,21.88,22.24,[[-159.37,22.21],[-159.46,21.88],[-159.8,22.07],[-159.6,22.24],[-159.37,22.21]]],[-167.46,-165.58,59.75,60.38,[[-166.47,60.38],[-165.67,60.29],[-165.58,59.91],[-166.19,59.75],[-167.46,60.21],[-166.47,60.38]]],[-154.67,-152.14,56.73,57.97,[[-153.23,57.97],[-152.56,57.9],[-152.14,57.59],[-154.01,56.73],[-154.52,56.99],[-154.67,57.46],[-153.23,57.97]]],[-168.11,-129.98,54.4,71.36,[[-140.99,69.71],[-141.0,60.31],[-140.01,60.28],[-139.04,60.0],[-137.45,58.91],[-135.48,59.79],[-134.95,59.27],[-133.36,58.41],[-131.71,56.55],[-130.01,55.92],[-129.98,55.29],[-130.54,54.8],[-131.97,55.5],[-132.25,56.37],[-133.54,57.18],[-134.08,58.12],[-136.63,58.21],[-137.8,58.5],[-139.87,59.54],[-142.57,60.08],[-143.96,60.0],[-147.11,60.88],[-148.22,60.67],[-148.02,59.98],[-151.72,59.16],[-151.86,59.74],[-151.41,60.73],[-150.35,61.03],[-150.62,61.28],[-151.9,60.73],[-152.58,60.06],[-154.02,59.35],[-153.29,58.86],[-154.23,58.15],[-156.31,57.42],[-156.56,56.98],[-158.12,56.46],[-158.43,55.99],[-159.6,55.57],[-160.29,55.64],[-163.07,54.69],[-164.79,54.4],[-164.94,54.57],[-161.8,55.89],[-160.56,56.01],[-160.07,56.42],[-158.68,57.02],[-157.72,57.57],[-157.55,58.33],[-157.04,58.92],[-158.19,58.62],[-158.52,58.79],[-159.06,58.42],[-159.71,58.93],[-159.98,58.57],[-160.36,59.07],[-161.36,58.67],[-161.97,58.67],[-162.05,59.27],[-161.87,59.63],[-162.52,59.99],[-163.82,59.8],[-165.35,60.51],[-165.35,61.07],[-166.12,61.5],[-165.73,62.07],[-164.92,62.63],[-164.56,63.15],[-163.07,63.06],[-162.26,63.54],[-161.53,63.46],[-160.77,63.77],[-160.96,64.22],[-161.52,64.4],[-160.78,64.79],[-162.45,64.56],[-162.76,64.34],[-163.55,64.56],[-164.96,64.45],[-166.43,64.69],[-166.85,65.09],[-168.11,65.67],[-164.47,66.58],[-163.65,66.58],[-163.79,66.08],[-161.68,66.12],[-162.49,66.74],[-163.72,67.12],[-165.39,68.04],[-166.76,68.36],[-166.2,68.88],[-164.43,68.92],[-163.17,69.37],[-162.93,69.86],[-161.91,70.33],[-159.04,70.89],[-158.12,70.82],[-156.58,71.36],[-155.07,71.15],[-154.34,70.7],[-153.9,70.89],[-152.21,70.83],[-152.27,70.6],[-150.74,70.43],[-149.72,70.53],[-144.92,69.99],[-143.59,70.15],[-140.99,69.71]]],[-171.79,-168.69,62.98,63.78,[[-171.73,63.78],[-171.11,63.59],[-170.49,63.69],[-168.69,63.3],[-169.53,62.98],[-170.67,63.38],[-171.55,63.32],[-171.79,63.41],[-171.73,63.78]]]];
 const rad=Math.PI/180, sf={lon:-122.4194,lat:37.7749};
 let sfCellIndex=-1;
-let W=0,H=0,cell=19,cols=0,rows=0,dpr=1,grid=[],active=0,previous=0,globeStatic=null,visualSlot=null,dark=0,last=0,queued=false;
-let sceneHeight=0,maskFrame=0,sceneChanged=false,wash;
+let W=0,H=0,artH=0,cell=19,cols=0,rows=0,dpr=1,grid=[],active=0,previous=0,globeStatic=null,visualSlot=null,dark=0,last=0,queued=false;
+let sceneHeight=0,maskFrame=0,sceneChanged=false,wash,mobileGlobe;
 const portraitSlot=document.querySelector('.about-portrait-slot');
 const portraitImage=new Image();
 let portraitStatic=null,portraitStacked=false;
@@ -267,6 +270,10 @@ const revealDelay=350,revealDuration=2350;
 function clamp(x){return Math.max(0,Math.min(1,x))}function smooth(x){x=clamp(x);return x*x*(3-2*x)}
 function hash(n){n=(n^61)^(n>>>16);n=Math.imul(n,9);n=n^(n>>>4);n=Math.imul(n,0x27d4eb2d);return((n^(n>>>15))>>>0)/4294967296}
 function getGeom(type){
+ if(W<=1000&&mobileGlobe){
+   const {radius,bottom}=mobileGlobe;
+   return {cx:W*.5/cell-1,cy:(bottom-radius)/cell,r:radius/cell,size:radius/cell};
+ }
  const phone=W<621,stacked=W>=621&&W<=1240;
  const cx=phone?.52:stacked?.51:.765;
  // Stacked desktop: share a single globe radius with the responsive hero layout.
@@ -285,15 +292,27 @@ function getGeom(type){
  return {cx:cx*W/cell-1,cy:cy*H/cell,size:size/cell,r:r/cell};
 }
 function wideGlobeRadius(){return Math.min(W*.253,H*.37,355)}
+function mobileHeaderInk(){
+ const range=document.createRange();
+ const labels=stage.querySelectorAll('.wordmark span,.location-label,.site-nav > button,.site-nav > a,.contact-trigger');
+ return [...labels].flatMap(label=>{
+   range.selectNodeContents(label);
+   return [...range.getClientRects()];
+ });
+}
 function updatePortraitMask(){
  if(!cols||!portraitImage.naturalWidth)return;
  const slot=portraitSlot.getBoundingClientRect();
  portraitStacked=portraitSlot.getClientRects().length>0;
- const height=portraitStacked?Math.min(slot.height,getGeom().r*cell*2):wideGlobeRadius()*2;
+ const mobilePortrait=W<=1000&&portraitStacked;
+ const height=mobilePortrait?Math.min(W*.92,H*.5,Math.max(H*.38,slot.bottom)):
+   portraitStacked?Math.min(slot.height,getGeom().r*cell*2):wideGlobeRadius()*2;
  if(height<=0){portraitStatic=null;return}
  const width=height*portraitImage.naturalWidth/portraitImage.naturalHeight;
  const center=portraitStacked?slot.left+slot.width/2:W*.235+cell;
- const top=portraitStacked?slot.top+(slot.height-height)/2:H*.525-height/2;
+ const top=mobilePortrait?Math.max(0,slot.bottom-height+cell):
+   portraitStacked?slot.top+(slot.height-height)/2:H*.525-height/2;
+ const ink=W<=1000?mobileHeaderInk():[];
  const sample=document.createElement('canvas');
  sample.width=cols;sample.height=rows;
  const pen=sample.getContext('2d');
@@ -310,9 +329,18 @@ function updatePortraitMask(){
    const side=Math.abs((g.col+.51)*cell-center)/(width/2);
    const fade=(1-smooth((y-.76)/.25))*(1-smooth((y-.68)/.20)*smooth((side-.71)/.33));
    const tone=.04+.95*smooth((207-pixels[i*4])/151);
-   if(g.seed<coverage*fade*1.55)return tone*coverage*fade;
+   let legibility=1;
+   if(ink.length){
+     const x=(g.col+.51)*cell,y=(g.row+.54)*cell;
+     for(const bounds of ink){
+       const dx=Math.max(bounds.left-x,0,x-bounds.right);
+       const dy=Math.max(bounds.top-y,0,y-bounds.bottom);
+       legibility=Math.min(legibility,.22+.78*smooth(Math.hypot(dx,dy)/(cell*2)));
+     }
+   }
+   if(g.seed<coverage*fade*1.55)return tone*coverage*fade*legibility;
    // Sparse cells continue past the silhouette and break up the shoulders.
-   return g.random<near*.65?(.12+.15*g.seed)*near*fade:0;
+   return g.random<near*.65?(.12+.15*g.seed)*near*fade*legibility:0;
  });
 }
 function pointInPolygon(lon,lat,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let A=poly[i],B=poly[j];if((A[1]>lat)!==(B[1]>lat) && lon < (B[0]-A[0])*(lat-A[1])/(B[1]-A[1])+A[0])inside=!inside}return inside}
@@ -464,45 +492,75 @@ function refreshMockupDissolve(){
  refreshVisualSlot();
 }
 
-function layoutEscentralStacked(){
- layoutLaptopStacked(document.getElementById('scene-4'));
+function fitMobilePreview(scene,footer,wide){
+ const visual=scene.querySelector('.project-visual');
+ const phone=visual.classList.contains('project-visual--phone');
+ const ratio=phone?2040/980:1284/2048;
+ const column=wide?(scene.clientWidth-24)*.9/1.9:scene.clientWidth;
+ const desired=phone?Math.min(122,Math.max(78,W*.26),column/2.8):Math.min(435,column*.96);
+ const available=footer-visual.getBoundingClientRect().top-14;
+ const width=Math.max(1,Math.min(desired,available/ratio));
+ visual.style.setProperty('--mobile-device-width',width.toFixed(2)+'px');
 }
+function layoutMobileComposition(){
+ if(W>1000){
+  stage.classList.remove('mobile-compact','mobile-preview-wide');
+  return;
+ }
+ const compact=H<650;
+ const wide=W>=621&&H<550;
+ stage.classList.toggle('mobile-compact',compact);
+ stage.classList.toggle('mobile-preview-wide',wide);
+ const navigation=stage.querySelector('.site-nav');
+ const header=stage.querySelector('.site-header');
+ const navBottom=Math.max(navigation.getBoundingClientRect().bottom,header.querySelector('.identity').getBoundingClientRect().bottom);
+ const top=Math.round(navBottom+(compact?7:12));
+ stage.style.setProperty('--mobile-content-top',top+'px');
+ const footer=stage.querySelector('.bottom').getBoundingClientRect().top;
 
-function layoutDashboardStacked(){
- for(const id of ['scene-2','scene-3'])layoutLaptopStacked(document.getElementById(id));
+ for(const scene of scenes.slice(1,5))fitMobilePreview(scene,footer,wide);
+
+ const copyEnd=stage.querySelector('.hero .cta').getBoundingClientRect().bottom;
+ const globeBottom=footer-12;
+ const radius=Math.max(22,Math.min(W*.44,350,(globeBottom-copyEnd-12)/2));
+ mobileGlobe={radius,bottom:globeBottom};
 }
-function layoutLaptopStacked(scene){
- const visual=scene?.querySelector('.project-visual--escentral');
- if(!visual)return;
- if(W>1000){scene.style.removeProperty('top');scene.style.removeProperty('--escentral-stacked-phone');return;}
- const mobile=W<=620;
- const navigation=document.querySelector('.site-nav');
- const navBottom=navigation?.getBoundingClientRect().bottom||100;
- const targetTop=Math.round(Math.max(navBottom+(mobile?28:45),Math.min(H*(mobile?.16:.16),mobile?235:220)));
- scene.style.top=targetTop+'px';
- visual.style.removeProperty('--mobile-mockup-gap');
- // Measure the actual text (including the number of wrapped lines), rather
- // than applying a fixed top offset for all screen heights/aspect ratios.
- const visualTop=visual.getBoundingClientRect().top-scene.getBoundingClientRect().top+targetTop;
- const horizontalLimit=(W-(mobile?26:63))/4.364102564102564;
- const verticalLimit=(H-visualTop-(mobile?62:70))/2.742;
- const phone=Math.max(mobile?52:60,Math.min(horizontalLimit,verticalLimit));
- scene.style.setProperty('--escentral-stacked-phone',phone.toFixed(2)+'px');
- const description=scene.querySelector('.project-description').getBoundingClientRect();
- const cta=scene.querySelector('.project-cta').getBoundingClientRect();
- const margin=parseFloat(getComputedStyle(visual).marginTop);
- const lineGap=visual.getBoundingClientRect().top-cta.bottom-margin;
- visual.style.setProperty('--mobile-mockup-gap',Math.max(0,cta.top-description.bottom-lineGap+cell)+'px');
+function updateMobileArtwork(){
+ layoutMobileComposition();
+ globeStatic=globeMask();
+ sfCellIndex=getSFCellIndex();
+ updatePortraitMask();
+ refreshVisualSlot();
+ sceneChanged=true;
 }
 function resize(force=false){
- const width=innerWidth,height=innerHeight,ratio=Math.min(devicePixelRatio||1,2);
- sceneHeight=scrollTrack.getBoundingClientRect().height/6.5||height;
- if(!force&&width===W&&height===H&&ratio===dpr)return;
- if(width!==W||height!==H)glyphFade=null;
- W=width;H=height;dpr=ratio;cell=W<620?12.4:W<900?15:14.5;cols=Math.ceil(W/cell);rows=Math.ceil(H/cell);document.documentElement.style.setProperty('--cell',cell+'px');const canvasWidth=Math.round(W*dpr),canvasHeight=Math.round(H*dpr);if(canvas.width!==canvasWidth||canvas.height!==canvasHeight){canvas.width=canvasWidth;canvas.height=canvasHeight}ctx.setTransform(dpr,0,0,dpr,0,0);
+ const width=innerWidth,ratio=Math.min(devicePixelRatio||1,2);
+ const mobile=width<=1000;
+ sceneHeight=scrollTrack.getBoundingClientRect().height/6.5||innerHeight;
+ const height=mobile?sceneHeight:innerHeight;
+ const artworkHeight=mobile?stage.clientHeight:height;
+ const geometryChanged=width!==W||height!==H||artworkHeight!==artH||ratio!==dpr;
+ if(!force&&!geometryChanged)return false;
+ if(geometryChanged){
+  glyphFade=null;
+  clearMacbookBacking();
+ }
+ W=width;H=height;artH=artworkHeight;dpr=ratio;
+ cell=window.portfolioGlyphCellSize(W);
+ cols=Math.ceil(W/cell);rows=Math.ceil(artH/cell);
+ document.documentElement.style.setProperty('--cell',cell+'px');
+ const canvasWidth=Math.round(W*dpr),canvasHeight=Math.round(artH*dpr);
+ if(canvas.width!==canvasWidth||canvas.height!==canvasHeight){canvas.width=canvasWidth;canvas.height=canvasHeight}
+ ctx.setTransform(dpr,0,0,dpr,0,0);
  grid=[];for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){const i=row*cols+col;grid.push({col,row,seed:hash(i*23+299),char:Math.floor(hash(i*331+72)*chars.length),next:Math.floor(hash(i*811+1)*chars.length),phase:hash(i*49+2),cycle:hash(i*187+9)<.31,random:hash(i*601+3),fadeDelay:hash(col*137+row*293+421)*.24})}
- buildGlyphAtlas();globeStatic=globeMask();sfCellIndex=getSFCellIndex();updatePortraitMask();
- layoutEscentralStacked();layoutDashboardStacked();scheduleMockupDissolve();
+ buildGlyphAtlas();
+ if(mobile)updateMobileArtwork();
+ else{
+  layoutMobileComposition();
+  globeStatic=globeMask();sfCellIndex=getSFCellIndex();updatePortraitMask();
+ }
+ scheduleMockupDissolve();
+ return true;
 }
 let directJumpInProgress=false;
 let jumpReleaseToken=0;
@@ -550,7 +608,6 @@ function clearMacbookBacking(){
  clearTimeout(macbookBackingTimer);macbookBackingLayer?.remove();macbookBackingLayer=null;
  stage.classList.remove('macbook-transition-active');
 }
-window.addEventListener('resize',clearMacbookBacking,{passive:true});
 const mockupDecodes=new Map(),decodedMockups=new Set();
 let requestedScene=0;
 function setActive(i){
@@ -645,11 +702,12 @@ function applyActive(i){
    {opacity:.16,offset:.52,easing:'ease-out'},{opacity:0}
   ],720);
  }
- const theme=document.querySelector('meta[name="theme-color"]');
- const themeColor=i===5?'#f0ebe4':willDark?'#0a2c2e':'#e9efeb';
- if(theme.content!==themeColor)theme.content=themeColor;
+ window.syncPortfolioThemeColor();
  document.getElementById('counter').textContent=String(i).padStart(2,'0')+' / 05';
- if(i===4){layoutEscentralStacked();}if(i===2||i===3){layoutDashboardStacked();}
+ if(W<=1000&&willDark){
+  const footer=stage.querySelector('.bottom').getBoundingClientRect().top;
+  fitMobilePreview(scenes[i],footer,stage.classList.contains('mobile-preview-wide'));
+ }
  if(W<=1000||!sameMacbookGroup)refreshVisualSlot();
  fadeGlyphArtwork(glyphArtwork(previous),glyphArtwork(active),fringeFrom);
  if(W<=1000&&!reduce&&sameMacbookGroup&&decodedMockups.has(previous)&&decodedMockups.has(i)){
@@ -661,6 +719,14 @@ function applyActive(i){
  if(startMacbookTransition)requestAnimationFrame(startMacbookTransition);
  window.dispatchEvent(new CustomEvent('portfolio-scene-change',{detail:i}));
 }
+window.syncPortfolioThemeColor=()=>{
+ const theme=document.querySelector('meta[name="theme-color"]');
+ const mobile=window.caseStudyMobileViewport.matches;
+ let color=stage.classList.contains('about')?'#f0ebe4':stage.classList.contains('dark')?'#0a2c2e':'#e9efeb';
+ if(mobile&&stage.hasAttribute('data-case-open'))color='#e9efeb';
+ else if(mobile&&color==='#0a2c2e'&&stage.querySelector('.contact-wrap.open'))color='#0d2f31';
+ if(theme.content!==color)theme.content=color;
+};
 function sceneForScroll(initial=false){
  if(directJumpInProgress)return;
  const position=scrollY/sceneHeight+.43;
@@ -693,7 +759,7 @@ function drawSF(intro,weight){
  if(weight<=0||intro<=.64||sfCellIndex<0||!markerImage.complete||!markerImage.naturalWidth)return;
  const row=Math.floor(sfCellIndex/cols),col=sfCellIndex%cols;
  const x=(col+.5)*cell,y=(row+.5)*cell;
- const size=14;
+ const size=W<=1000?cell*1.13:14;
  ctx.save();ctx.globalAlpha=smooth((intro-.64)/.36)*weight;
  ctx.drawImage(markerImage,x-size/2,y-size/2,size,size);
  ctx.restore();
@@ -755,16 +821,16 @@ window.playPortfolioGlyphTransition=function({onMidpoint,onComplete,originScene=
   fieldCanvas.width=canvas.width;fieldCanvas.height=canvas.height;
  }
  fieldCtx.setTransform(dpr,0,0,dpr,0,0);
- fieldCtx.clearRect(0,0,W,H);
+ fieldCtx.clearRect(0,0,W,artH);
  fieldCanvas.hidden=false;
  const mockupBounds=rect?{
    left:Math.max(0,rect.left),top:Math.max(0,rect.top),
    right:Math.min(W,rect.right),bottom:Math.min(H,rect.bottom)
  }:null;
- const farthest=Math.max(Math.hypot(x,y),Math.hypot(W-x,y),Math.hypot(x,H-y),Math.hypot(W-x,H-y),1);
+ const farthest=Math.max(Math.hypot(x,y),Math.hypot(W-x,y),Math.hypot(x,artH-y),Math.hypot(W-x,artH-y),1);
  const arrivals=Float32Array.from(grid,(g,i)=>.014+Math.hypot((g.col+.5)*cell-x,(g.row+.5)*cell-y)/farthest*.269+hash(i*79+49)*.051);
  const animation=fieldAnimation={lastTime:performance.now(),progress:0,duration:reduce?700:FIELD_DURATION,
-   grid,cell,W,H,dpr,atlas:atlasCanvases[0],atlasTileW,atlasTileH,
+   grid,cell,W,H:artH,dpr,atlas:atlasCanvases[0],atlasTileW,atlasTileH,
    fronts:new Float32Array(grid.length),arrivals,occupied:Uint8Array.from(grid,glyphCellOccupied),ready:waitFor?null:true,
    x,y,mockupBounds,onMidpoint,onComplete,midpointDone:false};
  if(waitFor)waitFor.then(ready=>{
@@ -785,7 +851,7 @@ function draw(time,covered=false){
  if(glyphFade&&time-glyphFade.start>=glyphFadeDuration)glyphFade=null;
  if(!sceneChanged&&dt<(reduce?800:glyphFade?15:47))return;
  last=time;sceneChanged=false;
- ctx.clearRect(0,0,W,H);
+ ctx.clearRect(0,0,W,artH);
  const darkTarget=active>0&&active<5?1:0;dark+=(darkTarget-dark)*Math.min(1,dt*.0045);
  if(revealBegan===null)revealBegan=time;
  const intro=reduce?1:smooth((time-revealBegan-revealDelay)/revealDuration);
@@ -809,7 +875,7 @@ function draw(time,covered=false){
    macbookCanvas.width=canvas.width;macbookCanvas.height=canvas.height;
   }
   macbookCtx.setTransform(dpr,0,0,dpr,0,0);
-  macbookCtx.clearRect(0,0,W,H);
+  macbookCtx.clearRect(0,0,W,artH);
  }
  for(const layer of layers){
   const pen=showMacbook&&layer.artwork===2?macbookCtx:ctx;
@@ -898,8 +964,16 @@ function drawGlyphLayer(ctx,layer,rect,time,intro,blend,fade,elapsed){
  }
 }
 function drawFrame(time){requestAnimationFrame(drawFrame);draw(time)}
-if(document.fonts?.ready)document.fonts.ready.then(()=>{layoutEscentralStacked();layoutDashboardStacked();scheduleMockupDissolve()});
-window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',()=>{resize();sceneForScroll()},{passive:true});window.addEventListener('hero-geometry-changed',()=>resize(true),{passive:true});
+document.fonts?.ready.then(()=>{if(W<=1000)updateMobileArtwork();scheduleMockupDissolve()});
+window.addEventListener('scroll',onScroll,{passive:true});
+const syncViewport=()=>{if(resize())sceneForScroll()};
+window.addEventListener('resize',syncViewport,{passive:true});
+const stableViewportObserver=new ResizeObserver(()=>{
+ if(innerWidth<=1000)syncViewport();
+});
+stableViewportObserver.observe(stage);
+stableViewportObserver.observe(scrollTrack);
+window.addEventListener('hero-geometry-changed',()=>W<=1000?updateMobileArtwork():resize(true),{passive:true});
 window.addEventListener('keydown',e=>{if(e.target===document.body&&(e.key==='PageDown'||e.key==='ArrowDown')){e.preventDefault();jump(Math.min(5,active+1))}if(e.target===document.body&&(e.key==='PageUp'||e.key==='ArrowUp')){e.preventDefault();jump(Math.max(0,active-1))}});
 document.getElementById('explore').addEventListener('click',()=>jump(1));document.getElementById('work-nav').addEventListener('click',()=>jump(1));document.getElementById('about-nav').addEventListener('click',()=>jump(5));document.getElementById('logo').addEventListener('click',e=>{e.preventDefault();jump(0)});document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>jump(Number(b.dataset.step))));
 
@@ -940,6 +1014,7 @@ scheduleMockupDissolve();
  const setContactOpen=on=>{
    contactWrap.classList.toggle('open',on);
    contactTrigger.setAttribute('aria-expanded',String(on));
+   window.syncPortfolioThemeColor();
    if(on)revealPhone();
  };
  let contactCloseTimer=null;
@@ -1003,16 +1078,26 @@ scheduleMockupDissolve();
  if(!hero||!heading||!line||!cta)return;
  const range=document.createRange();
  range.selectNodeContents(line);
- let pending=false;
+ const scrollTrack=document.getElementById('scroll-track');
+ const stableDimensions=()=>`${innerWidth}:${scrollTrack.offsetHeight}`;
+ let pending=false,measuredDimensions;
  function layout(){
   const W=window.innerWidth,H=window.innerHeight;
-  const stacked=W>=521&&W<=1240;
-  const mobileStack=W<621;
+  if(W<=1000){
+   measuredDimensions=stableDimensions();
+   hero.style.removeProperty('--hero-responsive-font');
+   const base=parseFloat(getComputedStyle(heading).fontSize);
+   const measured=range.getBoundingClientRect().width;
+   const room=hero.clientWidth-2;
+   if(measured>room&&room>0)hero.style.setProperty('--hero-responsive-font',(base*room/measured).toFixed(4)+'px');
+   window.dispatchEvent(new Event('hero-geometry-changed'));
+   return;
+  }
+  const stacked=W<=1240;
   // Always measure the live Ubuntu + handwritten SVG line; no guessed em widths.
   // The ratio is independent of the current font-size, avoiding breakpoint drift.
   if(!stacked){
    hero.style.removeProperty('--hero-responsive-font');
-   const font=parseFloat(getComputedStyle(heading).fontSize);
    const measured=range.getBoundingClientRect().width;
    hero.style.setProperty('--hero-line-width', Math.min(measured,hero.clientWidth).toFixed(2)+'px');
    window.dispatchEvent(new Event('hero-geometry-changed'));
@@ -1021,12 +1106,12 @@ scheduleMockupDissolve();
   const oldFont=parseFloat(getComputedStyle(heading).fontSize);
   const ratio=range.getBoundingClientRect().width/oldFont;
   if(!Number.isFinite(ratio)||ratio<=0)return;
-  const baseRadius=mobileStack?Math.min(W*.43,H*.255,355):Math.min(W*.42,H*.245,350);
+  const baseRadius=Math.min(W*.42,H*.245,350);
   const contentRoom=Math.max(180,hero.getBoundingClientRect().width-3);
   const maxRadius=Math.min(baseRadius,(contentRoom-2)/2);
   // One cell of optical allowance compensates for whitespace in the lettering's
   // inline bounds, so its visible right edge matches the globe silhouette.
-  const cell=W<621?12.4:W<900?15:14.5;
+  const cell=window.portfolioGlyphCellSize(W);
   function setFor(radius){
    const headlineWidth=Math.min(contentRoom,2*radius+cell*.72);
    hero.style.setProperty('--hero-responsive-font',(headlineWidth/ratio).toFixed(4)+'px');
@@ -1056,7 +1141,9 @@ scheduleMockupDissolve();
   window.dispatchEvent(new Event('hero-geometry-changed'));
  }
  function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;layout()})}
- window.addEventListener('resize',schedule,{passive:true});
+ window.addEventListener('resize',()=>{
+   if(innerWidth>1000||measuredDimensions!==stableDimensions())schedule();
+ },{passive:true});
  document.fonts?.ready.then(schedule);
  schedule();
 })();
@@ -1067,19 +1154,26 @@ scheduleMockupDissolve();
   const stage=document.getElementById('stage');
   const veil=document.getElementById('glyph-transition');
   const aboutLink=document.getElementById('about-rtcl-link');
+  const routes=window.portfolioCaseRoutes;
   const studies=new Map(['rtcl','dashboards','curate','website'].map((id,index)=>{
     const link=document.getElementById(id==='website'?'open-escentral-case-study':`open-${id}-case-study`);
     const scene=index+1;
     return [scene,{
-      scene,link,shell:document.getElementById(link.getAttribute('aria-controls')),
-      frame:document.getElementById(`${id}-case-frame`),url:`./case-studies/${id}.html`,framed:id!=='website'
+      id,scene,link,shell:document.getElementById(link.getAttribute('aria-controls')),
+      frame:document.getElementById(`${id}-case-frame`),url:routes.documentURL(id).href,framed:id!=='website'
     }];
   }));
   const website=studies.get(4);
   const websiteScroll=document.getElementById('case-study-scroll');
   const websiteContent=document.getElementById('case-study-content');
-  let documentReady,websiteMarkup='',busy=false,opener;
+  let documentReady,websiteMarkup='',busy=false,opener,localStudy,closeLanding;
+  let directEntry=Boolean(routes.initialCase),openedFromThisDocument=false;
   const openStudy=()=>[...studies.values()].find(({shell})=>!shell.hidden&&shell.classList.contains('open'));
+  const routeStudy=()=>{
+    if(!routes.supported)return localStudy;
+    const id=routes.activeCase();
+    return [...studies.values()].find(study=>study.id===id);
+  };
   const isModified=event=>event.metaKey||event.ctrlKey||event.shiftKey||event.altKey;
 
   function loadWebsiteDocument(){
@@ -1149,39 +1243,36 @@ scheduleMockupDissolve();
       }
     });
   }
-  async function open(study,event){
-    if(isModified(event))return;
-    event.preventDefault();
-    if(busy||openStudy()||window.isPortfolioGlyphTransitionActive())return;
-    const mockup=study.link.closest('.scene')?.querySelector('.project-mockup');
-    if(window.playMobileCaseNavigation(study.url,event.currentTarget===aboutLink?aboutLink:mockup))return;
-    busy=true;
-    opener=event.currentTarget;
+  async function revealStudy(study,initial){
+    const landing=history.state?.portfolioScene??(opener===aboutLink?5:study.scene);
+    opener=landing===5?aboutLink:study.link;
     const ready=preload(study).then(()=>true,()=>false);
-    const originScene=opener===aboutLink?5:study.scene;
+    let failed=false;
+    const reveal=loaded=>{
+      if(routeStudy()!==study)return;
+      if(!loaded||window.caseStudyMobileViewport.matches){failed=true;return}
+      show(study);
+      window.setPortfolioBackgroundInert(true);
+      document.body.style.overflow='hidden';
+    };
     study.shell.classList.add('transition-swap');
     try{
-      await glyphSwap(originScene,loaded=>{
-        if(!loaded||window.caseStudyMobileViewport.matches){location.href=study.url;return}
-        show(study);
-        window.setPortfolioBackgroundInert(true);
-        document.body.style.overflow='hidden';
-      },ready);
+      if(initial){
+        window.jumpToPortfolioScene(landing);
+        reveal(await ready);
+      }else{
+        await glyphSwap(landing,reveal,ready);
+      }
       if(!study.shell.hidden)focus(study);
     }finally{
       study.shell.classList.remove('transition-swap');
-      busy=false;
     }
+    return !failed;
   }
-  window.caseStudyMobileViewport.addEventListener('change',event=>{
-    const study=openStudy();
-    if(event.matches&&study)location.href=study.url;
-  });
-  async function close(){
-    const study=openStudy();
-    if(!study||busy)return;
-    busy=true;
-    const landing=opener===aboutLink?5:study.scene;
+
+  async function dismissStudy(study){
+    const landing=closeLanding??history.state?.portfolioScene??(opener===aboutLink?5:study.scene);
+    closeLanding=undefined;
     study.shell.classList.add('transition-swap');
     try{
       await glyphSwap(landing,()=>{
@@ -1195,17 +1286,13 @@ scheduleMockupDissolve();
       opener=null;
     }finally{
       study.shell.classList.remove('transition-swap');
-      busy=false;
     }
   }
 
-  async function switchStudy(destination){
-    const outgoing=openStudy();
-    const incoming=studies.get(destination);
-    if(!outgoing||!incoming||incoming===outgoing||busy)return;
-    busy=true;
+  async function replaceStudy(outgoing,incoming){
     try{
       await preload(incoming);
+      if(routeStudy()!==incoming)return true;
       stage.classList.add('case-switching');
       outgoing.shell.inert=true;
       incoming.shell.inert=true;
@@ -1219,15 +1306,105 @@ scheduleMockupDissolve();
     }catch(error){
       console.error('Could not switch case studies:',error);
       if(!outgoing.shell.hidden)hide(incoming);
+      return false;
     }finally{
       outgoing.shell.classList.remove('case-switch-outgoing');
       incoming.shell.classList.remove('case-switch-incoming');
       outgoing.shell.inert=false;
       incoming.shell.inert=false;
       stage.classList.remove('case-switching');
-      busy=false;
       focus(incoming.shell.hidden?outgoing:incoming);
     }
+    return true;
+  }
+
+  async function syncRoute(){
+    if(busy)return;
+    busy=true;
+    try{
+      while(true){
+        const next=routeStudy(),current=openStudy();
+        if(next===current)break;
+        const initial=directEntry;
+        directEntry=false;
+        if(next&&window.caseStudyMobileViewport.matches){
+          location.replace(routes.caseDocument(next.id));
+          return;
+        }
+        if(!next)await dismissStudy(current);
+        else if(!await (current?replaceStudy(current,next):revealStudy(next,initial))&&routeStudy()===next){
+          location.replace(routes.caseDocument(next.id));
+          return;
+        }
+      }
+    }finally{
+      document.documentElement.classList.remove('case-route-loading');
+      busy=false;
+    }
+  }
+
+  function pushStudy(study,landing){
+    if(routes.supported){
+      history.scrollRestoration='manual';
+      const depth=history.state?.portfolioCaseDepth??0;
+      const current=openStudy();
+      if(!current){
+        openedFromThisDocument=true;
+        history.replaceState({...history.state,portfolioScene:landing},'');
+      }
+      history.pushState({
+        portfolioCaseDepth:current?(depth?depth+1:0):1,
+        portfolioScene:landing
+      },'',routes.route(study.id));
+    }else{
+      localStudy=study;
+    }
+    syncRoute();
+  }
+
+  function open(study,event){
+    if(isModified(event))return;
+    event.preventDefault();
+    if(busy||openStudy()||window.isPortfolioGlyphTransitionActive())return;
+    const mockup=study.link.closest('.scene')?.querySelector('.project-mockup');
+    const source=event.currentTarget===aboutLink?aboutLink:mockup;
+    const url=routes.supported?routes.route(study.id):study.url;
+    if(window.playMobileCaseNavigation(url,source))return;
+    opener=event.currentTarget;
+    pushStudy(study,opener===aboutLink?5:study.scene);
+  }
+
+  function close(){
+    const study=openStudy();
+    if(!study||busy||closeLanding!==undefined)return;
+    closeLanding=opener===aboutLink?5:study.scene;
+    if(routes.supported){
+      const depth=history.state?.portfolioCaseDepth??0;
+      if(depth&&openedFromThisDocument){history.go(-depth);return}
+      const home=new URL(routes.site);
+      if(closeLanding!==5)home.hash=study.id;
+      history.pushState({portfolioScene:closeLanding},'',home);
+    }else{
+      localStudy=undefined;
+    }
+    syncRoute();
+  }
+
+  function switchStudy(destination){
+    const outgoing=openStudy();
+    const incoming=studies.get(destination);
+    if(!outgoing||!incoming||incoming===outgoing||busy)return;
+    pushStudy(incoming,incoming.scene);
+  }
+
+  window.addEventListener('popstate',syncRoute);
+  window.caseStudyMobileViewport.addEventListener('change',event=>{
+    const study=routeStudy();
+    if(event.matches&&study)location.replace(routes.caseDocument(study.id));
+  });
+  if(routes.initialCase){
+    history.scrollRestoration='manual';
+    syncRoute();
   }
   const prefetch=destination=>{
     const study=studies.get(destination);

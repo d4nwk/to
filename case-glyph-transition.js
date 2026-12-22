@@ -56,16 +56,25 @@
   }
   window.portfolioGlyphCharacters=chars;
   window.paintPortfolioGlyphWave=paintGlyphWave;
+  window.portfolioGlyphCellSize=width=>width<620?9:width<=1000?10.5:14.5;
 
   const parameter='case-glyph';
   const mobile=matchMedia('(max-width: 1000px)');
   const halfDuration=matchMedia('(prefers-reduced-motion:reduce)').matches?350:815;
   let overlay;
 
-  function createWave(origin){
-    const W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
-    const cell=W<620?12.4:W<900?15:14.5;
+  function createWave(origin,source){
+    const canvas=document.createElement('canvas');
+    canvas.className='case-mobile-glyph-wave';
+    canvas.setAttribute('aria-hidden','true');
+    document.documentElement.append(canvas);
+    const W=canvas.clientWidth,H=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+    const cell=window.portfolioGlyphCellSize(W);
     const cols=Math.ceil(W/cell),rows=Math.ceil(H/cell);
+    origin??=source?.width?[
+      Math.min(1,Math.max(0,(source.left+source.width/2)/W)),
+      Math.min(1,Math.max(0,(source.top+source.height/2)/H))
+    ]:[.5,.6];
     const x=origin[0]*W,y=origin[1]*H;
     const farthest=Math.max(Math.hypot(x,y),Math.hypot(W-x,y),Math.hypot(x,H-y),Math.hypot(W-x,H-y),1);
     const grid=Array.from({length:cols*rows},(_,i)=>({
@@ -83,9 +92,6 @@
     pen.fillStyle='#0a2c2e';
     chars.forEach((char,index)=>pen.fillText(char,(index+.5)*atlasTileW,atlasTileH/2));
 
-    const canvas=document.createElement('canvas');
-    canvas.className='case-mobile-glyph-wave';
-    canvas.setAttribute('aria-hidden','true');
     canvas.width=Math.round(W*dpr);
     canvas.height=Math.round(H*dpr);
     const context=canvas.getContext('2d');
@@ -97,8 +103,7 @@
       occupied:grid.map((_,i)=>hash(i*137+283)<.615)
     };
     overlay=canvas;
-    document.documentElement.append(canvas);
-    return phase=>paintGlyphWave(context,field,phase);
+    return {origin,paint:phase=>paintGlyphWave(context,field,phase)};
   }
 
   function animate(paint,reveal,done){
@@ -124,14 +129,10 @@
   window.playMobileCaseNavigation=(destination,source)=>{
     if(window.parent!==window||!mobile.matches)return false;
     if(overlay)return true;
-    const rect=source?.getBoundingClientRect();
-    const origin=rect?.width?[
-      Math.min(1,Math.max(0,(rect.left+rect.width/2)/innerWidth)),
-      Math.min(1,Math.max(0,(rect.top+rect.height/2)/innerHeight))
-    ]:[.5,.6];
+    const {origin,paint}=createWave(null,source?.getBoundingClientRect());
     const url=new URL(destination,location.href);
     url.searchParams.set(parameter,origin.map(value=>value.toFixed(5)).join(','));
-    animate(createWave(origin),false,()=>location.assign(url.href));
+    animate(paint,false,()=>location.assign(url.href));
     return true;
   };
 
@@ -142,7 +143,7 @@
   if(origin?.length!==2||!origin.every(value=>Number.isFinite(value)&&value>=0&&value<=1))return;
   url.searchParams.delete(parameter);
   try{history.replaceState(history.state,'',url.href)}catch{}
-  const paint=createWave(origin);
+  const {paint}=createWave(origin);
   paint(.5);
   document.addEventListener('DOMContentLoaded',async()=>{
     const ready=window.caseMobileRevealReady||window.portfolioMobileRevealReady;
