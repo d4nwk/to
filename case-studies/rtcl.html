@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9efeb">
+<meta name="description" content="Dan Stollenwerk — rtcl. Designing a native iOS reading experience that connects articles, contextual vocabulary and speech practice.">
+<title>rtcl — Dan Stollenwerk</title>
+<style>@view-transition{navigation:auto}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<script src="../case-glyph-transition.js"></script>
+<link rel="icon" href="data:,">
+<style>
+html,body{height:100%}body{overflow:hidden}
+#case-study-shell{opacity:1;pointer-events:auto}
+#case-study-shell .case-study-topbar a{pointer-events:auto}
+#case-study-shell .case-body .v26-hero-shell{height:var(--case-cover-viewport-height,100svh)!important;min-height:680px!important;grid-template-rows:auto minmax(64px,.65fr) minmax(180px,3fr) minmax(64px,.65fr)!important;row-gap:20px!important;padding:var(--case-nav-reserve,100px) var(--cell) 32px!important}
+#case-study-shell .case-body .rtcl-hero-stage{display:flex!important;justify-content:center;align-items:center;align-self:stretch!important;height:100%!important;min-height:0!important;width:100%!important}
+.rtcl-hero-phone{display:block;width:auto!important;max-width:90%;height:100%!important;max-height:520px;object-fit:contain}
+.rtcl-hero-composition{position:relative;flex:none;height:100%;max-height:520px;max-width:90%;aspect-ratio:980/2040}
+.rtcl-hero-composition .rtcl-hero-phone{position:relative;z-index:2;width:100%!important;max-width:none}
+.rtcl-hero-side{position:absolute;z-index:1;top:5%;height:90%;width:auto;max-width:none}
+.rtcl-hero-side--left{left:-55.240635%}
+.rtcl-hero-side--right{right:-55.240635%}
+@media(min-width:1001px){#case-study-shell.rtcl-shell .case-body .v26-cover h1{position:relative!important;top:var(--rtcl-title-offset,0px)!important}#case-study-shell.rtcl-shell .case-body .rtcl-hero-composition{transform:scale(var(--rtcl-hero-scale,1));transform-origin:center top}#case-study-shell.rtcl-shell .case-body .v26-cover .v26-hero-description{position:relative!important;top:var(--rtcl-deck-offset,0px)!important}}
+.rtcl-shell figure{margin:0}
+.rtcl-shell .rtcl-kicker{display:block;font:700 10px/1.6 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#007782!important;margin:0 0 10px}
+.rtcl-shell :is(.rtcl-notes,.rtcl-note,.rtcl-planned,.rtcl-speech-model) h3{font:700 clamp(21px,1.7vw,27px)/1.18 Ubuntu,Arial,sans-serif;letter-spacing:-.035em;color:var(--ink);margin:0 0 12px}
+.rtcl-shell :is(.rtcl-notes,.rtcl-note,.rtcl-planned,.rtcl-speech-model) p{font:400 14px/1.65 Inter,Arial,sans-serif;color:#536b68;margin:0}
+.rtcl-shell .rtcl-caption,.rtcl-shell figcaption{font:400 12px/1.6 Inter,Arial,sans-serif;color:#536b68;margin:14px 0 0}
+.rtcl-shell .rtcl-expand{display:block;background:none;border:0;padding:0;width:100%;cursor:zoom-in}
+#case-study-shell.rtcl-shell .case-body .rtcl-expand{
+  width:calc(100% - var(--gridline-width) - var(--portfolio-grid-edge-inset,.25px))!important;
+}
+#case-study-shell.rtcl-shell .case-body .rtcl-single-phone > .rtcl-expand{
+  width:100%!important;
+}
+.rtcl-shell .rtcl-expand :is(img,video){display:block;width:100%;height:auto}
+/* PROCESS: three integer-cell stage columns. Paired screenshots have exactly
+   one grid cell between them; images display at their own aspect ratios. */
+#case-study-shell.rtcl-shell .case-body #evolution .rtcl-evolution{
+  display:grid;
+  grid-template-columns:
+    calc(var(--rtcl-process-outer-cols,23) * var(--cell))
+    calc(var(--rtcl-process-middle-cols,23) * var(--cell))
+    calc(var(--rtcl-process-outer-cols,23) * var(--cell));
+  gap:var(--cell);
+  width:100%;
+  align-items:start;
+}
+#case-study-shell.rtcl-shell .case-body #evolution .rtcl-evolution-stage{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  margin:0;
+}
+#case-study-shell.rtcl-shell .case-body #evolution .rtcl-evolution-stage-heading{
+  min-height:calc(var(--cell) * 8);
+  padding-top:calc(var(--cell) * 1.5);
+  box-sizing:border-box;
+  margin:0;
+}
+#case-study-shell.rtcl-shell .case-body #evolution .rtcl-evolution-stage-heading .rtcl-kicker{
+  margin:0 0 10px;
+}
+#case-study-shell.rtcl-shell .case-body #evolution .rtcl-evolution-stage-heading h3{
+  margin:0;
+  font:700 clamp(19px,1.7vw,25px)/1.2 Ubuntu,Arial,sans-serif;
+  letter-spacing:-.035em;
+  color:var(--ink);
+}
+#case-study-shell.rtcl-shell .case-body #evolution .rtcl-evolution-gallery{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--cell);
+  align-items:start;
+  width:100%;
+  min-width:0;
+}
+#case-study-shell.rtcl-shell .case-body #evolution .rtcl-evolution-gallery--paired{
+  grid-template-columns:repeat(2,calc(var(--rtcl-process-phone-cols,11) * var(--cell)));
+  column-gap:var(--cell);
+}
+#case-study-shell.rtcl-shell .case-body #evolution .rtcl-evolution-image{
+  display:block;
+  width:100%;
+  height:auto;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  background:none;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  overflow:visible;
+  cursor:zoom-in;
+}
+#case-study-shell.rtcl-shell .case-body #evolution .rtcl-evolution-image img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:none;
+  max-height:none;
+  object-fit:initial;
+  background:none;
+  clip-path:none;
+}
+/* Align the web-app caption with the adjacent captions. */
+#case-study-shell.rtcl-shell .case-body #evolution .rtcl-evolution-gallery--single .rtcl-evolution-image{
+  margin-top:calc(-3 * var(--cell));
+}
+#case-study-shell.rtcl-shell .case-body #evolution .rtcl-evolution-gallery--single .rtcl-evolution-image img{
+  clip-path:none;
+}
+@media(min-width:901px){
+  #case-study-shell.rtcl-shell .case-body #evolution .rtcl-evolution-gallery--single .rtcl-evolution-image img{
+    transform:translate(-0.5px, 9px) scale(1.005);
+    transform-origin:left bottom;
+  }
+}
+#case-study-shell.rtcl-shell .case-body #evolution .rtcl-evolution-stage figcaption{
+  margin:calc(var(--cell) * 1.35) 0 0;
+  padding:0;
+  font:400 12px/1.6 Inter,Arial,sans-serif;
+  color:#536b68;
+}
+.rtcl-shell .rtcl-feature-split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:calc(var(--cell)*3);align-items:center}
+.rtcl-shell .rtcl-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--case-grid-gutter);align-items:start}
+.rtcl-shell .rtcl-phones img{width:100%;height:440px;object-fit:contain}
+.rtcl-shell .rtcl-notes{display:grid;gap:calc(var(--cell)*2)}
+.rtcl-shell .rtcl-vocab-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:calc(var(--cell)*3);align-items:start}
+.rtcl-shell .rtcl-card-figure{background:rgba(255,255,255,.65);padding:calc(var(--cell)*1.5)}
+.rtcl-shell .rtcl-note{border-top:1px solid #c6d3cc;padding-top:24px;margin-top:28px}
+.rtcl-shell .rtcl-note-first{margin-top:0;border:0;padding-top:0}
+.rtcl-shell .rtcl-speech-model{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cell)}
+.rtcl-shell .rtcl-speech-model article{background:rgba(255,255,255,.65);padding:calc(var(--cell)*2);border-top:3px solid var(--teal)}
+.rtcl-shell .rtcl-speech-model-heading{display:flex;align-items:center;gap:12px;margin:0 0 calc(var(--cell)*1.25)}
+.rtcl-shell .rtcl-speech-model-icon{display:block;flex:none;width:28px;height:28px;object-fit:contain}
+.rtcl-shell .rtcl-speech-model article > .rtcl-kicker{margin:0;line-height:1.25}
+.rtcl-shell .rtcl-speech-model-heading h3{margin:0}
+.rtcl-shell .rtcl-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--cell)*3)}
+.rtcl-shell .rtcl-single-phone{width:min(290px,100%);justify-self:center}
+.rtcl-shell .rtcl-single-phone :is(img,video){max-height:580px;object-fit:contain}
+#case-study-shell.rtcl-shell .case-body #review .rtcl-single-phone{justify-self:start}
+.rtcl-shell .rtcl-progress-gallery{display:grid;grid-template-columns:repeat(3,calc(var(--portfolio-three-col,23)*var(--cell)));gap:var(--cell);align-items:start;margin-top:calc(var(--cell)*2)}
+.rtcl-shell .rtcl-progress-gallery figure{min-width:0;margin:0}
+#case-study-shell.rtcl-shell .case-body .rtcl-progress-gallery .rtcl-expand.portfolio-grid-media{width:var(--media-grid-width,100%)!important}
+.rtcl-shell .rtcl-progress-fade{display:grid}
+.rtcl-shell .rtcl-progress-fade img{grid-area:1/1;opacity:0;transition:opacity 400ms ease}
+.rtcl-shell .rtcl-progress-fade img.is-active{opacity:1}
+@media(max-width:700px){.rtcl-shell .rtcl-progress-gallery{grid-template-columns:1fr;gap:calc(var(--cell)*2)}}
+@media(prefers-reduced-motion:reduce){.rtcl-shell .rtcl-progress-fade img{transition:none}}
+.rtcl-shell .rtcl-review-split{align-items:start}
+.rtcl-shell .rtcl-review-split .rtcl-single-phone{max-width:100%}
+.rtcl-shell .rtcl-review-split .rtcl-single-phone :is(img,video){max-height:none}
+#case-study-shell.rtcl-shell .case-body #review .rtcl-single-phone > .rtcl-expand{
+  width:calc(100% - var(--gridline-width))!important;
+}
+.rtcl-shell .rtcl-review-planned{padding-top:calc(var(--cell)*2)}
+#case-study-shell .case-body .rtcl-review-planned.case-grid-divider::before{left:calc(-1 * var(--gridline-width))}
+.rtcl-shell .rtcl-review-planned > div + div{margin-top:calc(var(--cell)*2)}
+@media(min-width:701px){
+ .rtcl-shell .rtcl-feature-split.rtcl-review-split{
+  grid-template-columns:min(290px,40%) minmax(0,1fr);
+  grid-template-columns:round(down,min(290px,40%),var(--cell)) minmax(0,1fr);
+  column-gap:calc(var(--cell)*3);
+ }
+}
+@media(max-width:700px){
+ .rtcl-shell .rtcl-review-split .rtcl-single-phone{width:round(down,min(240px,100%),var(--cell))}
+}
+.rtcl-shell .rtcl-planned{background:rgba(255,255,255,.65);padding:calc(var(--cell)*2);margin-top:28px}
+.rtcl-shell .rtcl-ratings{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:18px 0}
+.rtcl-shell .rtcl-ratings span{font:700 12px/1.4 'Space Mono',monospace;text-align:center;background:#e9efeb;padding:12px 8px;color:#0a2c2e}
+.rtcl-skip{position:fixed;top:10px;left:20px;transform:translateY(-200%);z-index:100;background:#fff;padding:14px}
+.rtcl-skip:focus{transform:none}
+#case-study-shell a:focus-visible,#case-study-shell button:focus-visible{outline:2px solid #007782;outline-offset:5px;text-decoration:none}
+#case-study-shell .case-body section{scroll-margin-top:110px}
+#rtcl-lightbox{width:min(1100px,95vw);max-height:92svh;padding:20px;background:var(--paper);color:var(--ink);border:0;overflow:hidden}
+#rtcl-lightbox::backdrop{background:rgba(10,44,46,.85)}
+.rtcl-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:16px;font:500 14px/1.5 Inter,Arial,sans-serif}
+.rtcl-dialog-head button{padding:10px 14px;border:1px solid #8b9e98;background:white;min-height:44px;white-space:nowrap}
+.rtcl-dialog-scroll{overflow:auto;max-height:calc(92svh - 110px)}
+:is(#rtcl-dialog-image,#rtcl-dialog-video):not([hidden]){display:block;width:auto;height:auto;max-width:100%;max-height:1600px;margin:auto}
+@media(max-width:900px){.rtcl-shell .rtcl-feature-split,.rtcl-shell .rtcl-vocab-layout{gap:calc(var(--cell)*2)}.rtcl-shell .rtcl-phones img{height:350px}}
+@media(max-width:700px){
+ #case-study-shell .case-body .v26-hero-shell{min-height:680px!important;row-gap:16px!important;padding-bottom:26px!important;grid-template-rows:auto minmax(70px,.7fr) minmax(180px,2.6fr) minmax(85px,.7fr)!important}
+ .rtcl-shell .rtcl-feature-split,.rtcl-shell .rtcl-vocab-layout{grid-template-columns:1fr;gap:32px}
+ .rtcl-shell .rtcl-phones{max-width:520px;margin:auto}
+ .rtcl-shell .rtcl-phones img{height:auto;max-height:440px;object-fit:contain}
+ .rtcl-shell .rtcl-speech-model{grid-template-columns:1fr}
+ .rtcl-shell .rtcl-speech-model article{padding:24px}
+ .rtcl-shell .rtcl-pair{grid-template-columns:1fr;gap:0}
+ .rtcl-shell .rtcl-single-phone{width:240px}
+ #rtcl-lightbox{padding:14px}.rtcl-dialog-head{font-size:12px;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+</style>
+<style>
+/* Reuse the Website case study’s larger problem statement and Goals chapter. */
+.rtcl-shell .rtcl-caption a{text-decoration:underline;text-underline-offset:3px}
+.rtcl-shell :is(.v12-end-notes,.rtcl-notes) p+p{margin-top:14px}
+/* Feature coverage and real-image slots, scoped to the RTCL case study. */
+.rtcl-shell .rtcl-evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--cell)*2);margin-top:28px}
+.rtcl-shell .rtcl-evidence{min-width:0}
+.rtcl-shell .rtcl-evidence-label{display:block;font:700 11px/1.6 'Space Mono',monospace;color:var(--teal);margin:0 0 10px;overflow-wrap:anywhere}
+.rtcl-shell .rtcl-placeholder{min-height:245px;padding:30px;background:rgba(255,255,255,.65);border:1px dashed #91a5a0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.rtcl-shell .rtcl-placeholder strong{font:700 23px/1.2 Ubuntu,Arial,sans-serif;letter-spacing:-.035em;margin-bottom:12px}
+.rtcl-shell .rtcl-placeholder p{font:400 13px/1.65 Inter,Arial,sans-serif;color:#536b68;max-width:360px;margin:0}
+.rtcl-shell .rtcl-placeholder code{display:block;max-width:100%;font:400 11px/1.6 'Space Mono',monospace;color:var(--ink);margin-top:20px;overflow-wrap:anywhere}
+.rtcl-shell .rtcl-evidence .rtcl-expand{background:rgba(255,255,255,.65);padding:20px}
+.rtcl-shell .rtcl-evidence .rtcl-expand :is(img,video){max-height:560px;object-fit:contain}
+.rtcl-shell .rtcl-supporting-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cell);margin-top:28px}
+.rtcl-shell .rtcl-context-mark{display:block;width:var(--case-grid-mark-width,calc(var(--cell)*4 - var(--gridline-width)));height:calc(var(--cell)*4 - var(--gridline-width));object-fit:cover;margin:var(--case-grid-mark-top-offset,0px) 0 var(--cell) var(--case-grid-mark-left-offset,0px)}
+.rtcl-shell .rtcl-context-mark--news{object-fit:contain}
+.rtcl-shell #context .rtcl-supporting-notes .case-grid-divider{padding-top:0}
+#case-study-shell.rtcl-shell .case-body #context .case-grid-divider::before{right:calc(-1 * var(--gridline-width))}
+.rtcl-shell .rtcl-supporting-notes .rtcl-note{margin-top:0}
+@media(min-width:701px){
+ .rtcl-shell #progress .rtcl-supporting-notes{row-gap:0}
+ .rtcl-shell #progress .rtcl-note{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-items:start}
+}
+.rtcl-shell .rtcl-feature-split>*{min-width:0}
+.rtcl-shell .rtcl-notes>.rtcl-note{margin:0;padding:0;border:0}
+.rtcl-shell .rtcl-roadmap{margin-top:28px;padding:24px;background:rgba(255,255,255,.65)}
+.rtcl-shell .rtcl-roadmap .rtcl-note{border:0;margin:0;padding:0}
+.rtcl-shell .rtcl-roadmap .rtcl-pair{gap:28px}
+.rtcl-shell .rtcl-spaced{margin-top:28px}
+.rtcl-shell .rtcl-review-capture{max-width:640px;margin:28px auto 0}
+#case-study-shell.rtcl-shell .case-body .rtcl-placeholder.portfolio-info-box{border:1px dashed #91a5a0!important}
+.rtcl-shell .rtcl-speech-model article.portfolio-info-box{border-top:3px solid var(--teal)!important}
+@media(max-width:700px){
+ .rtcl-shell .rtcl-evidence-grid{grid-template-columns:1fr;gap:24px}
+ .rtcl-shell .rtcl-supporting-notes{grid-template-columns:1fr;gap:var(--cell)}
+ .rtcl-shell .rtcl-placeholder{min-height:220px;padding:24px}
+}
+
+/* On smaller screens, stages stack. Captions remain beneath their images,
+   rather than becoming side-by-side image labels. */
+@media(max-width:900px){
+  #case-study-shell.rtcl-shell .case-body #evolution .rtcl-evolution-gallery--single .rtcl-evolution-image{margin-top:calc(-1 * var(--cell))}
+  #case-study-shell.rtcl-shell .case-body #evolution .rtcl-evolution{
+    grid-template-columns:minmax(0,1fr);
+    gap:calc(var(--cell) * 4);
+  }
+  #case-study-shell.rtcl-shell .case-body #evolution .rtcl-evolution-stage-heading{
+    min-height:auto;
+    margin-bottom:calc(var(--cell) * 2);
+  }
+  #case-study-shell.rtcl-shell .case-body #evolution .rtcl-evolution-gallery--paired{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+/* RTCL Design 01 + 02 — shared grid-registered screenshot triptychs.
+   Screenshot columns and gaps occupy integral cell counts. */
+#case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-row {
+  display:grid;
+  grid-template-columns:calc(var(--rtcl-editorial-photo-cols,35) * var(--cell)) minmax(0,1fr);
+  column-gap:calc(var(--cell) * 3);
+  align-items:start;
+  width:100%;
+  min-width:0;
+  margin-top:calc(var(--cell) * 3);
+}
+#case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-row--reverse {
+  grid-template-columns:minmax(0,1fr) calc(var(--rtcl-editorial-photo-cols,35) * var(--cell));
+  margin-top:calc(var(--cell) * 5);
+}
+#case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-media {
+  min-width:0;
+  display:grid;
+  grid-template-columns:repeat(3,calc(var(--rtcl-editorial-phone-cols,11) * var(--cell)));
+  column-gap:var(--cell);
+  align-items:start;
+  justify-content:start;
+}
+#case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-media figure {
+  margin:0;
+  min-width:0;
+  width:100%;
+}
+#case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-media .rtcl-expand {
+  display:block;
+  width:100%;
+  height:auto;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  border:0;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+}
+#case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-media :is(img,video) {
+  display:block;
+  width:100%;
+  max-width:none;
+  height:auto;
+  margin:0;
+  border:0;
+  border-radius:0;
+  object-fit:contain;
+  object-position:top left;
+  background:none;
+  clip-path:none;
+}
+#case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-media figcaption {
+  margin:calc(var(--cell) * .8) 0 0;
+  padding:0;
+  font:400 12px/1.55 Inter,Arial,sans-serif;
+  color:#536b68;
+}
+#case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-copy {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:calc(var(--cell) * 2.2);
+}
+#case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-note {
+  min-width:0;
+  margin:0;
+  padding:0;
+  border:0;
+  background:none;
+}
+#case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-note .rtcl-kicker {
+  display:block;
+  margin:0 0 12px;
+}
+#case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-note h3 {
+  font:700 clamp(21px,1.75vw,27px)/1.18 Ubuntu,Arial,sans-serif;
+  letter-spacing:-.035em;
+  color:var(--ink);
+  margin:0 0 12px;
+}
+#case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-note p {
+  font:400 14px/1.65 Inter,Arial,sans-serif;
+  color:#536b68;
+  margin:0;
+}
+@media(max-width:980px){
+  #case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-row,
+  #case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-row--reverse {
+    grid-template-columns:minmax(0,1fr);
+    row-gap:calc(var(--cell) * 3);
+  }
+  #case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-media {
+    grid-template-columns:repeat(3,calc(var(--rtcl-editorial-full-phone-cols,15) * var(--cell)));
+    justify-content:start;
+  }
+  #case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-row--reverse .rtcl-editorial-media {
+    justify-content:end;
+  }
+  #case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-row--reverse .rtcl-editorial-copy {order:1}
+  #case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-row--reverse .rtcl-editorial-media {order:2}
+  #case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-copy {gap:calc(var(--cell) * 2)}
+}
+@media(max-width:540px){
+  /* Keep screenshots legible at phone widths: swipe their one-cell-spaced strip.
+     The strip starts on the document gridline; each item still zooms. */
+  #case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-media,
+  #case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-row--reverse .rtcl-editorial-media {
+    grid-template-columns:repeat(3,calc(var(--cell) * 14));
+    width:100%;
+    max-width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+    justify-content:start;
+    scroll-snap-type:x proximity;
+    scrollbar-width:thin;
+    padding-bottom:6px;
+  }
+  #case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-media figure {scroll-snap-align:start}
+  #case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-row--reverse {margin-top:calc(var(--cell) * 4)}
+}
+
+
+/* Compact identity gallery — designed as a set of assets, not another case-study chapter. */
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-group + .rtcl-assets-group{margin-top:var(--cell)}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-label{
+    margin:0 0 var(--cell);color:#007782!important;
+    font:700 11px/var(--cell) 'Space Mono',monospace!important;letter-spacing:.13em!important;text-transform:uppercase;
+    transform:translateY(1.5px);
+}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid{display:grid;gap:var(--cell);align-items:stretch;min-width:0}
+#case-study-shell.rtcl-shell .case-body #assets :is(.rtcl-assets-grid--wordmarks,.rtcl-assets-grid--icons){
+  translate:0 calc(-1 * var(--cell));
+}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--wordmarks{
+  grid-template-columns:
+      calc(var(--rtcl-wordmark-first-cols,20) * var(--cell) - var(--gridline-width))
+      calc(var(--rtcl-wordmark-second-cols,20) * var(--cell) - var(--gridline-width));
+    column-gap:calc(var(--cell) + var(--gridline-width));
+    row-gap:0;
+}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--icons{
+  grid-template-columns:
+      calc(var(--rtcl-icon-first-cols,10) * var(--cell) - var(--gridline-width))
+      calc(var(--rtcl-icon-second-cols,10) * var(--cell) - var(--gridline-width))
+    calc(var(--rtcl-icon-third-cols,10) * var(--cell) - var(--gridline-width));
+    column-gap:calc(var(--cell) + var(--gridline-width));
+}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--motion{
+  grid-template-columns:
+    calc(var(--rtcl-motion-first-cols,10) * var(--cell))
+    calc(var(--rtcl-motion-second-cols,10) * var(--cell))
+    calc(var(--rtcl-motion-third-cols,10) * var(--cell))
+    calc(var(--rtcl-motion-fourth-cols,10) * var(--cell) - var(--gridline-width));
+}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-item{min-width:0;margin:0}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--wordmarks > .rtcl-assets-item,
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--icons > .rtcl-assets-item{
+  width:calc(100% - var(--portfolio-grid-edge-inset,.25px));
+  justify-self:start;
+}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--wordmarks .rtcl-assets-item{background:rgba(255,255,255,.65)}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--icons .rtcl-assets-item{background:rgba(255,255,255,.65)}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid:is(.rtcl-assets-grid--wordmarks,.rtcl-assets-grid--icons) .rtcl-assets-item--dark{
+  background-color:rgba(30,31,28,.92);
+  background-image:
+    linear-gradient(to right,rgba(233,239,235,.04) var(--gridline-width),transparent var(--gridline-width)),
+    linear-gradient(to bottom,rgba(233,239,235,.04) var(--gridline-width),transparent var(--gridline-width));
+  background-size:var(--cell) var(--cell);
+  background-position:calc(var(--gridline-width) * -1) calc(var(--gridline-width) * -1);
+  background-origin:border-box;
+}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--wordmarks .rtcl-assets-item--dark:nth-child(4){
+  background-position-x:calc(var(--gridline-width) * -1);
+  background-position-y:0;
+}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--icons .rtcl-assets-item--neutral{background:rgba(233,239,235,.65)}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid:is(.rtcl-assets-grid--wordmarks,.rtcl-assets-grid--icons) .rtcl-assets-stage{height:calc(var(--cell)*12);padding:calc(var(--cell)*.8) calc(var(--cell)*1.4) calc(var(--cell)*.25);align-items:flex-end;background:transparent}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--icons .rtcl-assets-stage{height:calc(var(--cell)*18);padding:0}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid.rtcl-assets-grid--wordmarks .rtcl-assets-stage{height:calc(var(--cell)*10)}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--wordmarks .rtcl-assets-stage img{max-height:calc(var(--cell)*7)}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-stage{
+  display:flex;justify-content:center;align-items:center;
+  box-sizing:border-box;width:100%;height:calc(var(--cell)*14);
+  padding:calc(var(--cell)*1.4);overflow:hidden;background:rgba(255,255,255,.65);
+}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-stage--dark{background:#242521}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-stage--neutral{background:#e9efeb}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-stage--soft{background:#f5f5f5}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--wordmarks .rtcl-assets-stage--dark{background:transparent}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--icons .rtcl-assets-stage--dark,
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--icons .rtcl-assets-stage--neutral{background:transparent}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-stage img{
+  display:block;max-width:100%;max-height:100%;width:auto;height:auto;
+  object-fit:contain;flex:none;
+}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-stage--wordmark img{width:78%;max-height:calc(var(--cell)*7)}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-stage--icon{height:calc(var(--cell)*18)}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-stage--icon img{max-width:min(72%,calc(var(--cell)*13));max-height:85%}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-stage--motion{height:calc(var(--cell)*20)}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-stage--motion img{max-height:90%;max-width:93%}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--motion{gap:0;background:rgba(242,242,242,.65)}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--motion .rtcl-assets-stage{background:transparent}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-stage--minimize{padding:0}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-stage--minimize img{max-width:100%;max-height:100%}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-item--wide{grid-column:span 2}
+#case-study-shell.rtcl-shell .case-body #assets figcaption{
+  margin:0;padding:0 var(--cell) calc(var(--cell) - var(--gridline-width));
+  color:#536b68;font:400 12px/var(--cell) Inter,Arial,sans-serif;
+}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--wordmarks figcaption{padding-top:0}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--wordmarks > .rtcl-assets-item:nth-child(-n+2) > figcaption{--case-image-caption-gap:0px}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--wordmarks .rtcl-assets-item--dark figcaption,
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--icons .rtcl-assets-item--dark figcaption{color:#fff}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--wordmarks .rtcl-assets-item:nth-child(n+3){border-top:var(--gridline-width) solid rgba(10,44,46,.12)}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--wordmarks .rtcl-assets-item--dark:nth-child(n+3){border-top-color:rgba(233,239,235,.073)}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--wordmarks .rtcl-assets-item:nth-child(n+3) figcaption{margin-top:var(--cell)}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--motion figcaption{padding:0 var(--cell) calc(var(--cell) - var(--gridline-width))}
+@media(max-width:700px){
+  #case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-stage{height:calc(var(--cell)*12);padding:var(--cell)}
+  #case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid.rtcl-assets-grid--wordmarks .rtcl-assets-stage{height:calc(var(--cell)*8);padding:calc(var(--cell)*.6) var(--cell) 0}
+  #case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--icons .rtcl-assets-stage{height:calc(var(--cell)*12);padding:0}
+  #case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-stage--wordmark img{width:90%;max-height:65%}
+  #case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-stage--icon{height:calc(var(--cell)*12)}
+  #case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-stage--icon img{max-width:88%;max-height:82%}
+  #case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--motion{
+    grid-template-columns:
+      calc(var(--rtcl-motion-mobile-first-cols,10) * var(--cell))
+      calc(var(--rtcl-motion-mobile-second-cols,10) * var(--cell) - var(--gridline-width));
+  }
+  #case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-stage--motion{height:calc(var(--cell)*18)}
+  #case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-item--wide{grid-column:span 2}
+  #case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-item--wide .rtcl-assets-stage{height:calc(var(--cell)*22)}
+  #case-study-shell.rtcl-shell .case-body #assets figcaption{font-size:11px}
+}
+
+</style>
+<script src="../disable-image-context-menu.js" defer></script>
+<script src="../case-study-image-viewer.js" defer></script>
+<script src="../case-study-media.js" defer></script>
+</head>
+<body>
+<a class="rtcl-skip" href="#overview">Skip to project overview</a>
+<div id="case-study-shell" class="portfolio-case-shell rtcl-shell open">
+  <nav class="case-study-topbar" aria-label="Case study navigation">
+    <a class="case-back" href="../index.html#rtcl"><span class="case-back-chevron" aria-hidden="true">‹</span><span>BACK</span></a>
+    <div class="case-header-links case-directory" role="navigation" aria-label="Case studies">
+      <span aria-current="page"><span class="case-directory-label">LANGUAGE LEARNING APPLICATION</span></span>
+      <a href="./dashboards.html" data-case-destination="2" class="case-directory-next"><span class="case-directory-label">UNIVERSITY ANALYTICS PLATFORM</span><span class="case-directory-chevron" aria-hidden="true">›</span></a>
+      <a href="./curate.html" data-case-destination="3" class="case-directory-next"><span class="case-directory-label">CURRICULUM MANAGEMENT SYSTEM</span><span class="case-directory-chevron" aria-hidden="true">›</span></a>
+      <a href="./website.html" data-case-destination="4" class="case-directory-next"><span class="case-directory-label">CORPORATE MARKETING WEBSITE</span><span class="case-directory-chevron" aria-hidden="true">›</span></a>
+    </div>
+  </nav>
+  <div id="case-study-scroll" class="case-study-scroll" tabindex="-1">
+  <main id="case-study-content" class="case-body" aria-label="rtcl product design case study">
+    <section class="v12-hero v26-cover" aria-labelledby="case-title">
+      <div class="v26-hero-shell">
+        <div class="v26-hero-stage"><div class="v26-title-col">
+          <p class="v26-hero-eyebrow"><span class="case-eyebrow-ink">PRODUCT DESIGN <span class="v30-sep" aria-hidden="true">•</span> SWIFTUI APP <span class="v30-sep" aria-hidden="true">•</span> IN DEVELOPMENT <span class="v30-sep" aria-hidden="true">•</span> 2025–26</span></p>
+          <h1 id="case-title">Turning everyday reading into language practice.</h1>
+        </div>
+        <div class="v26-device-stage rtcl-hero-stage"><div class="rtcl-hero-composition"><img class="rtcl-hero-side rtcl-hero-side--left" src="../assets/rtcl/hero-l.png" width="909" height="2116" alt="" decoding="async"><img class="rtcl-hero-phone" src="../assets/rtcl/hero.png" width="980" height="2040" alt="rtcl’s multilingual news feed on an iPhone" fetchpriority="high" decoding="async"><img class="rtcl-hero-side rtcl-hero-side--right" src="../assets/rtcl/hero-r.png" width="909" height="2116" alt="" decoding="async"></div></div></div>
+        <p class="v26-hero-description">I founded, designed, and am developing a native iOS app that connects real-world articles with contextual vocabulary study and audio tools for listening and pronunciation practice.</p>
+      </div>
+    </section>
+    <div class="v12-shell v12-body">
+      <section class="v12-summary" id="overview" aria-label="Project summary" tabindex="-1">
+        <div class="case-meta-grid v27-overview-cards">
+          <div class="case-meta-card v27-overview-card"><span class="case-meta-label">Role</span><strong>Founder &amp; designer</strong><p>Independent product strategy, visual branding, UX/UI, prototyping, and native iOS development.</p></div>
+          <div class="case-meta-card v27-overview-card"><span class="case-meta-label">Problem</span><strong>Language and context gaps</strong><p>Learners struggle to fit in more study, while news assumes vocabulary and background knowledge they don’t yet have.</p></div>
+          <div class="case-meta-card v27-overview-card"><span class="case-meta-label">Solution</span><strong>Learn through real news</strong><p>Read chosen articles, isolate unfamiliar terms, and practice vocabulary with original context attached.</p></div>
+          <div class="case-meta-card v27-overview-card"><span class="case-meta-label">Status</span><strong class="v30-live">In development</strong><p>A working native iOS app, refined through device testing. The <em>rtcl</em> trademark application has been <a href="https://tmsearch.uspto.gov/search/search-results/99816670" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px">published by the USPTO</a>.</p></div>
+        </div>
+      </section>
+      <section class="v12-editorial" id="context">
+        <div class="v12-label">Context</div>
+        <div class="v12-two-col"><h2>Intermediate learners need more vocabulary to keep progressing.</h2><p>After some years learning Korean, I faced the dreaded “intermediate plateau”: the foundations were all there, but the vocabulary was lacking. I spoke with fellow language learners about their study habits and frustrations with existing products in the market.</p></div>
+        <div class="rtcl-supporting-notes">
+          <div class="rtcl-note case-grid-divider"><img class="rtcl-context-mark" src="../assets/rtcl/duolingo.png" alt="Duolingo" width="74" height="74"><span class="rtcl-kicker">Learner interviews / Duolingo</span><h3>Another activity to fit into the day.</h3><p>Learners I spoke with said they lacked the time or energy for a separate language-learning routine. They also described Duolingo’s language as textbook-like: written for learners, with phrasing that felt removed from what people actually use. I wanted to integrate learning into their existing routines with as little friction as possible.</p></div>
+          <div class="rtcl-note case-grid-divider"><img class="rtcl-context-mark" src="../assets/rtcl/toucan.png" alt="Toucan" width="74" height="74"><span class="rtcl-kicker">My experience / Toucan</span><h3>Word substitutions lost the sentence’s meaning.</h3><p>I liked naturally encountering target-language words during normal browsing. But Toucan sometimes substituted the wrong sense of a word. A single translated word surrounded by my source language also felt unnatural; it didn’t show how that word works in a full target-language sentence.</p></div>
+          <div class="rtcl-note case-grid-divider"><img class="rtcl-context-mark rtcl-context-mark--news" src="../assets/rtcl/news.svg" alt="News" width="74" height="74"><span class="rtcl-kicker">A conversation about news</span><h3>Unfamiliar terms were only part of the problem.</h3><p>A friend wanted to read more news but often felt he was missing too much context. Specialist terms made articles difficult to follow, and references to earlier events assumed knowledge he didn’t have. That made understanding the news itself a second goal for rtcl.</p></div>
+        </div>
+      </section>
+      <section class="v12-editorial" id="problem">
+        <div class="v12-label">Problem</div>
+        <div class="v12-two-col"><h2>Language lessons ask for extra time. News assumes vocabulary and background knowledge.</h2><p>Following the news is already part of many people’s daily routines and offers a rich source of authentic language. The opportunity was to support comprehension and vocabulary building within that same activity, without demanding additional study time.</p></div>
+      </section>
+      <section class="v12-goals" id="goals">
+        <div class="cd-chapter">
+          <div class="cd-chapter-label"><span class="cd-index">Goals</span></div>
+          <div class="cd-copy">
+            <h2>Make everyday news more accessible and educational.</h2>
+          </div>
+        </div>
+        <div class="v12-goals-inner">
+          <div class="v33-goal-card"><span class="v33-goal-label">Goal 01</span><strong>Fit existing routines</strong><p>Build practice around news and topics people already follow, bringing discovery, reading, and study into one mobile app unconstrained by desktop browsers.</p></div>
+          <div class="v33-goal-card"><span class="v33-goal-label">Goal 02</span><strong>Explain words in context</strong><p>Bring in articles written in the target language and keep the original sentence attached to each word through lookup, saving, and review.</p></div>
+          <div class="v33-goal-card"><span class="v33-goal-label">Goal 03</span><strong>Make news easier to follow</strong><p>Explain unfamiliar terms in place and explore background briefings that prepare readers before opening an article, so they understand both the words and the story.</p></div>
+        </div>
+      </section>
+      <section class="v12-feature" id="evolution">
+        <div class="v12-feature-header"><div><span class="v12-stage">Process</span><h2>Testing the idea across three product directions.</h2></div><p>I first tested the idea in React Native, then as a browser-based app, before rebuilding in SwiftUI. The native direction brought the reader, speech, and system controls closer together.</p></div>
+        <div class="rtcl-evolution" aria-label="Three iterations of the rtcl product">
+          <figure class="rtcl-evolution-stage rtcl-evolution-stage--paired case-grid-divider">
+            <div class="rtcl-evolution-stage-heading">
+              <span class="rtcl-kicker">2025 / React Native</span>
+              <h3>Prove the reading interaction</h3>
+            </div>
+            <div class="rtcl-evolution-gallery rtcl-evolution-gallery--paired">
+              <button class="rtcl-expand rtcl-evolution-image" type="button" data-image="../assets/rtcl/react-prototype.png">
+                <img width="1206" height="2468" src="../assets/rtcl/react-prototype.png" alt="React Native feed prototype with live articles" loading="lazy" decoding="async">
+              </button>
+              <button class="rtcl-expand rtcl-evolution-image" type="button" data-image="../assets/rtcl/react-prototype2.png">
+                <img width="1206" height="2468" src="../assets/rtcl/react-prototype2.png" alt="React Native reading prototype showing word lookup" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <figcaption>Live articles in the feed, and basic word lookup in the reader.</figcaption>
+          </figure>
+          <figure class="rtcl-evolution-stage case-grid-divider">
+            <div class="rtcl-evolution-stage-heading">
+              <span class="rtcl-kicker">Jan 2026 / Javascript</span>
+              <h3>Explore a desktop experience</h3>
+            </div>
+            <div class="rtcl-evolution-gallery rtcl-evolution-gallery--single">
+              <button class="rtcl-expand rtcl-evolution-image" type="button" data-image="../assets/rtcl/web-prototype.png">
+                <img width="1160" height="1284" src="../assets/rtcl/web-prototype.png" alt="Web app proof of concept with reading, translation and vocabulary quiz interactions" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <figcaption>A web app proof of concept exploring vocabulary translation and quiz interactions.</figcaption>
+          </figure>
+          <figure class="rtcl-evolution-stage rtcl-evolution-stage--paired case-grid-divider">
+            <div class="rtcl-evolution-stage-heading">
+              <span class="rtcl-kicker">May 2026 onward / SwiftUI</span>
+              <h3>Build around native capabilities</h3>
+            </div>
+            <div class="rtcl-evolution-gallery rtcl-evolution-gallery--paired">
+              <button class="rtcl-expand rtcl-evolution-image" type="button" data-image="../assets/rtcl/swift-prototype.png">
+                <img width="1206" height="2468" src="../assets/rtcl/swift-prototype.png" alt="First screen from the native SwiftUI prototype" loading="lazy" decoding="async">
+              </button>
+              <button class="rtcl-expand rtcl-evolution-image" type="button" data-image="../assets/rtcl/swift-prototype2.png">
+                <img width="1206" height="2468" src="../assets/rtcl/swift-prototype2.png" alt="Second screen from the native SwiftUI prototype" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <figcaption>A shared iOS design system, contextual vocabulary, and speech integration supporting eight languages.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="v12-feature" id="discovery">
+        <div class="v12-feature-header">
+          <div><span class="v12-stage">Design / 01</span><h2>Browsing by topic, language, and publisher.</h2></div>
+          <p>Readers choose their languages and publishers, then browse articles by topic in a curated, multilingual feed. Every article keeps a clear connection to its original source.</p>
+        </div>
+
+        <!-- Row 01: three one-cell-separated screenshots, with two explanations on the right. -->
+        <div class="rtcl-editorial-row rtcl-editorial-row--standard">
+          <div class="rtcl-editorial-media" aria-label="Language preferences and multilingual feed screenshots">
+            <figure>
+              <button type="button" class="rtcl-expand" data-image="../assets/rtcl/language-selection.png">
+                <img width="1206" height="2468" src="../assets/rtcl/language-selection.png" alt="rtcl onboarding screen with language choices in their native scripts and colors" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Choose languages at onboarding.</figcaption>
+            </figure>
+            <figure>
+              <button type="button" class="rtcl-expand" data-image="../assets/rtcl/language-settings.png">
+                <img width="1206" height="2468" src="../assets/rtcl/language-settings.png" alt="Language settings showing which languages and publishers appear in the feed" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Refine languages and publishers.</figcaption>
+            </figure>
+            <figure>
+              <button type="button" class="rtcl-expand" data-image="../assets/rtcl/multilingual-feed.png">
+                <img width="1206" height="2468" src="../assets/rtcl/multilingual-feed.png" alt="rtcl feed combining articles in different languages with topic tabs" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Explore topics in one feed.</figcaption>
+            </figure>
+          </div>
+          <div class="rtcl-editorial-copy">
+            <div class="rtcl-editorial-note">
+              <span class="rtcl-kicker">Feed preferences</span>
+              <h3>Choose what appears in the feed.</h3>
+              <p>Readers select languages during onboarding, then manage languages and publishers in Settings.</p>
+            </div>
+            <div class="rtcl-editorial-note">
+              <span class="rtcl-kicker">Topic discovery</span>
+              <h3>Read across languages and interests.</h3>
+              <p>Natural-language processing categorizes articles by topic across eight supported languages. A planned Top Stories section will rank the 20 most-opened articles.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 02: explanatory text on the left, three one-cell-separated screenshots right-aligned. -->
+        <div class="rtcl-editorial-row rtcl-editorial-row--reverse">
+          <div class="rtcl-editorial-copy">
+            <div class="rtcl-editorial-note">
+              <span class="rtcl-kicker">Content diversity</span>
+              <h3>Varied content and credited sources.</h3>
+              <p>A distribution algorithm balances languages and publishers with some randomness. In-feed links direct readers to original sources, while dedicated publisher pages list their articles newest first.</p>
+            </div>
+            <div class="rtcl-editorial-note">
+              <span class="rtcl-kicker">Digital corkboard</span>
+              <h3>Read again, or return to the source.</h3>
+              <p>Revisit preserves the feed’s topic categories, making saved articles easy to find again. They retain in-app study tools for 30 days, after which the cache expires and they link to the original source or can be hidden automatically.</p>
+            </div>
+          </div>
+          <div class="rtcl-editorial-media" aria-label="Publisher links, publisher page and saved articles screenshots">
+            <figure>
+              <button type="button" class="rtcl-expand" data-image="../assets/rtcl/outlet-link.png">
+                <img width="1206" height="2468" src="../assets/rtcl/outlet-link.png" alt="An in-feed link directing readers to a publisher’s own website" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Publisher links in the feed.</figcaption>
+            </figure>
+            <figure>
+              <button type="button" class="rtcl-expand" data-image="../assets/rtcl/outlet-page.png">
+                <img width="1206" height="2468" src="../assets/rtcl/outlet-page.png" alt="Publisher detail screen listing the outlet’s articles by recency" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Browse one publisher by recency.</figcaption>
+            </figure>
+            <figure>
+              <button type="button" class="rtcl-expand" data-image="../assets/rtcl/saved-articles.png">
+                <img width="1206" height="2468" src="../assets/rtcl/saved-articles.png" alt="Revisit showing saved articles in multiple languages and topics" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Revisit saved articles by topic.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="v12-feature" id="vocabulary">
+        <div class="v12-feature-header">
+          <div><span class="v12-stage">Design / 02</span><h2>Word cards that explain meaning and usage in context.</h2></div>
+          <p>Research on <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4428693" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; text-underline-offset: 3px;">contextual vocabulary learning</a> suggests that words can be remembered alongside the context in which they were encountered. rtcl preserves these associations by letting readers look up and save words directly from articles, then revisit their original sentences during review.</p>
+        </div>
+        <div class="rtcl-editorial-row rtcl-editorial-row--standard rtcl-vocab-row">
+          <div class="rtcl-editorial-media" aria-label="Contextual word card and saved vocabulary screenshots">
+            <figure>
+              <button type="button" class="rtcl-expand" data-image="../assets/rtcl/source-card.png">
+                <img width="1206" height="2468" src="../assets/rtcl/source-card.png" alt="Word card showing an explanation tied to the source sentence in the reader" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Look up a word in its article.</figcaption>
+            </figure>
+            <figure>
+              <button type="button" class="rtcl-expand" data-image="../assets/rtcl/saved-card.png">
+                <img width="1206" height="2468" src="../assets/rtcl/saved-card.png" alt="A saved word card retaining its original meaning and usage details" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Save to your personal vocabulary.</figcaption>
+            </figure>
+            <figure>
+              <button type="button" class="rtcl-expand" data-image="../assets/rtcl/saved-card2.png">
+                <img width="1206" height="2468" src="../assets/rtcl/saved-card2.png" alt="A saved vocabulary card ready to revisit with its source sentence" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Original context in all its glory.</figcaption>
+            </figure>
+          </div>
+          <div class="rtcl-editorial-copy">
+            <div class="rtcl-editorial-note">
+              <span class="rtcl-kicker">Contextual lookup</span>
+              <h3>Understand words without leaving the article.</h3>
+              <p>Tapping a word reveals its contextual meaning, grammatical form, other senses, and synonyms. Readers can save the breakdown without interrupting their reading flow.</p>
+            </div>
+            <div class="rtcl-editorial-note">
+              <span class="rtcl-kicker">Vocabulary study</span>
+              <h3>Keep the context for later review.</h3>
+              <p>Saved words retain their original sentence, linguistic details, and article source, allowing readers to revisit how they were used rather than memorize isolated definitions.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="v12-feature" id="speech">
+        <div class="v12-feature-header"><div><span class="v12-stage">Design / 03</span><h2>Listening and pronunciation practice within an article.</h2></div><p>A sentence the reader has just understood becomes material for speaking practice. <em>Listen</em>, <em>Echo</em>, and <em>Speak</em> organize the controls around hearing the passage, repeating it, and practicing aloud, with the original text still in view.</p></div>
+        <div class="rtcl-speech-model" aria-label="Listening and pronunciation modes">
+          <article><span class="rtcl-kicker">Mode 01 / Follow the narration</span><div class="rtcl-speech-model-heading"><img class="rtcl-speech-model-icon" src="../assets/rtcl/listen.svg" alt="" aria-hidden="true"><h3>Listen</h3></div><p>Choose from Apple’s system voices and adjust playback speed. Sentences highlight in sync with the narration, with a loop control to replay passages.</p></article>
+          <article><span class="rtcl-kicker">Mode 02 / Shadow the narrator</span><div class="rtcl-speech-model-heading"><img class="rtcl-speech-model-icon" src="../assets/rtcl/echo.svg" alt="" aria-hidden="true"><h3>Echo</h3></div><p><em>Echo</em> pauses after each sentence for readers to repeat what they heard. Speech recognition compares their transcript with the original, highlighting missed and misheard words alongside accuracy and speaking speed.</p></article>
+          <article><span class="rtcl-kicker">Mode 03 / Practice aloud</span><div class="rtcl-speech-model-heading"><img class="rtcl-speech-model-icon" src="../assets/rtcl/speak.svg" alt="" aria-hidden="true"><h3>Speak</h3></div><p>Readers practice independently without hearing the narration first. <em>Speak</em> provides the same performance feedback as <em>Echo</em>, making it a test of their unaided pronunciation.</p></article>
+        </div>
+        <div class="rtcl-editorial-row rtcl-editorial-row--standard rtcl-speech-row">
+          <div class="rtcl-editorial-media" aria-label="Playback controls and Echo practice screenshots">
+            <figure><button type="button" class="rtcl-expand" data-image="../assets/rtcl/playback-controls.webp"><video class="rtcl-demo" width="1206" height="2468" muted playsinline loop preload="none" poster="../assets/rtcl/playback-controls-poster.png" data-video="../assets/rtcl/playback-controls.mp4" data-webp="../assets/rtcl/playback-controls.webp" role="img" aria-label="Playback controls for selecting a listening or speaking mode"></video></button><figcaption>Choose a mode and customize playback.</figcaption></figure>
+            <figure><button type="button" class="rtcl-expand" data-image="../assets/rtcl/echo-during.png"><img src="../assets/rtcl/echo-during.png" width="1206" height="2468" alt="Echo practice in progress while the reader repeats a sentence" loading="lazy" decoding="async"></button><figcaption>Repeat a sentence during <em>Echo</em> practice.</figcaption></figure>
+            <figure><button type="button" class="rtcl-expand" data-image="../assets/rtcl/echo-complete.png"><img src="../assets/rtcl/echo-complete.png" width="1206" height="2468" alt="Completed Echo attempt with feedback against the source transcript" loading="lazy" decoding="async"></button><figcaption>Review the attempt against the source.</figcaption></figure>
+          </div>
+          <div class="rtcl-editorial-copy">
+            <div class="rtcl-editorial-note">
+              <span class="rtcl-kicker">Playback controls</span>
+              <h3>Choose how to practice, without leaving the article.</h3>
+              <p>Inline controls let readers select <em>Listen</em>, <em>Echo</em>, or <em>Speak</em> and configure narration options for the chosen mode. They expand when needed, then recede so the sentence and wider article remain in view.</p>
+            </div>
+            <div class="rtcl-editorial-note">
+              <span class="rtcl-kicker">Speech recognition</span>
+              <h3>Match the attempt to the original passage.</h3>
+              <p>After <em>Echo</em>, the recognized speech-to-text transcript is compared with the article’s original transcript. The comparison is designed to allow valid spoken variations (for example, “kg” may be recognized from the letters “K G”, or from “kilograms”) rather than requiring an exact character-for-character match.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="v12-feature" id="review">
+        <div class="v12-feature-header"><div><span class="v12-stage">Design / 04</span><h2>Reviewing, quizzing, and comparing saved vocabulary.</h2></div><p>The base app supports the full learning process: discover an article, read it, look up and save words, then review them until learned. The <em>rtcl Pro</em> paid subscription adds on-device Apple Intelligence features, including <em>Quiz</em> and <em>Compare</em>, for more ways to practice with the same vocabulary.</p></div>
+        <div class="rtcl-feature-split rtcl-review-split">
+          <figure class="rtcl-single-phone"><button type="button" class="rtcl-expand" data-image="../assets/rtcl/review.webp"><video class="rtcl-demo" width="1206" height="2468" muted playsinline loop preload="none" poster="../assets/rtcl/review-poster.png" data-video="../assets/rtcl/review.mp4" data-webp="../assets/rtcl/review.webp" role="img" aria-label="Vocabulary review card with an example sentence and swipe controls for rating recall"></video></button><figcaption>The familiar swipe-left-or-right interaction makes confidence rating intuitive.</figcaption></figure>
+          <div class="rtcl-notes">
+            <div>
+              <span class="rtcl-kicker">Review</span>
+              <h3>Recall a word, then check its sentence.</h3>
+              <p>Review cards reveal the answer and let readers indicate their recall. The review system retains confidence ratings, displays when a word is next due for review, and preserves unfinished sessions.</p>
+              <p>Rather than asking readers to manually select a confidence level, a custom spaced repetition algorithm based on <a href="https://super-memory.org/english/ol/sm2.htm" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; text-underline-offset: 3px;">SM-2</a> infers one of four levels from their swipe history. Review intervals lengthen as confidence grows, while weaker words resurface sooner and may reappear within the same session for reinforcement.</p>
+            </div>
+            <div class="rtcl-review-planned case-grid-divider" role="group" aria-labelledby="rtcl-review-planned-label">
+              <span class="rtcl-kicker" id="rtcl-review-planned-label">RTCL PRO · PLANNED FEATURES</span>
+              <div><h3>Build questions from saved words.</h3><p>Fill-in-the-blank sentences, multiple-choice questions, and listening prompts would use the reader’s vocabulary and quiz settings. The questions reuse material they encountered while reading.</p></div>
+              <div><h3>Compare the same word across articles.</h3><p><em>Usage Lab</em> would bring together sentences containing the same word or sense, with their sources attached. Seeing examples side by side helps readers notice differences in meaning, phrasing, and formality.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="v12-feature" id="progress">
+        <div class="v12-feature-header"><div><span class="v12-stage">Design / 05</span><h2>Daily goals and progress across languages.</h2></div><p>The profile brings language-learning activity into one place. Daily goals encourage consistent practice, while personalized statistics and activity history help readers understand how they’re progressing across languages.</p></div>
+        <div class="rtcl-supporting-notes">
+          <div class="rtcl-note case-grid-divider"><span class="rtcl-kicker">Today</span><h3>Build a consistent learning habit.</h3><p>Daily tasks encourage reading, saving words, and reviewing vocabulary. Awarded points contribute toward long-term milestones, eventually unlocking daily access to an <em>rtcl Pro</em> feature.</p></div>
+          <div class="rtcl-note case-grid-divider"><span class="rtcl-kicker">Stats</span><h3>Compare progress across languages.</h3><p>Readers can visualize metrics across selected languages and timeframes. Comparisons with the previous period help them contextualize their progress rather than viewing figures in isolation.</p></div>
+          <div class="rtcl-note case-grid-divider"><span class="rtcl-kicker">Activity</span><h3>Trace progress back to individual activities.</h3><p>A filterable chronological history connects progress to specific learning activities, with direct access to results from previous <em>Speak</em> and <em>Echo</em> sessions.</p></div>
+        </div>
+        <div class="rtcl-progress-gallery">
+          <figure><button type="button" class="rtcl-expand rtcl-progress-cycle" data-image="../assets/rtcl/daily-goals.png"><span class="rtcl-progress-fade"><img class="is-active" src="../assets/rtcl/daily-goals.png" width="1206" height="2468" alt="Daily checklist, points, and current level" loading="lazy" decoding="async"><img src="../assets/rtcl/language-progress.png" width="1206" height="2468" alt="Language level milestones and progress" aria-hidden="true" loading="lazy" decoding="async"></span></button><figcaption>Level names extend rtcl’s vowel-stripped branding.</figcaption></figure>
+          <figure><button type="button" class="rtcl-expand" data-image="../assets/rtcl/stats.png"><img src="../assets/rtcl/stats.png" width="1206" height="2468" alt="Statistics chart and summary cards filtered by language and week" loading="lazy" decoding="async"></button><figcaption>Consistent color encoding distinguishes languages across the chart and legend.</figcaption></figure>
+          <figure><button type="button" class="rtcl-expand" data-image="../assets/rtcl/activity.png"><img src="../assets/rtcl/activity.png" width="1206" height="2468" alt="Activity history showing reading, speaking and vocabulary events" loading="lazy" decoding="async"></button><figcaption>Distinct icons distinguish activity types at a glance.</figcaption></figure>
+        </div>
+      </section>
+
+
+      <!-- Selected brand assets; intentionally a caption-led gallery rather than another text section. -->
+      <section class="v12-feature rtcl-assets" id="assets" aria-labelledby="rtcl-assets-title">
+        <div class="v12-feature-header">
+          <div><span class="v12-stage">Visual identity</span><h2 id="rtcl-assets-title">The fun part.</h2></div>
+          <p>Some of the assets I’ve designed to give rtcl its personality, from typography and icons to animated mascots and interactions.</p>
+        </div>
+        <div class="rtcl-assets-group" aria-labelledby="rtcl-assets-wordmarks">
+          <h3 class="rtcl-assets-label" id="rtcl-assets-wordmarks">Wordmarks</h3>
+          <div class="rtcl-assets-grid rtcl-assets-grid--wordmarks">
+            <figure class="rtcl-assets-item"><div class="rtcl-assets-stage rtcl-assets-stage--wordmark"><img src="../assets/rtcl/rtclPro.svg" alt="rtcl Pro wordmark with yellow highlighter accent" loading="lazy" decoding="async"></div><figcaption>rtcl Pro · light</figcaption></figure>
+            <figure class="rtcl-assets-item rtcl-assets-item--dark"><div class="rtcl-assets-stage rtcl-assets-stage--wordmark rtcl-assets-stage--dark"><img src="../assets/rtcl/rtclPro-dark.svg" alt="rtcl Pro wordmark adapted for a dark surface" loading="lazy" decoding="async"></div><figcaption>rtcl Pro · dark</figcaption></figure>
+            <figure class="rtcl-assets-item"><div class="rtcl-assets-stage rtcl-assets-stage--wordmark"><img src="../assets/rtcl/rtclPro2.svg" alt="Experimental rtcl Pro wordmark with oversized lettering and yellow accents" loading="lazy" decoding="async"></div><figcaption>Alternate lockup · light</figcaption></figure>
+            <figure class="rtcl-assets-item rtcl-assets-item--dark"><div class="rtcl-assets-stage rtcl-assets-stage--wordmark rtcl-assets-stage--dark"><img src="../assets/rtcl/rtclPro-dark2.svg" alt="Experimental rtcl Pro wordmark adapted for a dark surface" loading="lazy" decoding="async"></div><figcaption>Alternate lockup · dark</figcaption></figure>
+          </div>
+        </div>
+        <div class="rtcl-assets-group" aria-labelledby="rtcl-assets-icons">
+          <h3 class="rtcl-assets-label" id="rtcl-assets-icons">App icons</h3>
+          <div class="rtcl-assets-grid rtcl-assets-grid--icons">
+            <figure class="rtcl-assets-item"><div class="rtcl-assets-stage rtcl-assets-stage--icon"><img width="1024" height="1024" src="../assets/rtcl/icon.png" alt="Black letter r on rtcl’s yellow app icon" loading="lazy" decoding="async"></div><figcaption>Default</figcaption></figure>
+            <figure class="rtcl-assets-item rtcl-assets-item--dark"><div class="rtcl-assets-stage rtcl-assets-stage--icon rtcl-assets-stage--dark"><img width="1024" height="1024" src="../assets/rtcl/icon-dark.png" alt="Yellow letter r on the dark app icon" loading="lazy" decoding="async"></div><figcaption>Dark</figcaption></figure>
+            <figure class="rtcl-assets-item rtcl-assets-item--neutral"><div class="rtcl-assets-stage rtcl-assets-stage--icon rtcl-assets-stage--neutral"><img width="1024" height="1024" src="../assets/rtcl/icon-clear.png" alt="Monochrome tinted rtcl app icon" loading="lazy" decoding="async"></div><figcaption>Clear</figcaption></figure>
+          </div>
+        </div>
+        <div class="rtcl-assets-group" aria-labelledby="rtcl-assets-motion">
+          <h3 class="rtcl-assets-label" id="rtcl-assets-motion">Animations</h3>
+          <div class="rtcl-assets-grid rtcl-assets-grid--motion">
+            <figure class="rtcl-assets-item"><div class="rtcl-assets-stage rtcl-assets-stage--motion"><img src="../assets/rtcl/read.gif" alt="Animated rtcl mascot reading" loading="lazy" decoding="async"></div><figcaption>Feed loading</figcaption></figure>
+            <figure class="rtcl-assets-item"><div class="rtcl-assets-stage rtcl-assets-stage--motion" style="position:relative;"><span aria-hidden="true" style="position:absolute;top:65%;left:47%;width:16%;aspect-ratio:1;background:#fff;transform:translate(-50%,-50%);z-index:0;"></span><img src="../assets/rtcl/name.gif" alt="Animated rtcl mascot wearing a name tag" loading="lazy" decoding="async" style="position:relative;z-index:1;"></div><figcaption>User onboarding</figcaption></figure>
+            <figure class="rtcl-assets-item rtcl-assets-item--wide"><div class="rtcl-assets-stage rtcl-assets-stage--motion rtcl-assets-stage--minimize rtcl-assets-stage--soft"><img src="../assets/rtcl/minimize-transparent.webp" alt="Article cards minimizing into floating bubbles above the rtcl navigation" loading="lazy" decoding="async"></div><figcaption>The navigator and minimized articles shrink to maximize reading space during scroll</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="v12-end" id="outcome">
+        <div class="v12-label">Outcome &amp; reflection</div>
+        <div class="v12-two-col"><h2>A working native product nearing user acceptance testing.</h2><p>rtcl has evolved from an experimental feed prototype into an integrated reading, speaking, and vocabulary-learning experience. With the core functionality in place, I’m preparing for user testing while developing a marketing and launch strategy.</p></div>
+        <div class="v12-end-notes">
+          <div class="case-grid-divider"><h3>What I learned</h3><p>Building rtcl independently taught me how to give tangible form to an idea. Bridging the gap between creative vision and technical execution, agentic coding extended my capabilities beyond interface design, enabling me to architect a complex backend and build a suite of intelligent learning tools without a dedicated engineering team.</p></div>
+          <div class="case-grid-divider"><h3>What I’m planning</h3><p>Beyond the initial release, I’m exploring contextual article briefings, social reading and vocabulary challenges, and personalized reading content. Alongside development, I’m planning the product’s positioning, marketing strategy, and App Store launch, which will also support the Statement of Use filing required to finalize its US trademark registration.</p></div>
+          <div class="case-grid-divider"><h3>What I’ll validate</h3><p>User testing will focus on the intuitiveness of core interactions, the effectiveness of contextual explanations, and the impact of sentence-based vocabulary review on long-term retention. I’ll also evaluate the accuracy and reliability of AI-generated learning content.</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  </div>
+</div>
+<dialog id="rtcl-lightbox" class="case-image-viewer" aria-labelledby="rtcl-dialog-title"><div class="rtcl-dialog-head"><strong id="rtcl-dialog-title"></strong><button type="button" id="rtcl-dialog-close">Close ×</button></div><div class="rtcl-dialog-scroll"><img id="rtcl-dialog-image" alt=""><video id="rtcl-dialog-video" muted playsinline loop preload="none" hidden></video></div></dialog>
+
+<script src="../case-study-layout.js"></script>
+<script id="portfolio-layout">
+
+
+(() => {
+  const configs=[
+    {shell:document.getElementById('case-study-shell'), scroll:document.getElementById('case-study-scroll'), body:document.getElementById('case-study-content'), type:'website'},
+    {shell:document.getElementById('customDashboards-case-shell'), scroll:document.getElementById('customDashboards-case-scroll'), body:document.querySelector('#customDashboards-case-shell .cd-body'), type:'dashboard'}
+  ].filter(x=>x.shell&&x.scroll&&x.body);
+  let busy=false;
+  function sharedGeometry(W,cell){
+    const pad=W<=760?20:36;
+    const maxWidth=Math.min(1100,Math.max(cell*3,W-pad*2));
+    let cols=Math.max(3,Math.floor(maxWidth/cell));
+
+
+
+    const mod=W>1050?12:W>760?6:W>540?2:1;
+    const residue=mod-1;
+    while(cols>3&&cols%mod!==residue)cols--;
+    const width=cols*cell;
+    // Share the homepage grid's x=0 origin; snap the centred column
+    // to the nearest whole cell so boxes and images stay inside its lines.
+    const left=Math.round(((innerWidth-width)/2)/cell)*cell;
+    return {cols,width,left,gridPhase:0};
+  }
+  const infoSelector='.v27-overview-card,.v12-impact,.v27-note,.v12-summary-block,.v33-goal-card,.case-surface,.cd-overview-card,.cd-impact,.cd-goal,.rtcl-placeholder,.rtcl-speech-model article';
+  const cellCeil=(value,cell)=>Math.ceil((value-.01)/cell)*cell;
+  const gridlineWidth=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gridline-width'))||1;
+  const gridEdgeInset=0;
+  function gridGeometry(phaseX,cell){
+    const lineX=value=>phaseX+Math.round((value-phaseX)/cell)*cell;
+    const lineY=value=>cellCeil(value,cell);
+    const contentEdge=line=>line+gridlineWidth;
+    const frame=(left,right)=>{
+      const start=contentEdge(lineX(left));
+      const end=lineX(right);
+      return {left:start-left,width:Math.max(1,end-start-gridEdgeInset)};
+    };
+    const topOffset=value=>Math.max(0,contentEdge(lineY(value))-value);
+    return {phaseX,cell,lineX,lineY,contentEdge,frame,topOffset};
+  }
+  function infoGeometry(x,cell){
+    const boxes=[...x.body.querySelectorAll(infoSelector)];
+
+
+    for(const el of boxes){
+      el.classList.add('portfolio-info-box');
+      for(const prop of ['--info-height','--info-width','--info-left','--info-top','--info-extra'])
+        el.style.removeProperty(prop);
+    }
+    const sr=x.scroll.getBoundingClientRect();
+    for(const el of boxes){
+      const r=el.getBoundingClientRect();
+      const localX=r.left-sr.left+x.scroll.scrollLeft;
+      const rightX=r.right-sr.left+x.scroll.scrollLeft;
+      const frame=x.grid.frame(localX,rightX);
+      el.style.setProperty('--info-width',frame.width+'px');
+      el.style.setProperty('--info-left',frame.left+'px');
+    }
+
+
+    const rows=[];
+    for(const el of boxes){
+      const r=el.getBoundingClientRect();
+      let row=rows.find(row=>row.parent===el.parentElement&&Math.abs(row.y-r.top)<1);
+      if(!row){row={parent:el.parentElement,y:r.top,items:[]};rows.push(row);}
+      row.items.push({el,natural:r.height});
+    }
+    for(const row of rows){
+      const naturalHeight=Math.max(...row.items.map(item=>item.natural));
+      let height=cellCeil(naturalHeight+gridlineWidth,cell)-gridlineWidth;
+      if(height<naturalHeight)height+=cell;
+      for(const {el,natural} of row.items){
+        el.style.setProperty('--info-height',height+'px');
+
+
+        el.style.setProperty('--info-extra',Math.max(0,height-natural)+'px');
+      }
+    }
+  }
+  function paintInfoCells(x,cell){
+    const sr=x.scroll.getBoundingClientRect();
+    for(const el of x.body.querySelectorAll(infoSelector)){
+      const y=el.getBoundingClientRect().top-sr.top+x.scroll.scrollTop;
+      el.style.setProperty('--info-top',x.grid.topOffset(y)+'px');
+    }
+  }
+  function alignRowsToGrid(x,cell){
+
+
+    const selectors=x.type==='website'?
+       [['.v27-overview-cards',null],['.v12-impact',null],['.v27-problem-aside','.v27-note']]:
+       [['.cd-overview',null],['.cd-impact',null],['.cd-goals','.cd-goal']];
+    const rows=selectors.map(([selector,inner])=>{
+      const el=x.body.querySelector(selector);
+      return el?{el,inner:inner?el.querySelector(inner):el}:null;
+    }).filter(row=>row&&row.inner);
+
+    rows.forEach(({el})=>el.style.removeProperty('margin-top'));
+    const sr=x.scroll.getBoundingClientRect();
+    for(const {el,inner} of rows){
+      const computed=parseFloat(getComputedStyle(el).marginTop)||0;
+      const y=inner.getBoundingClientRect().top-sr.top+x.scroll.scrollTop;
+
+      const delta=x.grid.lineY(y)-y;
+      if(delta>0.035 && delta<cell-0.035){
+        el.style.setProperty('margin-top',(computed+delta).toFixed(3)+'px','important');
+      }
+    }
+
+
+
+    if(x.type==='website'){
+      const goals=x.body.querySelector('.v12-goals-inner');
+      const card=goals?.querySelector('.v33-goal-card');
+      if(goals&&card){
+        goals.style.removeProperty('margin-top');
+        goals.style.removeProperty('top');
+        goals.style.setProperty('position','relative','important');
+        const y=card.getBoundingClientRect().top-sr.top+x.scroll.scrollTop;
+        const delta=x.grid.lineY(y)-y;
+        if(delta>0.06&&delta<cell-0.06)
+          goals.style.setProperty('top',delta.toFixed(3)+'px','important');
+      }
+    }
+  }
+  function alignMediaTops(x,cell){
+    const selector='.v26-device-stage,.v12-compare,.v12-large-media,.v12-explorer-preview,.brand-unified,.v12-shot,.v12-gallery button,#clients .v12-proof-strip img,.cd-shot,.rtcl-editorial-row,.rtcl-evolution-gallery,.rtcl-review-split,.rtcl-single-phone,.rtcl-progress-gallery .rtcl-expand,#assets .rtcl-assets-grid';
+    const frames=[...x.body.querySelectorAll(selector)].filter(el=>!el.parentElement.closest(selector));
+    for(const el of frames){
+      el.classList.remove('portfolio-grid-media');
+      el.style.removeProperty('--media-grid-offset');
+      el.style.removeProperty('--media-base-bottom');
+      el.style.removeProperty('--media-grid-left');
+      el.style.removeProperty('--media-grid-width');
+      if(el.matches('.brand-unified'))el.style.removeProperty('--brand-grid-tail');
+    }
+    const sr=x.scroll.getBoundingClientRect();
+    for(const el of frames){
+      const r=el.getBoundingClientRect();if(!r.width||!r.height)continue;
+
+      const y=el.matches('.brand-unified,#clients .v12-proof-strip img')
+        ?r.top-x.body.getBoundingClientRect().top
+        :r.top-sr.top+x.scroll.scrollTop;
+      const offset=x.grid.topOffset(y);
+      const localX=r.left-sr.left+x.scroll.scrollLeft;
+      const rightX=r.right-sr.left+x.scroll.scrollLeft;
+      const frame=x.grid.frame(localX,rightX);
+      if(el.matches('.brand-unified')){
+        const tail=Math.max(0,cellCeil(r.height-1e-6,cell)-r.height);
+        el.style.setProperty('--brand-grid-tail',tail+'px');
+      }
+      const bottom=parseFloat(getComputedStyle(el).marginBottom)||0;
+      el.style.setProperty('--media-grid-offset',offset+'px');
+      el.style.setProperty('--media-grid-left',frame.left+'px');
+      el.style.setProperty('--media-grid-width',frame.width+'px');
+      el.style.setProperty('--media-base-bottom',bottom+'px');
+      el.classList.add('portfolio-grid-media');
+    }
+  }
+  function alignCaseStudyDividers(x,dividers){
+    const sr=x.scroll.getBoundingClientRect();
+    const {cell}=x.grid;
+    for(const el of dividers){
+      const y=el.getBoundingClientRect().top-sr.top+x.scroll.scrollTop;
+      const line=el.matches('.rtcl-review-planned')?Math.floor((y+.01)/cell)*cell:x.grid.lineY(y);
+      el.style.setProperty('--case-divider-offset',(line-y).toFixed(3)+'px');
+    }
+  }
+  function alignCaseStudyGrid(x,cell){
+    const sr=x.scroll.getBoundingClientRect();
+    alignCaseStudyDividers(x,x.body.querySelectorAll('.case-grid-divider'));
+    const marks=x.body.querySelectorAll('.rtcl-context-mark');
+    for(const mark of marks){
+      mark.style.removeProperty('--case-grid-mark-top-offset');
+      mark.style.removeProperty('--case-grid-mark-left-offset');
+      mark.style.removeProperty('--case-grid-mark-width');
+    }
+    for(const mark of marks){
+      const divider=mark.closest('.case-grid-divider');
+      if(!divider)continue;
+      const dividerY=divider.getBoundingClientRect().top-sr.top+x.scroll.scrollTop;
+      const markRect=mark.getBoundingClientRect();
+      const markY=markRect.top-sr.top+x.scroll.scrollTop;
+      const markX=markRect.left-sr.left+x.scroll.scrollLeft;
+      const markFrame=x.grid.frame(markX,markX+markRect.width);
+      const targetY=x.grid.contentEdge(x.grid.lineY(dividerY)+cell);
+      mark.style.setProperty('--case-grid-mark-top-offset',(targetY-markY).toFixed(3)+'px');
+      mark.style.setProperty('--case-grid-mark-left-offset',markFrame.left.toFixed(3)+'px');
+      mark.style.setProperty('--case-grid-mark-width',markFrame.width+'px');
+    }
+    for(const arrow of x.body.querySelectorAll('.curate-arrow')){
+      if(innerWidth<=600){arrow.style.removeProperty('--curate-chevron-top');continue;}
+      const article=arrow.nextElementSibling;
+      const heading=article?.querySelector('.curate-entity-heading');
+      const description=article?.querySelector('p');
+      if(!heading||!description)continue;
+      const centre=(heading.getBoundingClientRect().top+description.getBoundingClientRect().bottom)/2;
+      arrow.style.setProperty('--curate-chevron-top',(centre-arrow.getBoundingClientRect().top).toFixed(3)+'px');
+    }
+  }
+  function coverGeometry(x,cell,W){
+    const shell=x.body.querySelector('.v26-hero-shell');
+    const meta=shell.querySelector('.v26-hero-eyebrow');
+    const back=x.shell.querySelector('.case-back');
+    const right=x.shell.querySelector('.case-header-links');
+    shell.classList.remove('case-cover-desktop');
+    shell.classList.remove('case-meta-inline');
+    const vr=x.scroll.getBoundingClientRect(),br=back.getBoundingClientRect(),rr=right.getBoundingClientRect();
+    const mr=meta.getBoundingClientRect(),cx=vr.left+W/2;
+    const fits=cx-mr.width/2>=br.right+cell*2&&cx+mr.width/2<=rr.left-cell*2;
+    shell.classList.toggle('case-meta-inline',fits);
+    shell.style.setProperty('--case-meta-top',(br.top-vr.top+(br.height-mr.height)/2)+'px');
+    window.alignCaseStudyHeaderInk(x.shell,right,br,rr,vr,cell);
+    const navBottom=Math.max(br.bottom,rr.bottom)-vr.top;
+    shell.style.setProperty('--case-nav-reserve',Math.ceil(navBottom+cell)+'px');
+    shell.style.removeProperty('--rtcl-title-offset');
+    shell.style.removeProperty('--rtcl-deck-offset');
+    shell.style.removeProperty('--rtcl-hero-scale');
+    const H=window.caseStudyCoverHeight(x.scroll);
+    const desktop=Math.max(0,Math.min(1,(W-1000)/200))*Math.max(0,Math.min(1,(W/H-1.05)/.35));
+    if(desktop){
+      const title=shell.querySelector('h1'),deck=shell.querySelector('.v26-hero-description');
+      const origin=shell.getBoundingClientRect().top,metaBottom=meta.getBoundingClientRect().bottom-origin;
+      const titleHeight=(parseFloat(getComputedStyle(title).lineHeight)||0)*2;
+      const deckHeight=(parseFloat(getComputedStyle(deck).lineHeight)||0)*3;
+      const padding=cell*2,ratio=1284/2048,laptopRatio=3123/5312;
+      const maxHeight=Math.min(H-2*metaBottom-2*titleHeight-4*padding,H-2*deckHeight-4*padding);
+      const phoneLimit=(H/4-deckHeight/2-padding)/(ratio-.75*laptopRatio);
+      const laptopWidth=Math.min(900,W*.58,H*.9,maxHeight/laptopRatio,phoneLimit,Math.min(1080,W-cell*2));
+      if(laptopWidth>=320){
+        const target=(metaBottom+(H-laptopWidth*laptopRatio)/2)/2;
+        const rect=title.getBoundingClientRect(),current=rect.top-origin+rect.height/2;
+        shell.style.setProperty('--rtcl-title-offset',((target-current)*desktop)+'px');
+        shell.style.setProperty('--rtcl-hero-scale',1-.1*desktop);
+        const deckRect=deck.getBoundingClientRect();
+        const deckCurrent=deckRect.top-origin+deckRect.height/2;
+        const deckTarget=(H+(H+laptopWidth*laptopRatio)/2)/2;
+        shell.style.setProperty('--rtcl-deck-offset',((deckTarget-deckCurrent)*desktop)+'px');
+      }
+    }
+  }
+  function layout(){
+    document.documentElement.style.setProperty('--cell',(innerWidth<620?12.4:innerWidth<900?15:14.5)+'px');
+    const cell=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cell'))||14.5;
+    for(const x of configs){
+      if(x.shell.hidden || !x.scroll.clientWidth)continue;
+      const W=x.scroll.clientWidth;
+      x.geom=sharedGeometry(W,cell);
+      const g=x.geom;
+      x.grid=gridGeometry(Number(g.gridPhase.toFixed(3)),cell);
+      x.body.style.setProperty('--portfolio-grid-edge-inset',gridEdgeInset+'px');
+      x.scroll.style.setProperty('--portfolio-grid-phase',x.grid.phaseX+'px');
+      x.shell.style.setProperty('--portfolio-scrollbar-width',(innerWidth-W).toFixed(3)+'px');
+      x.body.style.setProperty('--portfolio-case-width',g.width.toFixed(3)+'px');
+      x.body.style.setProperty('--portfolio-case-left',g.left.toFixed(3)+'px');
+      x.body.style.setProperty('--portfolio-three-col',String(Math.floor((g.cols-2)/3)));
+      x.body.style.setProperty('--portfolio-two-col',String(Math.floor((g.cols-1)/2)));
+      if(x.type==='website'){
+        const photoCols=Math.max(8,Math.floor((g.cols-25)/3));
+        x.body.style.setProperty('--rtcl-editorial-phone-cols',String(photoCols));
+        x.body.style.setProperty('--rtcl-editorial-photo-cols',String(photoCols*3+2));
+        x.body.style.setProperty('--rtcl-editorial-full-phone-cols',String(Math.max(1,Math.floor((g.cols-2)/3))));
+        const wordmarkFirstCols=Math.floor((g.cols-1)/2);
+        const iconBaseCols=Math.floor((g.cols-2)/3);
+        const iconRemainder=(g.cols-2)%3;
+        const motionBaseCols=Math.floor(g.cols/4);
+        const motionRemainder=g.cols%4;
+        x.body.style.setProperty('--rtcl-wordmark-first-cols',String(wordmarkFirstCols));
+        x.body.style.setProperty('--rtcl-wordmark-second-cols',String(g.cols-wordmarkFirstCols-1));
+        x.body.style.setProperty('--rtcl-icon-first-cols',String(iconBaseCols+(iconRemainder>0?1:0)));
+        x.body.style.setProperty('--rtcl-icon-second-cols',String(iconBaseCols+(iconRemainder>1?1:0)));
+        x.body.style.setProperty('--rtcl-icon-third-cols',String(iconBaseCols));
+        x.body.style.setProperty('--rtcl-motion-first-cols',String(motionBaseCols+(motionRemainder>0?1:0)));
+        x.body.style.setProperty('--rtcl-motion-second-cols',String(motionBaseCols+(motionRemainder>1?1:0)));
+        x.body.style.setProperty('--rtcl-motion-third-cols',String(motionBaseCols+(motionRemainder>2?1:0)));
+        x.body.style.setProperty('--rtcl-motion-fourth-cols',String(motionBaseCols));
+        x.body.style.setProperty('--rtcl-motion-mobile-first-cols',String(Math.floor(g.cols/2)));
+        x.body.style.setProperty('--rtcl-motion-mobile-second-cols',String(Math.ceil(g.cols/2)));
+        // Identical cell widths on both paired stages; central stage takes the remainder.
+        let processOuterCols=Math.floor((g.cols-2)/3);
+        if(processOuterCols%2===0)processOuterCols--;
+        processOuterCols=Math.max(5,processOuterCols);
+        x.body.style.setProperty('--rtcl-process-outer-cols',String(processOuterCols));
+        x.body.style.setProperty('--rtcl-process-middle-cols',String(Math.max(3,g.cols-processOuterCols*2-2)));
+        x.body.style.setProperty('--rtcl-process-phone-cols',String((processOuterCols-1)/2));
+      }
+      if(x.type==='website'){
+
+        x.body.style.setProperty('--v30-shell-width',g.width+'px');
+        x.body.style.setProperty('--v30-shell-left',g.left+'px');
+        x.body.style.setProperty('--v31-aside-cols',String(Math.max(14,Math.floor(g.cols*.33))));
+        x.body.style.setProperty('--v31-goal-cols',String(Math.floor((g.cols-2)/3)));
+        x.body.style.setProperty('--v31-pair-cols',String(Math.floor((g.cols-1)/2)));
+        x.body.style.setProperty('--v31-compare-rows',String(Math.ceil(g.cols*649/2048)));
+        x.body.style.setProperty('--v31-map-rows',String(Math.round(700/cell)));
+        x.body.style.setProperty('--v31-shot-rows',String(Math.round(355/cell)));
+      }
+      window.alignCaseStudySpacing(x,cell,true);
+      coverGeometry(x,cell,W);
+      infoGeometry(x,cell);
+      alignRowsToGrid(x,cell);
+      window.alignCaseStudyLabels(x,cell);
+      alignMediaTops(x,cell);
+      paintInfoCells(x,cell);
+      alignCaseStudyGrid(x,cell);
+      window.alignCaseStudyVisualLabels(x,cell,'.v12-label,.v12-stage,.cd-index,.rtcl-kicker:not(.rtcl-speech-model .rtcl-kicker),.rtcl-assets-label');
+      window.alignCaseStudySpacing(x,cell);
+    }
+  }
+  function schedule(){if(busy)return;busy=true;requestAnimationFrame(()=>{busy=false;layout()})}
+  for(const x of configs){
+    new MutationObserver(schedule).observe(x.shell,{attributes:true,attributeFilter:['hidden']});
+    new MutationObserver(schedule).observe(x.body,{childList:true,subtree:true});
+    const progressDividers=x.body.querySelectorAll('#progress .case-grid-divider');
+    if(progressDividers.length)new ResizeObserver(()=>{
+      if(x.grid&&!x.shell.hidden)alignCaseStudyDividers(x,progressDividers);
+    }).observe(x.body);
+  }
+  window.addEventListener('portfolio-case-ready',schedule);
+  window.addEventListener('resize',schedule,{passive:true});
+  document.fonts?.ready.then(schedule);
+  document.fonts?.addEventListener('loadingdone',schedule);
+
+
+  let imageLayoutTimer=0;
+  for(const x of configs){
+    x.body.addEventListener('load',()=>{
+      if(x.shell.hidden)return;
+      clearTimeout(imageLayoutTimer);
+      imageLayoutTimer=setTimeout(schedule,120);
+    },true);
+  }
+  schedule();
+})();
+</script>
+<script>
+
+(() => {
+  const roots=[
+    document.querySelector('#case-study-shell .case-body'),
+    document.querySelector('#case-study-shell .case-study-topbar'),
+    document.querySelector('#customDashboards-case-shell .cd-body'),
+    document.querySelector('#customDashboards-case-shell .cd-floating-nav')
+  ].filter(Boolean);
+  const excluded='script,style,noscript,svg,canvas,.portfolio-info-box,.v27-overview-card,.v12-impact,.v27-note,.v12-summary-block,.v33-goal-card,.case-surface,.cd-overview-card,.cd-impact,.cd-goal,.cd-contrast,.cd-block-model,.cd-shot,.cd-wide-shot,.cd-tall,.v12-compare,.v12-shot,.v12-large-media,.v12-explorer-preview,.v12-map-panel,.brand-unified,.brand-tools-dark,.brand-transition,.rtcl-expand,.rtcl-card-figure,.rtcl-planned,.rtcl-speech-model,.rtcl-evidence,.rtcl-roadmap,.rtcl-assets-item';
+  const registered=new WeakSet();
+  const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries)
+      target.classList.toggle('is-glowing',isIntersecting);
+  },{rootMargin:'160px 0px',threshold:0}):null;
+  function registerTextGlow(){
+    for(const root of roots){
+      const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+      let node;
+      while(node=walker.nextNode()){
+        if(!node.textContent.trim())continue;
+        const el=node.parentElement;
+        if(!el||registered.has(el)||el.closest(excluded))continue;
+        registered.add(el);
+        el.classList.add('portfolio-glow-text');
+        if(observer)observer.observe(el);
+        else el.classList.add('is-glowing');
+      }
+    }
+  }
+  window.addEventListener('portfolio-case-ready',registerTextGlow);
+  registerTextGlow();
+})();
+</script>
+<script>
+(() => {
+ const dialog=document.getElementById('rtcl-lightbox'),picture=document.getElementById('rtcl-dialog-image'),title=document.getElementById('rtcl-dialog-title');
+ const dialogVideo=document.getElementById('rtcl-dialog-video');
+ const demos=[...document.querySelectorAll('.rtcl-demo')];
+ const visibleDemos=new Set();
+ const supportsVideo=!!dialogVideo.canPlayType('video/mp4; codecs="avc1.640034"');
+ function loadDemo(video){
+  if(video.hasAttribute('src'))return;
+  video.preload='auto';
+  video.src=video.dataset.video;
+ }
+ function useWebP(video){
+  if(!video.isConnected)return;
+  const image=new Image(video.width,video.height);
+  image.alt=video.getAttribute('aria-label');
+  image.decoding='async';
+  image.loading='lazy';
+  image.src=video.dataset.webp;
+  video.replaceWith(image);
+  demoObserver.unobserve(video);
+  visibleDemos.delete(video);
+ }
+ function updateDemos(){
+  for(const demo of visibleDemos){
+   if(document.hidden||dialog.open){demo.pause();continue}
+   loadDemo(demo);
+   demo.play().catch(error=>{if(error.name!=='AbortError')useWebP(demo)});
+  }
+ }
+ const demoObserver=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+   if(isIntersecting)visibleDemos.add(target);
+   else{visibleDemos.delete(target);target.pause()}
+  }
+  updateDemos();
+ });
+ for(const demo of demos){
+  if(!supportsVideo){useWebP(demo);continue}
+  demo.addEventListener('error',()=>useWebP(demo),{once:true});
+  demoObserver.observe(demo);
+ }
+ if(supportsVideo)document.addEventListener('portfolio-case-preload',()=>{
+  demos.filter(demo=>demo.isConnected).forEach(loadDemo);
+ },{once:true});
+ document.addEventListener('visibilitychange',updateDemos);
+
+ function showExpandedImage(src){
+  dialogVideo.hidden=true;
+  picture.hidden=false;
+  picture.src=src;
+ }
+ function restoreExpandedWebP(){
+  if(dialog.open&&!dialogVideo.hidden){
+   showExpandedImage(dialogVideo.dataset.webp);
+   picture.focus({preventScroll:true});
+  }
+ }
+ dialogVideo.addEventListener('error',restoreExpandedWebP);
+ dialog.addEventListener('close',()=>{
+  dialogVideo.pause();
+  if(picture.getAttribute('src')?.endsWith('.webp'))picture.removeAttribute('src');
+  updateDemos();
+ });
+ const progressCycle=document.querySelector('.rtcl-progress-cycle');
+ if(progressCycle){
+  const images=[...progressCycle.querySelectorAll('img')];
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let active=0,visible=false,timer=null;
+  function cycle(){
+   clearInterval(timer);timer=null;
+   if(!visible||motion.matches)return;
+   timer=setInterval(async()=>{
+    const next=1-active;
+    try{await images[next].decode()}catch{return}
+    if(!visible||motion.matches)return;
+    active=next;
+    images.forEach((img,i)=>{
+     const on=i===active;
+     img.classList.toggle('is-active',on);
+     if(on)img.removeAttribute('aria-hidden');else img.setAttribute('aria-hidden','true');
+    });
+    progressCycle.dataset.image=images[active].getAttribute('src');
+   },4000);
+  }
+  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;cycle()},{threshold:.1}).observe(progressCycle);
+  motion.addEventListener('change',cycle);
+ }
+ // Delegate so existing captures and added screenshot slots share the same lightbox.
+ document.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-image]');
+  if(!button)return;
+  const image=button.querySelector('img.is-active, img:not([aria-hidden="true"])');
+  const demo=button.querySelector('video');
+  picture.alt=image?.alt||demo?.getAttribute('aria-label')||'';
+  title.textContent=window.getCaseStudyFigureCaption(button)||picture.alt;
+  if(demo&&button.dataset.image===demo.dataset.webp){
+   picture.hidden=true;
+   dialogVideo.hidden=false;
+   dialogVideo.poster=demo.poster;
+   dialogVideo.dataset.description=picture.alt;
+   dialogVideo.dataset.webp=demo.dataset.webp;
+   if(dialogVideo.getAttribute('src')!==demo.dataset.video)dialogVideo.src=demo.dataset.video;
+   dialogVideo.currentTime=0;
+  }else showExpandedImage(button.dataset.image);
+  dialog.showModal();dialog.querySelector('.rtcl-dialog-scroll').scrollTop=0;
+  if(!dialogVideo.hidden)dialogVideo.play().catch(restoreExpandedWebP);
+  updateDemos();
+ });
+ // Missing files keep their labelled placeholder; no blank or mock screenshot is needed.
+ document.querySelectorAll('figure[data-visual]').forEach(figure=>{
+  const capture=new Image();
+  capture.alt=figure.dataset.alt||window.getCaseStudyFigureCaption(figure);
+  capture.decoding='async';
+  capture.addEventListener('load',()=>{
+   const placeholder=figure.querySelector('.rtcl-placeholder');
+   if(!placeholder)return;
+   const button=document.createElement('button');
+   button.type='button';button.className='rtcl-expand';
+   button.dataset.image=capture.src;
+   button.setAttribute('aria-label','Expand '+capture.alt);
+   button.append(capture);placeholder.replaceWith(button);
+   figure.classList.add('rtcl-has-image');
+   window.dispatchEvent(new Event('portfolio-case-ready'));
+  });
+  capture.src=new URL('../assets/rtcl/'+figure.dataset.visual,location.href).href;
+ });
+ document.getElementById('rtcl-dialog-close').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+ document.querySelector('.rtcl-skip').addEventListener('click',e=>{e.preventDefault();const target=document.getElementById('overview');target.scrollIntoView();target.focus({preventScroll:true})});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open&&!e.defaultPrevented&&window===window.top)location.href='../index.html#rtcl'});
+})();
+</script>
+</body>
+</html>

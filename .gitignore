@@ -1,1 +1,14 @@
+# macOS
 .DS_Store
+
+# Archived files and internal documentation
+ignore/
+
+# Editor settings
+.vscode/
+
+# Local development
+dev_server.py
+dev-hot-update.js
+dev-preview.js
+__pycache__/

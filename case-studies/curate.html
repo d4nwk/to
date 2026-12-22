@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9efeb">
+<meta name="description" content="Dan Stollenwerk — CURATE. Designing a governed curriculum workflow with adaptive forms, contextual validation and review.">
+<title>CURATE — Dan Stollenwerk</title>
+<style>@view-transition{navigation:auto}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<script src="../case-glyph-transition.js"></script>
+<link rel="icon" href="data:,">
+<style>
+html,body{height:100%}body{overflow:hidden}
+#case-study-shell{opacity:1;pointer-events:auto}
+#case-study-shell .case-study-topbar a{pointer-events:auto}
+#case-study-shell .case-body .v12-impact-item b.curate-impact-metric{color:var(--coral)}
+.curate-hero-image{display:block;width:100%;height:auto;object-fit:contain}
+.curate-hero-panel{width:min(860px,100%);padding:calc(var(--cell)*1.3);background:#fff;border:0;text-align:left}
+.curate-hero-panel svg{width:38px;height:38px;color:var(--coral);margin-bottom:16px}
+#case-study-shell .case-body .curate-hero-panel h2{font:700 clamp(23px,3vw,36px)/1.15 Ubuntu,Arial,sans-serif;letter-spacing:-.04em;margin:0 0 14px;color:#0a2c2e}
+#case-study-shell .case-body .curate-hero-panel p{font-size:14px;color:#536b68;margin:0;max-width:560px}
+.curate-kicker{display:block;font:700 10px/1.5 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#b95849;margin-bottom:12px}
+.curate-shell .curate-panel{padding:var(--case-container-padding)}
+.curate-shell .curate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cell)}
+.curate-shell .curate-panel h3,.curate-shell .curate-note h3{font:700 clamp(20px,1.55vw,25px)/1.16 Ubuntu,Arial,sans-serif;letter-spacing:-.035em;margin:0 0 calc(var(--cell)*.45);color:#0a2c2e}
+.curate-shell .curate-panel p,.curate-shell .curate-note p{font:400 14px/1.55 Inter,Arial,sans-serif;color:#536b68;margin:0}
+.curate-shell .curate-panel strong{color:#0a2c2e}
+.curate-shell .curate-caption{font:400 12px/1.6 var(--case-font-body);color:var(--case-text-muted);margin:12px 0 0}
+.curate-shell .curate-spaced{margin-top:var(--cell)}
+.curate-shell .curate-note{padding-top:24px}
+.curate-shell .curate-rule{border-left:3px solid #b95849;padding:18px 24px;background:rgba(255,255,255,.7);margin-top:var(--cell)}
+.curate-shell .curate-rule p{margin:0;color:#536b68;font-size:14px}
+.curate-shell .curate-rule strong{color:#0a2c2e}
+#case-study-shell .case-body .curate-model-box.portfolio-info-box.portfolio-info-box.portfolio-info-box{padding:var(--cell)!important;gap:var(--cell)!important;height:calc(var(--info-height) - var(--cell))!important}
+#case-study-shell .case-body .curate-model-box .curate-kicker{position:relative;left:calc(var(--info-padding) - var(--cell));top:calc(var(--info-padding) - var(--cell) - (var(--cell) - 15px)/2);line-height:var(--cell);margin:0}
+#case-study-shell .case-body .curate-model article{background:transparent!important}
+#case-study-shell .case-body .curate-model{margin-left:-1px;margin-right:-1px}
+.curate-shell .curate-model{--entity-padding:calc(var(--cell)*1.3);--entity-heading-gap:12px;display:grid;grid-template-columns:minmax(0,1fr) var(--cell) minmax(0,1fr) var(--cell) minmax(0,1fr);gap:0;align-items:stretch}
+.curate-shell .curate-model article{padding:var(--entity-padding);border-top:3px solid var(--entity);background:transparent!important;min-height:0}
+.curate-shell .curate-model h3{font:700 24px/1.2 Ubuntu,Arial,sans-serif;letter-spacing:-.04em;margin:0 0 9px}
+.curate-shell .curate-model p{font-size:13px;color:#536b68;margin:0}
+.curate-shell .curate-arrow{position:relative;display:flex;align-items:center;justify-content:center;color:#607875;--case-chevron-size:37.5px;text-indent:0}
+#case-study-shell .curate-arrow>.case-back-chevron{position:absolute;z-index:1;left:auto;right:calc(var(--entity-heading-gap) - var(--entity-padding));top:var(--curate-chevron-top,50%);width:16px;height:32px;justify-content:center;transform:translateY(-50%)}
+.curate-shell .curate-arrow-glyph{transform:translateY(-2px)}
+.curate-shell .curate-arrow::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(to right,var(--from),var(--to))}
+.curate-shell .curate-entity-heading{display:flex;align-items:center;min-height:32px;gap:var(--entity-heading-gap,12px);margin-bottom:9px}
+.curate-shell .curate-panel .curate-entity-heading h3{margin:0}
+.curate-shell .curate-entity-icon{display:block;flex:none;width:28px;height:28px;background-color:var(--entity);-webkit-mask:var(--entity-icon) center/contain no-repeat;mask:var(--entity-icon) center/contain no-repeat;mask-mode:alpha}
+.curate-shell .curate-number{width:26px;height:30px;object-fit:contain;object-position:left;margin-bottom:20px}
+.curate-shell .curate-placeholder{min-height:230px;background:rgba(255,255,255,.6);border:1px dashed #91a5a0;display:grid;place-items:center;text-align:center;padding:32px}
+.curate-shell .curate-placeholder strong{display:block;font:500 22px/1.25 Ubuntu,Arial,sans-serif;letter-spacing:-.03em;margin-bottom:10px}
+.curate-shell .curate-placeholder p{font-size:13px;line-height:1.65;color:#536b68;margin:0 auto;max-width:500px}
+.curate-shell .curate-placeholder-path{display:block;margin-top:16px;font:12px/1.5 'Space Mono',monospace;color:#0a2c2e;overflow-wrap:anywhere}
+.curate-skip{position:fixed;top:10px;left:20px;transform:translateY(-200%);z-index:100;background:#fff;padding:14px}
+.curate-skip:focus{transform:none}
+#case-study-shell a:focus-visible,#case-study-shell button:focus-visible,#case-study-shell summary:focus-visible{outline:2px solid #007782;outline-offset:5px}
+#case-study-shell .case-body section{scroll-margin-top:110px}
+#curate-lightbox{max-width:95vw;width:1100px;max-height:90svh;padding:20px;background:var(--paper);border:0}
+#curate-lightbox::backdrop{background:rgba(10,44,46,.85)}
+#curate-lightbox .curate-dialog-head{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:16px}
+#curate-lightbox button{padding:10px;border:1px solid #8b9e98;background:white;min-height:44px}
+#curate-lightbox img{display:block;width:100%;height:auto}
+@media(max-width:600px){.curate-shell .curate-pair{grid-template-columns:1fr}.curate-shell .curate-model{grid-template-columns:1fr}.curate-shell .curate-model article{min-height:0}.curate-shell .curate-arrow{min-height:38px}#case-study-shell .curate-arrow>.case-back-chevron{left:50%;right:auto;top:50%;transform:translate(-50%,-50%) rotate(90deg)}.curate-shell .curate-arrow-glyph{transform:translateY(-2px)}
+.curate-shell .curate-arrow::before{left:50%;right:auto;top:0;width:3px;height:100%;background:linear-gradient(to bottom,var(--from),var(--to));opacity:.3}.curate-shell .curate-model{--entity-heading-gap:10px}.curate-shell .curate-placeholder{min-height:180px;padding:25px}.curate-shell th,.curate-shell td{padding:14px 12px;font-size:12px}#case-study-shell .case-back{min-height:44px}.curate-hero-panel svg{width:30px;height:30px;margin-bottom:10px}#case-study-shell .case-body .curate-hero-panel p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* CURATE editorial media — shared portfolio grid, no decorative image containers. */
+.curate-shell figure{margin:0;min-width:0}
+.curate-shell .curate-figure{margin:0;min-width:0}
+.curate-shell .curate-figure figcaption{font:400 12px/1.6 var(--case-font-body);color:var(--case-text-muted);margin:12px 0 0}
+.curate-shell .curate-figure figcaption strong{color:#0a2c2e}
+.curate-shell .curate-figure figcaption.curate-relationship-caption{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--cell)*1.5)}
+@media(max-width:600px){.curate-shell .curate-figure figcaption.curate-relationship-caption{grid-template-columns:1fr}}
+.curate-shell .curate-figure figcaption .curate-warning-text{color:#98650b}
+.curate-shell .curate-figure figcaption .curate-error-text{color:#a13e36}
+.curate-shell .curate-media-label{display:block;font:700 10px/1.5 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#007782;margin:0 0 calc(var(--cell)*.65)}
+.curate-shell .curate-figure > button{display:block;width:100%;padding:0;border:0;border-radius:0;background:none;text-align:left;cursor:zoom-in;min-width:0}
+.curate-shell .curate-figure img{display:block;width:100%;height:auto;border-radius:0;box-shadow:none}
+.curate-shell .curate-crossfade{display:block;position:relative;overflow:hidden}
+.curate-shell .curate-crossfade-alternate{position:absolute;inset:0;background:#fff;opacity:0;transition:opacity 250ms ease}
+.curate-shell .curate-crossfade-alternate.is-active{opacity:1}
+.curate-shell .curate-intake-nav{width:max-content;max-width:100%}
+.curate-shell .curate-intake-progress{height:1px;margin-bottom:var(--cell);width:var(--comparison-line-width,100%)}
+.curate-shell .curate-intake-progress::after{content:"";position:absolute;z-index:1;left:0;top:var(--case-divider-offset,0px);width:calc(100% + var(--gridline-width));height:1px;background:#007782;transform:scaleX(var(--comparison-progress,0));transform-origin:left;pointer-events:none}
+.curate-shell .curate-intake-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:var(--cell);font:700 12px/1.5 'Space Mono',monospace}
+.curate-shell .curate-intake-tabs>*{position:relative;top:2px}
+.curate-shell .curate-intake-tabs button{appearance:none;border:0;padding:0;background:none;color:var(--nav-neutral,#607875);font:inherit;cursor:pointer;text-transform:uppercase}
+.curate-shell .curate-intake-tabs button[aria-selected="true"]{color:#007782}
+.curate-shell .curate-intake-tabs button:focus-visible{outline:2px solid #007782;outline-offset:4px}
+.curate-shell .curate-intake-tabs span{color:var(--nav-neutral,#607875)}
+.curate-shell .curate-intake-marker-layer{position:absolute;inset:0;opacity:0;transition:opacity 250ms ease;pointer-events:none}
+.curate-shell .curate-intake-marker-layer.is-active{opacity:1}
+.curate-shell .curate-intake-marker{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;place-items:center;width:22px;height:22px}
+.curate-shell .curate-intake-number{display:inline-block;flex:none;width:12px;height:12px;background:#b95849;mask:var(--number-art) center/contain no-repeat;-webkit-mask:var(--number-art) center/contain no-repeat}
+.curate-shell .curate-intake-marker .curate-intake-number{width:14px;height:14px}
+.curate-shell .curate-intake-bracket{position:absolute;left:78.6%;width:auto;height:18.5%;aspect-ratio:78/598;background:#b95849;mask:url('../assets/general/bracket.svg') center/100% 100% no-repeat;-webkit-mask:url('../assets/general/bracket.svg') center/100% 100% no-repeat;pointer-events:none}
+.curate-shell .curate-intake-field-bracket{position:absolute;top:93.35%;width:calc(18.5% * 1914 / 2908 * 1.80375);aspect-ratio:598/78;transform:translateY(-50%);pointer-events:none}
+.curate-shell .curate-intake-field-bracket--left{right:74.6%}
+.curate-shell .curate-intake-field-bracket--right{left:27.8%}
+.curate-shell .curate-intake-field-bracket::before{content:'';position:absolute;left:50%;top:50%;width:13.0435%;height:766.667%;background:#b95849;mask:url('../assets/general/longer-bracket.svg') center/100% 100% no-repeat;-webkit-mask:url('../assets/general/longer-bracket.svg') center/100% 100% no-repeat;transform:translate(-50%,-50%) rotate(-90deg)}
+.curate-shell .curate-intake-field-bracket--right::before{transform:translate(-50%,-50%) scaleX(-1) rotate(-90deg)}
+.curate-shell .curate-intake-bracket--upper{top:33.7%;transform:translateX(-50%)}
+.curate-shell .curate-intake-bracket--lower{top:55.2%;height:calc(18.5% * 699 / 598);aspect-ratio:82/699;mask-image:url('../assets/general/long-bracket.svg');-webkit-mask-image:url('../assets/general/long-bracket.svg');transform:translateX(-50%) scaleY(-1)}
+.curate-shell .curate-intake-number[style*="handwritten-three"]{transform:scale(1.2)}
+.curate-shell .curate-intake-captions{display:grid}
+.curate-shell .curate-intake-caption-view{grid-area:1/1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px calc(var(--cell)*1.5);align-content:start;opacity:0;visibility:hidden;transition:opacity 250ms ease,visibility 250ms;pointer-events:none}
+.curate-shell .curate-intake-caption-view.is-active{opacity:1;visibility:visible}
+.curate-shell .curate-intake-caption-view:first-child .curate-intake-note:is(:first-child,:nth-child(3)){align-self:start}
+.curate-shell .curate-intake-caption-view:first-child{grid-template-columns:repeat(3,minmax(0,1fr))}
+.curate-shell .curate-intake-note{display:flex;align-items:baseline;gap:7px;font:400 12px/1.6 Inter,Arial,sans-serif;color:#536b68}
+.curate-shell .curate-intake-note .curate-intake-number{align-self:flex-start;margin-top:calc((1.6em - 12px)/2)}
+@media(max-width:600px){.curate-shell .curate-intake-caption-view,.curate-shell .curate-intake-caption-view:first-child{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.curate-shell .curate-intake-marker-layer,.curate-shell .curate-intake-caption-view{transition:none}}
+
+@media(prefers-reduced-motion:reduce){.curate-shell .curate-crossfade-alternate{transition:none}}
+.curate-shell .curate-media-pair{align-items:start}
+@media(min-width:781px){
+.curate-shell .curate-access-pair{grid-template-columns:1fr 2fr}
+.curate-shell .curate-access-pair>.curate-figure+.curate-figure{margin-top:0}
+.curate-shell .curate-access-pair .curate-access-caption{position:relative}
+.curate-shell .curate-access-caption .curate-access-copy{display:block;width:calc(90% - var(--cell))}
+.curate-shell .curate-access-arrow{left:90%;top:7px}
+}
+.curate-shell .curate-access-caption .curate-access-profile{display:block;margin-top:var(--cell)}
+@media(max-width:780px){.curate-shell .curate-access-arrow{display:none}}
+.curate-shell #iteration .curate-media-pair > figure{margin-top:0}
+.curate-shell #iteration .curate-media-description{font:400 14px/1.6 Inter,Arial,sans-serif;color:#536b68;min-height:0;margin:0!important}
+.curate-shell #iteration .curate-figure > button{position:relative;align-self:start}
+.curate-shell #iteration .curate-marker{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;place-items:center;width:22px;height:22px;pointer-events:none}
+.curate-shell #iteration .curate-annotation-number{display:inline-block;flex:none;width:calc(var(--number-ratio) * var(--number-size,14px));height:var(--number-size,14px);background:#b95849;mask:var(--number-art) center / contain no-repeat;-webkit-mask:var(--number-art) center / contain no-repeat}
+.curate-shell #iteration .curate-annotation-notes{display:flex;flex-wrap:wrap;column-gap:calc(var(--cell)*1.5);row-gap:8px}
+.curate-shell #iteration .curate-annotation-note{display:inline-flex;align-items:baseline;gap:7px}
+.curate-shell #iteration .curate-annotation-note .curate-annotation-number{--number-size:12px;width:12px;align-self:flex-start;margin-top:calc((1.6em - 12px)/2)}
+@media(max-width:780px){.curate-shell #iteration .curate-media-description{min-height:0}}
+
+.curate-shell .curate-figure[data-crop] .curate-crop{display:block;position:relative;overflow:hidden;aspect-ratio:var(--crop-ratio);width:100%}
+.curate-shell .curate-figure[data-crop] .curate-crop img{position:absolute;width:var(--crop-width);max-width:none;height:auto;left:var(--crop-left);top:var(--crop-top)}
+.curate-shell .curate-placeholder{min-height:0;aspect-ratio:16/9;display:grid;place-items:center;padding:var(--cell);border:1px dashed #91a5a0;background:rgba(255,255,255,.35)}
+.curate-shell .curate-figure[data-crop] .curate-placeholder{aspect-ratio:var(--crop-ratio)}
+.curate-shell .curate-figure--compact .curate-placeholder{aspect-ratio:3/1}
+.curate-shell .curate-placeholder-path{margin:0;font:12px/1.5 'Space Mono',monospace;overflow-wrap:anywhere;color:#536b68}
+.curate-shell .curate-figure + .curate-figure,.curate-shell .curate-figure + .curate-media-pair,.curate-shell .curate-model-box + .curate-figure,.curate-shell .curate-inline-note + .curate-media-pair,.curate-shell .curate-figure + .curate-state-figure,.curate-shell .curate-state-figure + .curate-media-pair,.curate-shell .curate-process-table + .curate-figure{margin-top:calc(var(--cell)*2)}
+.curate-shell .curate-inline-note{margin:calc(var(--cell)*2) 0 0;padding-top:var(--cell)}
+.curate-shell .curate-inline-note h3{font:700 20px/1.25 Ubuntu,Arial,sans-serif;letter-spacing:-.035em;color:#0a2c2e;margin:0 0 7px}
+.curate-shell .curate-inline-note p{font:400 14px/1.6 Inter,Arial,sans-serif;color:#536b68;margin:0;max-width:850px}
+.curate-shell .curate-state-figure{padding:calc(var(--cell)*1.5)}
+.curate-shell .curate-figure + .curate-state-figure{margin-top:var(--cell)}
+#case-study-shell .case-body .curate-state-figure.portfolio-info-box.portfolio-info-box.portfolio-info-box{background:transparent!important;height:calc(var(--info-height) - 2 * var(--cell))!important}
+.curate-shell .curate-state-diagram{position:relative;margin-left:calc(var(--cell)*3);padding-bottom:calc(var(--cell)*4)}
+.curate-shell .curate-state-return{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:.2}
+.curate-shell .curate-state-start{display:flex;flex-direction:column;align-items:center;gap:calc(var(--cell)*3 + 1px)}
+.curate-shell .curate-state-node{padding:0 4px;display:flex;align-items:center;justify-content:center;border:1px solid var(--state);color:var(--state);background:color-mix(in srgb,var(--state) 6%,white);text-align:center;font:700 13px/1.5 Inter,sans-serif;border-radius:4px}
+ .curate-shell .curate-state-node[class*="curate-status-"]{padding:2px 8px;border:1px solid var(--status-border);border-radius:9999px;background:var(--status-background);color:var(--status-text);font:500 12px/1.5 Inter,Arial,sans-serif;letter-spacing:.025em;text-transform:uppercase}
+.curate-shell .curate-status-draft{--status-text:#374151;--status-border:#9ca3af;--status-background:#f3f4f6}
+.curate-shell .curate-status-submitted{--status-text:#0369a1;--status-border:#7dd3fc;--status-background:#f0f9ff}
+.curate-shell .curate-status-approved{--status-text:#047857;--status-border:#6ee7b7;--status-background:#ecfdf5}
+.curate-shell .curate-status-queried{--status-text:#b45309;--status-border:#fcd34d;--status-background:#fffbeb}
+.curate-shell .curate-status-rejected{--status-text:#be123c;--status-border:#fda4af;--status-background:#fff1f2}
+.curate-shell .curate-state-start .curate-state-node,.curate-shell .curate-state-outcomes .curate-state-node{box-sizing:border-box;width:calc(var(--cell)*14 - 1px);max-width:100%;min-width:0;margin:auto}
+.curate-shell .curate-state-branch{height:calc(var(--cell)*4 + 1px)}
+.curate-shell .curate-state-label{position:absolute;font:700 10px/1.5 'Space Mono',monospace;letter-spacing:.1em;color:#536b68;white-space:nowrap;z-index:1;text-shadow:var(--portfolio-text-glow)}
+.curate-shell .curate-state-figure figcaption{display:none}
+.curate-shell .curate-state-outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cell)}
+.curate-shell .curate-state-outcomes p{font:400 12px/1.5 Inter,sans-serif;color:#536b68;position:relative;z-index:1;margin:calc(var(--cell)*.7) 0 0;text-align:center;text-shadow:var(--portfolio-text-glow)}
+.curate-shell .curate-state-figure figcaption{margin-top:var(--cell);padding-top:var(--cell);border-top:1px solid #d6dfda;font:400 12px/1.6 Inter,sans-serif;color:#536b68;text-align:center}
+.curate-shell .curate-return-arrow{color:#007782;font-size:17px;vertical-align:middle;margin-right:5px}
+.curate-shell .curate-bottom{display:flex;justify-content:space-between;gap:24px;padding:36px 0 58px;font:700 11px/1.6 'Space Mono',monospace;color:#b95849}
+.curate-shell .curate-bottom a{color:inherit;text-decoration:none}
+@media(max-width:850px){.curate-shell .curate-grid{grid-template-columns:1fr}.curate-shell .curate-model h3{font-size:21px}}
+@media(max-width:780px){.curate-shell .curate-media-pair{grid-template-columns:1fr;gap:calc(var(--cell)*2)}}
+@media(max-width:600px){.curate-shell .curate-state-start .curate-state-node{min-width:0}.curate-shell .curate-state-node{padding:6px 4px;font-size:11px}.curate-shell .curate-state-outcomes{gap:6px}.curate-shell .curate-state-outcomes p{font-size:11px}}
+
+
+.curate-shell .curate-artifact-table code{font:400 12px/1.6 'Space Mono',monospace;color:#536b68;overflow-wrap:anywhere}
+.curate-shell .curate-artifact-table td strong{font:700 13px/1.6 Inter,Arial,sans-serif;margin:0;display:inline}
+@media(min-width:781px){.curate-shell .curate-artifact-table tbody tr:nth-child(4) td,.curate-shell .curate-artifact-table tbody tr:nth-child(6) td{padding-bottom:0}}
+.curate-shell .curate-artifact-caption{font:400 12px/1.6 var(--case-font-body);color:var(--case-text-muted);margin:12px 0 0}
+.curate-shell .curate-journey{margin-top:calc(var(--cell)*2)}
+.curate-shell .curate-journey .curate-kicker{color:#007782}
+.curate-shell .curate-journey-row{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--cell);margin-bottom:var(--cell)}
+.curate-shell .curate-journey-row--after{grid-template-columns:repeat(3,minmax(0,1fr))}
+.curate-shell .curate-journey-step{position:relative;padding:var(--cell);min-height:calc(var(--cell)*4);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.45)) 0 1px / 100% calc(100% - 1px) no-repeat;--journey-line:#91a5a0;border:0;font:600 13px/1.4 Inter,Arial,sans-serif;color:#0a2c2e}
+.curate-shell .curate-journey-step::before{content:"";position:absolute;left:calc(-1 * var(--gridline-width));right:calc(-1 * var(--gridline-width));top:0;height:1px;background:var(--journey-line);pointer-events:none}
+.curate-shell .curate-journey-step:not(:last-child)::after{content:'›';position:absolute;right:calc(var(--cell)*-.5 - 1px);top:calc(50% - .5px);transform:translate(50%,-50%);font-size:20px;line-height:1;color:#607875;z-index:1}
+.curate-shell .curate-journey-row--after .curate-journey-step:not(:last-child)::after{top:calc(50% - .5px)}
+.curate-shell .curate-journey-step--late{--journey-line:#b95849;background:linear-gradient(rgba(255,245,243,.45),rgba(255,245,243,.45)) 0 1px / 100% calc(100% - 1px) no-repeat}
+.curate-shell .curate-journey-row--after .curate-journey-step{--journey-line:#007782;background:linear-gradient(rgba(241,253,251,.45),rgba(241,253,251,.45)) 0 1px / 100% calc(100% - 1px) no-repeat}
+.curate-shell .curate-journey-step small{display:block;margin-top:5px;font:400 11px/1.4 Inter,Arial,sans-serif;color:#536b68}
+.curate-shell .curate-journey-return{position:relative;width:60%;margin:0 0 calc(var(--cell)*2);padding-top:var(--cell);text-align:center;font:700 10px/1.5 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#536b68}.curate-shell .curate-journey-return svg{position:absolute;left:0;bottom:100%;width:100%;height:var(--cell);overflow:visible;pointer-events:none;opacity:.2}
+.curate-shell .curate-journey-insight,.curate-shell .curate-components-intro{font:400 14px/1.6 Inter,Arial,sans-serif;color:#536b68;margin:var(--cell) 0}
+.curate-shell #process .curate-media-pair > .curate-figure + .curate-figure{margin-top:0}
+.curate-shell .curate-prototype{display:grid;grid-template-columns:3fr 2fr;gap:var(--cell);align-items:stretch}
+.curate-shell .curate-prototype-limitations{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--cell)*2);transform:translateY(calc(var(--cell)*2))}
+#case-study-shell .case-body .curate-prototype-limitations .curate-media-label{height:var(--cell);margin:0 0 var(--cell)}
+.curate-shell .curate-prototype-limitations > div{position:relative}
+#case-study-shell .case-body .curate-showcase-label{margin-top:calc(var(--cell)*3)}
+.curate-shell .curate-prototype-limitations p{font:400 14px/1.6 Inter,Arial,sans-serif;color:#536b68;margin:0}
+.curate-shell .curate-prototype-limitations p strong{color:#0a2c2e}
+@media(max-width:780px){.curate-shell .curate-prototype{grid-template-columns:1fr}.curate-shell .curate-prototype-limitations{margin-top:var(--cell)}}
+#case-study-shell .case-body .curate-component-box.portfolio-info-box.portfolio-info-box.portfolio-info-box{height:calc(var(--info-height) - var(--cell))!important}
+#case-study-shell .case-body .curate-component-box.portfolio-info-box.portfolio-info-box.portfolio-info-box > .curate-component-grid{margin-top:0!important}
+.curate-shell .curate-component-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--cell)}
+.curate-shell .curate-component-grid .curate-figure{margin:0;min-width:0}
+.curate-shell .curate-component-grid .curate-figure figcaption{margin-top:calc(12px + var(--cell));transform:translateY(calc(var(--cell)*-.3 + 2px))}
+#case-study-shell .curate-figure + .curate-validation-pair{margin-top:var(--cell)}
+#case-study-shell .curate-validation-pair > .curate-figure + .curate-figure{margin-top:0}
+#case-study-shell .curate-validation-pair .curate-figure > button{position:relative}
+#case-study-shell .curate-validation-pair .curate-validation-right > button{transform:translateY(calc(-1 * var(--cell)))}
+#case-study-shell .curate-validation-pair .curate-validation-left figcaption{transform:translateY(-3px)}
+#case-study-shell .curate-validation-pair .curate-validation-right figcaption{padding-top:0!important;margin:0 0 var(--cell)!important;transform:translateY(.5px)}
+#case-study-shell .curate-validation-left .curate-validation-circle{transform:translateY(3px)}
+#case-study-shell .curate-validation-circle{position:absolute;left:var(--circle-x);top:var(--circle-y);width:20%;height:auto;aspect-ratio:424/194;background:#b95849;mask:url('../assets/general/circle.svg') center/100% 100% no-repeat;-webkit-mask:url('../assets/general/circle.svg') center/100% 100% no-repeat;pointer-events:none}
+#case-study-shell .curate-semester-before{display:grid;grid-template-columns:1fr 1fr;gap:var(--cell);align-items:center;margin-top:calc(var(--cell)*2)}
+#case-study-shell .curate-semester-explanation{align-self:stretch;position:relative}
+#case-study-shell .curate-semester-before p{position:relative;font:400 12px/1.6 Inter,Arial,sans-serif;color:#536b68;margin:0}
+#case-study-shell .curate-semester-arrow{width:calc((100% + var(--cell)) * .1467);aspect-ratio:208/238;position:absolute;left:-2px;margin:0;background:#b95849;mask:url('../assets/general/arrow.svg') center/contain no-repeat;-webkit-mask:url('../assets/general/arrow.svg') center/contain no-repeat;transform:scaleX(-1) rotate(90deg);pointer-events:none}
+@media(max-width:780px){#case-study-shell .curate-semester-before{grid-template-columns:1fr}#case-study-shell .curate-semester-arrow{position:relative;left:auto;width:22%;margin:var(--cell) auto;transform:scaleX(-1) rotate(90deg)}}
+.curate-shell .curate-weeks-comparison{grid-template-columns:minmax(0,1fr);gap:calc(var(--cell)*2)}
+#case-study-shell .case-study-scroll{overflow-anchor:none}
+.curate-shell .curate-semester-frame{position:relative;overflow:visible;overflow-anchor:none;display:block;width:100%;height:calc(var(--cell)*37 - var(--gridline-width));isolation:isolate}
+.curate-shell .curate-semester-surface{position:absolute;inset:0;background:rgba(255,255,255,.65);transform-origin:top;pointer-events:none}
+.curate-shell .curate-semester-demo{position:relative;display:block;width:100%;height:2000px;border:0;background:transparent;clip-path:inset(0 0 calc(2000px - (var(--cell)*37 - var(--gridline-width))) 0)}
+.curate-shell .curate-component-grid iframe{display:block;width:100%;height:calc(270px - var(--cell));border:0;background:transparent;transform:translateY(-4px)}
+@media(max-width:780px){.curate-shell .curate-journey-return{width:auto;margin:0 0 calc(var(--cell)*2);border:0;text-align:left}.curate-shell .curate-journey-return svg{display:none}.curate-shell .curate-journey-row,.curate-shell .curate-journey-row--after{grid-template-columns:1fr}.curate-shell .curate-journey-step:not(:last-child)::after{content:'↓';right:var(--cell);top:auto;bottom:calc(var(--cell)*-.9);transform:none}.curate-shell .curate-component-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:calc(var(--cell)*2)}}
+
+/* Spacing between established CURATE groups; compositions keep their own geometry. */
+.curate-shell{--space-half:calc(var(--cell)*.5);--space-1:var(--cell);--space-2:calc(var(--cell)*2);--space-3:calc(var(--cell)*3);--space-6:calc(var(--cell)*6)}
+#case-study-shell .case-body .curate-figure figcaption{margin-top:var(--space-1)}
+#case-study-shell .case-body .curate-media-label{margin-bottom:var(--space-1)}
+#case-study-shell .case-body :is(.curate-intake-caption-view,.curate-annotation-notes){row-gap:var(--space-half)}
+#case-study-shell .case-body .curate-artifact-caption{margin-top:var(--space-1)}
+#case-study-shell .case-body .curate-figure + .curate-figure{margin-top:var(--space-2)}
+#case-study-shell .case-body .curate-media-pair > .curate-figure + .curate-figure{margin-top:0}
+#case-study-shell .case-body .curate-component-grid > .curate-figure + .curate-figure{margin-top:0}
+#case-study-shell .case-body #iteration .curate-media-description{display:flex;align-items:center;height:var(--space-1);min-height:0;margin:0 0 var(--space-1)!important}
+#case-study-shell .case-body .curate-model-box + .curate-figure{margin-top:var(--space-3)}
+#case-study-shell .case-body .curate-figure + .curate-validation-pair{margin-top:var(--space-3)}
+#case-study-shell .case-body .curate-semester-before{margin-top:var(--space-3)}
+#case-study-shell .case-body :is(.v12-label,.v12-stage,.cd-index,.curate-media-label,.curate-kicker,.curate-intake-tabs > *){line-height:var(--cell)!important}
+#case-study-shell .case-body :is(.v12-label,.v12-stage,.cd-index,.curate-media-label,.curate-kicker){display:block}
+#case-study-shell .case-body .curate-kicker:not(.curate-model-box .curate-kicker){margin-bottom:var(--space-1)}
+#case-study-shell .case-body .curate-label-ink{display:inline-block;transform:translateY(var(--label-ink-offset,0px))}
+#case-study-shell .case-body .curate-label-baseline{display:inline-block;width:0;height:0;vertical-align:baseline}
+#case-study-shell .case-body .curate-intake-progress{height:0}
+#case-study-shell .case-body .curate-intake-tabs > *{top:0}
+@media(max-width:780px){#case-study-shell .case-body :is(.v12-feature-header,.v12-two-col){row-gap:var(--space-1)}#case-study-shell .case-body .v12-feature-header > p{margin-top:0}#case-study-shell .case-body #iteration .curate-media-description{height:auto;min-height:var(--space-1)}}
+
+/* Phone adaptations retain the desktop grid and compositions above. */
+.curate-zoom-hint{display:none}
+@media(max-width:780px){
+  #case-study-shell .case-study-topbar{position:relative!important;inset:auto!important;height:auto!important;min-height:56px!important;padding:env(safe-area-inset-top) max(calc(var(--cell)*2),env(safe-area-inset-right)) 0 max(calc(var(--cell)*2),env(safe-area-inset-left))!important;background:#e9efeb!important;pointer-events:auto!important}
+  #case-study-shell .case-study-topbar .case-back,#case-study-shell .case-study-topbar .case-neighbor{min-height:44px;display:inline-flex;align-items:center}
+  #case-study-shell .case-study-scroll{padding-bottom:env(safe-area-inset-bottom)!important;scroll-padding-top:var(--cell)}
+  #case-study-shell .case-body .v26-hero-shell{width:var(--portfolio-case-width)!important;padding:calc(var(--cell)*2) 0 calc(var(--cell)*3)!important;height:auto!important;min-height:0!important;grid-template-rows:auto auto auto auto!important;row-gap:calc(var(--cell)*2)!important}
+  #case-study-shell .case-body .v26-cover{min-height:0!important}
+  #case-study-shell .case-body .v26-hero-shell.case-meta-inline .v26-hero-eyebrow{position:static!important;transform:none!important;grid-row:1!important;grid-column:auto!important}
+  #case-study-shell .case-body .v26-cover h1{font-size:clamp(36px,9vw,52px)!important}
+  #case-study-shell .case-body .v26-hero-description{font-size:16px!important}
+  #case-study-shell .case-body :is(.v12-label,.v12-stage,.curate-media-label,.curate-kicker,.case-meta-label,.v33-goal-label){font-size:11px!important;color:#00636c!important}
+  #case-study-shell .case-body :is(figcaption,.curate-intake-note,.curate-semester-before p){font-size:14px;line-height:1.6;color:#405d5a}
+  #case-study-shell .case-body .curate-intake-tabs button{min-height:44px;line-height:1.3!important}
+  #case-study-shell .case-body .curate-intake-tabs{gap:4px 8px}
+  #case-study-shell .curate-semester-explanation{display:flex;align-items:flex-end;gap:var(--cell)}
+  #case-study-shell .curate-semester-before p{flex:1}
+  #case-study-shell .curate-semester-arrow{flex:0 0 42px;width:42px;margin:0;left:auto}
+  #case-study-shell .case-body .curate-prototype-limitations{transform:none}
+  #case-study-shell .case-body .curate-state-figure.portfolio-info-box.portfolio-info-box.portfolio-info-box{height:auto!important;padding:calc(var(--cell)*2)!important}
+  #case-study-shell .curate-state-diagram{margin:0;padding:0}
+  #case-study-shell .curate-state-return,#case-study-shell .curate-state-label,#case-study-shell .curate-state-branch{display:none}
+  #case-study-shell .curate-state-start{gap:0}
+  #case-study-shell .curate-state-start .curate-state-node,#case-study-shell .curate-state-outcomes .curate-state-node{left:auto!important;top:auto!important;width:auto!important;height:auto!important;min-height:32px;max-width:none;margin:0}
+  #case-study-shell .curate-state-start .curate-status-draft::after{content:'↓  USER SUBMITS';position:absolute;top:100%;left:50%;transform:translateX(-50%);font:700 11px/2 'Space Mono',monospace;white-space:nowrap;color:#405d5a}
+  #case-study-shell .curate-state-start .curate-status-draft{margin-bottom:40px}
+  #case-study-shell .curate-state-outcomes{display:grid;grid-template-columns:1fr;gap:var(--cell);margin-top:calc(var(--cell)*3)}
+  #case-study-shell .curate-state-outcomes::before{content:'↓  ADMIN REVIEWS';display:block;text-align:center;font:700 11px/1.4 'Space Mono',monospace;color:#405d5a;margin-top:calc(var(--cell)*-2)}
+  #case-study-shell .curate-state-outcomes > div{display:grid;grid-template-columns:minmax(90px,1fr) 2fr;gap:var(--cell);align-items:center}
+  #case-study-shell .curate-state-outcomes p{margin:0;text-align:left;font-size:14px}
+  #case-study-shell .curate-state-figure figcaption{display:block;text-align:left;font-size:14px}
+  #case-study-shell .curate-artifact-table tr{border-top:2px solid #91a5a0;padding:var(--cell) 0}
+  #case-study-shell .curate-artifact-table td{border:0;padding:calc(var(--cell)*.5) var(--cell)!important;height:auto!important}
+  #case-study-shell .curate-artifact-table td:first-child{font-weight:700;color:#0a2c2e}
+  #case-study-shell .curate-artifact-table td:first-child::before{display:none}
+  #case-study-shell .curate-component-grid{grid-template-columns:1fr}
+  #case-study-shell .curate-validation-pair .curate-validation-right > button{transform:none}
+  #case-study-shell .curate-intake-marker .curate-intake-number{width:18px;height:18px}
+  #case-study-shell .curate-access-profile br{display:none}
+}
+
+@media(max-width:780px){
+ #case-study-shell .case-study-topbar{position:absolute!important;inset:0 0 auto!important;background:transparent!important;backdrop-filter:none!important;pointer-events:none!important;padding:env(safe-area-inset-top) max(calc(var(--cell)*2),env(safe-area-inset-right)) 0 max(calc(var(--cell)*2),env(safe-area-inset-left))!important}
+ #case-study-shell .case-study-topbar a{pointer-events:auto;background:rgba(233,239,235,.92);padding:0 5px;border-radius:3px}
+ #case-study-shell .case-study-topbar .case-back{pointer-events:auto}
+ #case-study-shell .case-body .v26-hero-shell{--case-laptop-width:var(--portfolio-case-width)!important}
+ #case-study-shell .case-body .v26-cover{min-height:100svh!important}
+ #case-study-shell .case-body .v26-hero-shell{min-height:100svh!important;grid-template-rows:auto minmax(min-content,1fr) auto minmax(min-content,1fr)!important;padding:max(calc(env(safe-area-inset-top) + 60px),var(--case-nav-reserve,0px)) 0 calc(var(--cell)*2)!important;row-gap:var(--cell)!important}
+ #case-study-shell .case-body .v26-cover h1{font-size:clamp(30px,8vw,46px)!important;line-height:1.06!important}
+ #case-study-shell .case-body .v26-hero-description{font-size:clamp(14px,4vw,16px)!important;line-height:1.4!important}
+ #case-study-shell .case-body .v26-device-stage{height:calc(var(--case-laptop-width) * 3123 / 5312)!important}
+ #case-study-shell .curate-journey{position:relative}
+ #case-study-shell .curate-journey-row:first-of-type{margin-left:calc(var(--cell)*2)}
+ #case-study-shell .curate-journey-step::before{top:0;bottom:0;left:0;right:auto;width:2px;height:auto}
+ #case-study-shell .curate-journey-step:not(:last-child)::after{content:'›';right:50%;top:auto;bottom:calc(var(--cell)*-.95);transform:translateX(50%) rotate(90deg)}
+ #case-study-shell .curate-journey-return{margin-left:calc(var(--cell)*2)}
+ #case-study-shell .curate-mobile-loop{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:.45}
+ #case-study-shell .curate-model article{border-top:0;border-left:3px solid var(--entity)}
+ #case-study-shell .curate-arrow::before{left:0;opacity:1}
+ #case-study-shell .curate-arrow-glyph{transform:rotate(90deg)}
+ #case-study-shell .curate-state-diagram{padding-left:calc(var(--cell)*2)}
+ #case-study-shell .curate-state-return,#case-study-shell .curate-state-label{display:block}
+ #case-study-shell .curate-state-return{opacity:.55}
+ #case-study-shell .curate-state-label{font-size:9px;letter-spacing:.03em}
+ #case-study-shell .curate-state-start{align-items:flex-start;padding-left:calc(var(--cell)*2);gap:calc(var(--cell)*4)}
+ #case-study-shell .curate-state-start .curate-status-draft{margin-bottom:0}
+ #case-study-shell .curate-state-start .curate-status-draft::after,#case-study-shell .curate-state-outcomes::before{content:none}
+ #case-study-shell .curate-state-start .curate-state-node{width:100px!important}
+ #case-study-shell .curate-state-outcomes{margin-top:calc(var(--cell)*4);gap:calc(var(--cell)*2)}
+ #case-study-shell .curate-state-outcomes > div{grid-template-columns:100px minmax(0,1fr);padding-left:calc(var(--cell)*2)}
+ #case-study-shell .curate-state-outcomes .curate-state-node{width:100px!important}
+ #case-study-shell .curate-component-grid .curate-figure{display:flex;flex-direction:column}
+ #case-study-shell .curate-component-grid figcaption{order:1;transform:none;margin:0 0 var(--cell)!important;padding:0!important}
+ #case-study-shell .curate-component-grid iframe{order:2;transform:none;height:220px}
+ #case-study-shell .case-body .curate-component-box.portfolio-info-box.portfolio-info-box.portfolio-info-box{height:auto!important}
+ #case-study-shell .curate-intake-nav{width:100%}
+ #case-study-shell .curate-intake-progress{display:none}
+ #case-study-shell .case-body .curate-intake-tabs{display:flex;flex-direction:column;align-items:stretch;gap:0;border-left:1px solid #91a5a0}
+ #case-study-shell .curate-intake-tabs > span{display:none}
+ #case-study-shell .curate-intake-tabs button{text-align:left;padding:0 var(--cell);border-left:3px solid transparent;margin-left:-2px}
+ #case-study-shell .curate-intake-tabs button[aria-selected=true]{border-left-color:#007782}
+ #case-study-shell .curate-intake-marker .curate-intake-number{width:11px;height:11px}
+ #case-study-shell #iteration .curate-marker .curate-annotation-number{--number-size:11px}
+ #case-study-shell .curate-artifact-table tr{border-top:1px solid rgba(10,44,46,.13);padding:0}
+ #case-study-shell .curate-artifact-table td{padding:calc(var(--cell)*.65) var(--cell)!important}
+ #case-study-shell .curate-artifact-table td:first-child{font-weight:400}
+ #case-study-shell .curate-artifact-table td:first-child::before{display:block}
+ #case-study-shell .case-body .v12-end-notes > .case-grid-divider{border-left:1px solid rgba(10,44,46,.2);padding:0 0 0 var(--cell)!important}
+ #case-study-shell .case-body .v12-end-notes > .case-grid-divider::before{display:none}
+ #case-study-shell .curate-semester-after .curate-semester-frame{height:auto!important;min-height:0;padding:calc(var(--cell)*2);background:rgba(255,255,255,.65)}
+ #case-study-shell .curate-semester-after .curate-semester-demo,#case-study-shell .curate-semester-after .curate-semester-surface{display:none}
+ #case-study-shell .curate-semester-fallback{display:block;font:400 14px/1.6 Inter,sans-serif;color:#405d5a}
+ #case-study-shell .curate-semester-fallback strong{display:block;color:#0a2c2e;margin-bottom:var(--cell)}
+ #case-study-shell .curate-semester-arrow{align-self:flex-end;margin-bottom:calc(var(--cell)*-1);transform:scaleX(-1) rotate(90deg)}
+ #curate-lightbox .curate-dialog-image-wrap{display:block;position:relative;width:max-content;max-width:none;margin:auto}
+ #curate-lightbox.is-wide .curate-dialog-image-wrap{width:100%}
+ #curate-lightbox .curate-dialog-markers{position:absolute;inset:0;pointer-events:none}
+ #curate-lightbox .curate-dialog-markers .curate-intake-marker{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;place-items:center;width:24px;height:24px}
+ #curate-lightbox .curate-dialog-markers .curate-intake-number{display:block;width:18px;height:18px;background:#b95849;mask:var(--number-art) center/contain no-repeat;-webkit-mask:var(--number-art) center/contain no-repeat}
+ #curate-lightbox .curate-dialog-head{flex-wrap:wrap}
+}
+@media(min-width:781px){.curate-mobile-loop,.curate-semester-fallback{display:none}}
+</style>
+<script src="../disable-image-context-menu.js" defer></script>
+<script src="../case-study-image-viewer.js" defer></script>
+<script src="../case-study-media.js" defer></script>
+</head>
+<body>
+<a class="curate-skip" href="#overview">Skip to project overview</a>
+<div id="case-study-shell" class="portfolio-case-shell curate-shell open">
+  <nav class="case-study-topbar" aria-label="Case study navigation">
+    <a class="case-back" href="../index.html#curate"><span class="case-back-chevron" aria-hidden="true">‹</span><span>BACK</span></a>
+    <div class="case-header-links case-directory" role="navigation" aria-label="Case studies">
+      <a href="./rtcl.html" data-case-destination="1" class="case-directory-previous"><span class="case-directory-chevron" aria-hidden="true">‹</span><span class="case-directory-label">LANGUAGE LEARNING APPLICATION</span></a>
+      <a href="./dashboards.html" data-case-destination="2" class="case-directory-previous"><span class="case-directory-chevron" aria-hidden="true">‹</span><span class="case-directory-label">UNIVERSITY ANALYTICS PLATFORM</span></a>
+      <span aria-current="page"><span class="case-directory-label">CURRICULUM MANAGEMENT SYSTEM</span></span>
+      <a href="./website.html" data-case-destination="4" class="case-directory-next"><span class="case-directory-label">CORPORATE MARKETING WEBSITE</span><span class="case-directory-chevron" aria-hidden="true">›</span></a>
+    </div>
+  </nav>
+  <div id="case-study-scroll" class="case-study-scroll" tabindex="-1">
+  <main id="case-study-content" class="case-body" aria-label="CURATE product design case study">
+    <section class="v12-hero v26-cover" aria-labelledby="case-title">
+      <div class="v26-hero-shell">
+        <div class="v26-hero-stage"><div class="v26-title-col">
+          <p class="v26-hero-eyebrow"><span class="case-eyebrow-ink">PRODUCT DESIGN <span class="v30-sep" aria-hidden="true">•</span> REACT WEB APP <span class="v30-sep" aria-hidden="true">•</span> BETA DEPLOYED <span class="v30-sep" aria-hidden="true">•</span> 2025–26</span></p>
+          <h1 id="case-title">Designing quality into curriculum planning.</h1>
+        </div>
+        <div class="v26-device-stage curate-hero-art">
+          <div class="escentral-device-pair"><img class="escentral-device-laptop curate-hero-image" src="../assets/curate/hero.png" width="5312" height="3123" alt="CURATE curriculum management application on a MacBook" decoding="async" fetchpriority="high"></div>
+        </div></div>
+        <p class="v26-hero-description">I designed a curriculum management platform that brings data collection, contextual validation, and approval into one connected experience, addressing data-quality issues before they reach timetabling.</p>
+      </div>
+    </section>
+    <div class="v12-shell v12-body">
+      <section class="v12-summary" id="overview" aria-label="Project summary" tabindex="-1">
+        <div class="case-meta-grid v27-overview-cards">
+          <div class="case-meta-card v27-overview-card"><span class="case-meta-label">Role</span><strong>Product, UX/UI design</strong><p>Designed the information architecture, adaptive forms, and review workflows with input from timetabling consultants.</p></div>
+          <div class="case-meta-card v27-overview-card"><span class="case-meta-label">Problem</span><strong>Quality checked too late</strong><p>Fragmented collection left timetablers to reconcile missing fields, inconsistent terminology, and conflicting records.</p></div>
+          <div class="case-meta-card v27-overview-card"><span class="case-meta-label">Solution</span><strong>One connected workflow</strong><p>Shared reference data, adaptive forms, and review states connect curriculum proposals to approval.</p></div>
+          <div class="case-meta-card v27-overview-card"><span class="case-meta-label">Result</span><strong class="cd-deployment-status"><span>Deployed</span><span class="cd-live-dot" aria-hidden="true"></span><span class="cd-beta-label">Beta</span></strong><p>Released for beta use by curriculum planners and administrators.</p></div>
+        </div>
+        <div class="v12-impact v30-impact">
+          <h2>IMPACT</h2>
+          <div class="v12-impact-row">
+            <div class="v12-impact-item"><b class="website-handwritten-metric" role="img" aria-label="1"><span class="website-handwritten-art" aria-hidden="true" style="--handwritten-art:url('../assets/general/1.svg');--handwritten-source-height:71;--handwritten-stroke-scale:1.153846;--handwritten-ratio:0.309859155"></span></b><span>Consolidated platform replacing 4+ disjointed data collection channels</span></div>
+            <div class="v12-impact-item"><b class="website-handwritten-metric" role="img" aria-label="6 out of 6"><span class="website-handwritten-art" aria-hidden="true" style="--handwritten-art:url('../assets/general/6:6.svg');--handwritten-source-height:87;--handwritten-stroke-scale:1.000000;--handwritten-ratio:1.517241379"></span></b><span>Identified data-quality failure modes addressed at the point of entry</span></div>
+            <div class="v12-impact-item"><b class="website-handwritten-metric" role="img" aria-label="Approximately two thirds"><span class="website-handwritten-art" aria-hidden="true" style="--handwritten-art:url('../assets/general/~2:3.svg');--handwritten-source-height:128;--handwritten-stroke-scale:0.789474;--handwritten-ratio:1.59375"></span></b><span>Reduction in fields requiring manual entry per additional module intake</span></div>
+          </div>
+        </div>
+        
+      </section>
+      <section class="v12-editorial" id="context">
+        <div class="v12-label">Context</div>
+        <div class="v12-two-col"><h2>Timetable problems began long before anyone built the timetable.</h2><p>Universities collected curriculum information through spreadsheets, handwritten forms, emails, and even word of mouth. Timetablers had to reconcile these disparate sources, while Escentral’s analysts inherited incomplete records and inconsistent terminology. Data issues often delayed analysis by weeks and, if left unresolved, risked distorting institutional metrics.</p></div>
+      </section>
+      <section class="v12-feature" id="problem">
+        <div class="v12-feature-header"><div><span class="v12-stage">Problem</span><h2>Data-quality issues surfaced too late.</h2></div><p>I conducted artifact analysis of collection materials and downstream datasets alongside stakeholder interviews with curriculum planners. Affinity mapping revealed recurring defects and their underlying causes.</p></div>
+<span class="curate-media-label curate-research-label">Research synthesis</span><table class="case-study-table curate-process-table curate-artifact-table"><colgroup><col><col><col><col></colgroup><thead><tr><th scope="col">Field</th><th scope="col">Representative input</th><th scope="col">Failure mode</th><th scope="col">Design response</th></tr></thead><tbody><tr><td data-label="Field">Space type</td><td data-label="Representative input"><code>“Lecture Theatre”, “Lecture theatre”, “Lecture Theater”</code></td><td data-label="Failure mode"><strong>Standardization:</strong> one concept represented by multiple values.</td><td data-label="Design response">Replace free text with controlled options drawn from shared reference data.</td></tr><tr><td data-label="Field">Programme code</td><td data-label="Representative input"><code>“BUS-MGT-BSC”, “BUS-MGT-BSC” (duplicate)</code></td><td data-label="Failure mode"><strong>Uniqueness:</strong> ambiguous record identifiers.</td><td data-label="Design response">Detect duplicate identifiers and prevent submission.</td></tr><tr><td data-label="Field">Module code</td><td data-label="Representative input"><code>“” (blank)</code></td><td data-label="Failure mode"><strong>Completeness:</strong> absence of a required identifier.</td><td data-label="Design response">Enforce mandatory fields before submission.</td></tr><tr><td data-label="Field">Notes</td><td data-label="Representative input"><code>“Jan intake, projector required, Dr Shah covering week 6”</code></td><td data-label="Failure mode"><strong>Schema fit:</strong> structured information buried in free text.</td><td data-label="Design response">Capture distinct properties through dedicated, structured inputs.</td></tr><tr><td data-label="Field">Location</td><td data-label="Representative input"><code>Building: “West Building” · Room: “E201 (East Building)”</code></td><td data-label="Failure mode"><strong>Referential integrity:</strong> individually valid but incompatible values.</td><td data-label="Design response">Filter available options based on preceding selections.</td></tr><tr><td data-label="Field">Time</td><td data-label="Representative input"><code>Delivery Semester: “1 (Weeks 1–12)” · Delivery Weeks: “14–16”</code></td><td data-label="Failure mode"><strong>Temporal validity:</strong> conflicting academic time constraints.</td><td data-label="Design response">Validate inputs against institution-defined semester boundaries.</td></tr></tbody></table>
+      </section>
+      <section class="v12-goals" id="goals">
+        <div class="cd-chapter"><div class="cd-chapter-label"><span class="cd-index">Goals</span></div><div class="cd-copy"><h2>Move quality control to the point of entry.</h2></div></div>
+        <div class="v12-goals-inner">
+          <div class="v33-goal-card"><span class="v33-goal-label">Goal 01</span><strong>Standardize the structure</strong><p>Give every contributor the same vocabulary and connected curriculum model.</p></div>
+          <div class="v33-goal-card"><span class="v33-goal-label">Goal 02</span><strong>Guide, rather than restrict</strong><p>Adapt the form to context and distinguish unusual values from invalid ones.</p></div>
+          <div class="v33-goal-card"><span class="v33-goal-label">Goal 03</span><strong>Make approval traceable</strong><p>Keep ownership, changes, and review feedback visible throughout the workflow.</p></div>
+        </div>
+        <div class="curate-journey" aria-label="Current and future workflow"><svg class="curate-mobile-loop" aria-hidden="true"><path fill="none" stroke="#0a2c2e" stroke-width="1" stroke-dasharray="4 4"/><path fill="none" stroke="#0a2c2e" stroke-width="1"/></svg><span class="curate-kicker">Before CURATE</span><div class="curate-journey-row"><div class="curate-journey-step">Curriculum collection</div><div class="curate-journey-step curate-journey-step--late">Manual consolidation</div><div class="curate-journey-step curate-journey-step--late">Late validation</div><div class="curate-journey-step curate-journey-step--late">Corrections &amp; clarifications</div><div class="curate-journey-step">Timetabling &amp; analysis</div></div><div class="curate-journey-return"><svg aria-hidden="true"><path class="curate-journey-dash" fill="none" stroke="#0a2c2e" stroke-width="1" stroke-dasharray="6 5"/><path class="curate-journey-arrow" fill="none" stroke="#0a2c2e" stroke-width="1"/></svg>Repeated remediation</div><span class="curate-kicker">With CURATE</span><div class="curate-journey-row curate-journey-row--after"><div class="curate-journey-step">Collect &amp; validate<small>Curriculum planners</small></div><div class="curate-journey-step">Review &amp; approve<small>Administrators</small></div><div class="curate-journey-step">Timetabling &amp; analysis<small>Downstream teams</small></div></div></div>
+      </section>
+      <section class="v12-feature" id="process">
+        <div class="v12-feature-header"><div><span class="v12-stage">Process</span><h2>From functional prototype to purpose-built interface.</h2></div><p>I refined successive prototypes through cognitive walkthroughs with timetabling consultants and their feedback. As the product grew more sophisticated, Streamlit’s framework increasingly constrained the user experience.</p></div>
+<div class="curate-prototype"><figure class="curate-figure" data-visual="curate-old.png" data-alt="Early Streamlit module submission form"><span class="curate-media-label">Streamlit prototype</span><div class="curate-placeholder"><span class="curate-placeholder-path">curate-old.png</span></div></figure><div class="curate-prototype-limitations"><div><p><strong>Limited reactivity:</strong> Form changes required explicit update actions, preventing immediate contextual feedback.</p></div><div><p><strong>Restricted styling:</strong> Predefined components made it difficult to distinguish active navigation states and establish a clear action hierarchy.</p></div><div><p><strong>Rigid layouts:</strong> Built-in containers restricted the placement of dependent controls and inline feedback.</p></div><p>Moving to React enabled greater control over component styling and behavior, allowing me to establish a consistent interaction system.</p></div></div>
+<span class="curate-media-label curate-showcase-label">React interaction system</span><div class="case-surface curate-component-box"><div class="curate-component-grid"><figure class="curate-figure"><span class="curate-media-label">Input</span><iframe src="../assets/curate/ui-inputs.html" title="Associated programmes selector" sandbox="allow-scripts" loading="lazy"></iframe><figcaption>Progressive disclosure keeps forms concise by revealing controls only as they become relevant.</figcaption></figure><figure class="curate-figure"><span class="curate-media-label">Feedback</span><iframe src="../assets/curate/ui-feedback.html" title="Group size feedback" sandbox="allow-scripts" loading="lazy"></iframe><figcaption>Amber styling highlights atypical but valid inputs without blocking submission.</figcaption></figure><figure class="curate-figure"><span class="curate-media-label">Status</span><iframe src="../assets/curate/ui-statuses.html" title="Review states and feedback" sandbox="allow-scripts" loading="lazy"></iframe><figcaption>Consistent colors identify review states, while filled and hollow dots distinguish unread and read feedback.</figcaption></figure><figure class="curate-figure"><span class="curate-media-label">Action</span><iframe src="../assets/curate/ui-actions.html" title="Action buttons" sandbox="allow-scripts" loading="lazy"></iframe><figcaption>Button styling reinforces action hierarchy: outlined teal for secondary, solid teal for primary, and solid red for destructive actions.</figcaption></figure></div></div>
+      </section>
+      <section class="v12-feature" id="structure">
+        <div class="v12-feature-header"><div><span class="v12-stage">Design / 01</span><h2>Architecting a connected curriculum.</h2></div><p>I mapped planner, administrator, and downstream roles to an information architecture of three connected record types. Shared master data provides a controlled vocabulary without reproducing every institution’s conventions in a common schema.</p></div>
+<figure class="curate-panel case-surface curate-model-box">
+          <span class="curate-kicker">Curriculum model</span>
+          <div class="curate-model">
+            <article style="--entity:#eb5f61"><div class="curate-entity-heading"><span class="curate-entity-icon" style="--entity-icon:url(data:image/svg+xml,%3Csvg%0A%20%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%0A%20%20width%3D%2224%22%0A%20%20height%3D%2224%22%0A%20%20viewBox%3D%220%200%2024%2024%22%0A%20%20fill%3D%22none%22%0A%20%20stroke%3D%22currentColor%22%0A%20%20stroke-width%3D%222%22%0A%20%20stroke-linecap%3D%22round%22%0A%20%20stroke-linejoin%3D%22round%22%0A%3E%0A%20%20%3Crect%20width%3D%228%22%20height%3D%2218%22%20x%3D%223%22%20y%3D%223%22%20rx%3D%221%22%20%2F%3E%0A%20%20%3Cpath%20d%3D%22M7%203v18%22%20%2F%3E%0A%20%20%3Cpath%20d%3D%22M20.4%2018.9c.2.5-.1%201.1-.6%201.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1%205.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2%201.1.1%201.3.6Z%22%20%2F%3E%0A%3C%2Fsvg%3E%0A)" aria-hidden="true"></span><h3>Programmes</h3></div><p>Top-level curriculum records.</p></article><span class="curate-arrow" style="--from:#eb5f61;--to:#ec8758" aria-hidden="true"><span class="curate-arrow-glyph case-study-chevron">›</span></span>
+            <article style="--entity:#ec8758"><div class="curate-entity-heading"><span class="curate-entity-icon" style="--entity-icon:url(data:image/svg+xml,%3Csvg%0A%20%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%0A%20%20width%3D%2224%22%0A%20%20height%3D%2224%22%0A%20%20viewBox%3D%220%200%2024%2024%22%0A%20%20fill%3D%22none%22%0A%20%20stroke%3D%22currentColor%22%0A%20%20stroke-width%3D%222%22%0A%20%20stroke-linecap%3D%22round%22%0A%20%20stroke-linejoin%3D%22round%22%0A%3E%0A%20%20%3Cpath%20d%3D%22M4%2019.5v-15A2.5%202.5%200%200%201%206.5%202H19a1%201%200%200%201%201%201v18a1%201%200%200%201-1%201H6.5a1%201%200%200%201%200-5H20%22%20%2F%3E%0A%3C%2Fsvg%3E%0A)" aria-hidden="true"></span><h3>Modules</h3></div><p>Each linked to one or more programs.</p></article><span class="curate-arrow" style="--from:#ec8758;--to:#1cacac" aria-hidden="true"><span class="curate-arrow-glyph case-study-chevron">›</span></span>
+            <article style="--entity:#1cacac"><div class="curate-entity-heading"><span class="curate-entity-icon" style="--entity-icon:url(data:image/svg+xml,%3Csvg%0A%20%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%0A%20%20width%3D%2224%22%0A%20%20height%3D%2224%22%0A%20%20viewBox%3D%220%200%2024%2024%22%0A%20%20fill%3D%22none%22%0A%20%20stroke%3D%22currentColor%22%0A%20%20stroke-width%3D%222%22%0A%20%20stroke-linecap%3D%22round%22%0A%20%20stroke-linejoin%3D%22round%22%0A%3E%0A%20%20%3Cpath%20d%3D%22M12%205v16%22%20%2F%3E%0A%20%20%3Cpath%20d%3D%22M20.001%2019A2%202%200%200022%2017V5a2%202%200%2000-1.999-2L16%203.002A5%205%200%200012%205a5%205%200%2000-4-2H4a2%202%200%2000-2%202v12a2%202%200%20001.999%202H8a5%205%200%20014%202%205%205%200%20014-2z%22%20%2F%3E%0A%3C%2Fsvg%3E%0A)" aria-hidden="true"></span><h3>Activities</h3></div><p>Each linked to one or more modules.</p></article>
+          </div>
+        </figure>
+<figure class="curate-figure" data-visual="relationship-map.png" data-alt="Curriculum relationship map and shared submissions"><div class="curate-placeholder"><span class="curate-placeholder-path">relationship-map.png</span></div><figcaption class="curate-relationship-caption"><span><strong>Visual encoding:</strong> Color distinguishes record types, dashed borders indicate tentative records, and arrowheads differentiate prerequisites from co-requisites.</span><span><strong>Contextual exploration:</strong> Hovering isolates relevant relationships and surfaces record details without obscuring the diagram.</span></figcaption></figure>
+<figure class="curate-figure" data-visual="og-submission.png" data-alt="Highlighted curriculum submission"><div class="curate-placeholder"><span class="curate-placeholder-path">og-submission.png</span></div><figcaption><strong>Drill-through navigation:</strong> Selecting a node automatically highlights and expands its corresponding submission, providing access to the full record and review details.</figcaption></figure>
+      </section>
+      <section class="v12-feature" id="adaptive-forms">
+        <div class="v12-feature-header"><div><span class="v12-stage">Design / 02</span><h2>Designing forms that adapt to user input.</h2></div><p>Conversations with timetabling consultants revealed that modules taught across multiple intakes typically varied only in their delivery requirements. This informed the <em>Copy Settings</em> feature, alongside adaptive interactions designed to reduce repetitive entry and prevent incompatible inputs.</p></div>
+<div class="curate-intake-nav"><div class="curate-intake-progress case-grid-divider" aria-hidden="true"></div><div class="curate-intake-tabs" role="tablist" aria-label="Intake configuration"><button type="button" role="tab" aria-selected="true" aria-controls="curate-intake-image">Single-intake module</button><span aria-hidden="true">/</span><button type="button" role="tab" aria-selected="false" aria-controls="curate-intake-image" tabindex="-1">Multi-intake module</button><span aria-hidden="true">/</span><button type="button" role="tab" aria-selected="false" aria-controls="curate-intake-image" tabindex="-1">Activity</button></div></div><figure id="curate-intake-image" role="tabpanel" class="curate-figure" data-visual="submit-module.png" data-alternate="copy-settings.png" data-alt="Module submission form"><div class="curate-placeholder"><span class="curate-placeholder-path">submit-module.png</span></div><figcaption class="curate-intake-captions" aria-live="polite"><span class="curate-intake-caption-view is-active" aria-hidden="false"><span class="curate-intake-note"><span class="curate-intake-number" style="--number-art:var(--handwritten-one)" aria-hidden="true"></span><span><strong>Progressive disclosure:</strong> controls appear to specify whether the module is compulsory or optional within each selected programme.</span></span><span class="curate-intake-note"><span class="curate-intake-number" style="--number-art:var(--handwritten-two)" aria-hidden="true"></span><span><strong>Contextual autofill:</strong> the year and semester of delivery are inferred from the selected intake month and configured academic calendar.</span></span><span class="curate-intake-note"><span class="curate-intake-number" style="--number-art:var(--handwritten-three)" aria-hidden="true"></span><span><strong>Conditional disabling:</strong> online delivery makes campus selection inapplicable.</span></span></span><span class="curate-intake-caption-view" aria-hidden="true"><span class="curate-intake-note"><span class="curate-intake-number" style="--number-art:var(--handwritten-one)" aria-hidden="true"></span><span><strong>Selective autofill:</strong> shared module properties carry across intakes, reducing repetitive entry and the risk of input errors.</span></span><span class="curate-intake-note"><span class="curate-intake-number" style="--number-art:var(--handwritten-two)" aria-hidden="true"></span><span><strong>Conditional disclosure:</strong> hiding inherited fields allows users to focus on intake-specific delivery requirements.</span></span></span><span class="curate-intake-caption-view" aria-hidden="true"><span class="curate-intake-note"><span class="curate-intake-number" style="--number-art:var(--handwritten-one)" aria-hidden="true"></span><span><strong>Real-time feedback:</strong> group sizes and contact-hour target coverage update as inputs change, helping users assess their choices against established targets and norms.</span></span><span class="curate-intake-note"><span class="curate-intake-number" style="--number-art:var(--handwritten-two)" aria-hidden="true"></span><span><strong>Contextual constraints:</strong> available weeks adapt to administrator-defined semester boundaries, preserving temporal validity.</span></span><span class="curate-intake-note"><span class="curate-intake-number" style="--number-art:var(--handwritten-three)" aria-hidden="true"></span><span><strong>Reverse autofill:</strong> selecting a building first automatically populates its associated campus.</span></span><span class="curate-intake-note"><span class="curate-intake-number" style="--number-art:var(--handwritten-four)" aria-hidden="true"></span><span><strong>Option filtering:</strong> campus selection restricts the available buildings, preserving referential integrity.</span></span></span></figcaption></figure>
+      </section>
+      <section class="v12-feature" id="validation">
+        <div class="v12-feature-header"><div><span class="v12-stage">Design / 03</span><h2>Balancing standardization<br>with institutional flexibility.</h2></div><p>Universities can define their own activity and equipment types, typical activity group sizes, and semester weeks. Those shared settings guide planners without imposing a single institutional model.</p></div>
+<figure class="curate-figure" data-visual="settings.png" data-alt="Administrator settings"><div class="curate-placeholder"><span class="curate-placeholder-path">settings.png</span></div><figcaption>Administrator-defined options for activity and equipment types establish a controlled vocabulary, eliminating inconsistencies introduced by free-text entry.</figcaption></figure>
+<div class="curate-pair curate-media-pair curate-validation-pair"><figure class="curate-figure curate-figure--compact curate-validation-left" data-visual="group-size-warning.png" data-alt="Activity group size warning" data-circle="75,64,20,29"><div class="curate-placeholder"><span class="curate-placeholder-path">group-size-warning.png</span></div><figcaption><strong class="curate-warning-text">Warning:</strong> configured parameters such as group-size ranges inform advisory feedback rather than rigid constraints, accommodating legitimate exceptions.</figcaption></figure><figure class="curate-figure curate-figure--compact curate-validation-right" data-visual="duplicate-identifier-error.png" data-alt="Blocking duplicate identifier error" data-circle="40,-8,20,29"><figcaption><strong class="curate-error-text">Error:</strong> invalid inputs such as duplicate or missing identifiers must be resolved before submission to ensure uniqueness and completeness.</figcaption><div class="curate-placeholder"><span class="curate-placeholder-path">duplicate-identifier-error.png</span></div></figure></div>
+<div class="curate-semester-before"><figure class="curate-figure" data-visual="streamlit-weeks.png" data-alt="Early numeric semester configuration"><span class="curate-media-label">Semester weeks</span><div class="curate-placeholder"><span class="curate-placeholder-path">streamlit-weeks.png</span></div></figure><div class="curate-semester-explanation"><p>The Streamlit prototype required administrators to mentally translate week numbers into dates and commit each range separately. I replaced this with interactive sliders, live date previews, and a color-coded timeline, providing immediate visual feedback on semester lengths, boundaries, and gaps before saving the configuration as a whole.</p><div class="curate-semester-arrow" aria-hidden="true"></div></div></div>
+<figure class="curate-figure curate-semester-after"><span class="curate-media-label" aria-hidden="true">&nbsp;</span><div class="curate-semester-frame"><span class="curate-semester-surface" aria-hidden="true"></span><div class="curate-semester-fallback"><strong>Semester timeline</strong>Interactive sliders, date previews, and the full 52-week timeline are available on desktop.</div><iframe class="curate-semester-demo" scrolling="no" src="../assets/curate/semester-weeks.html" title="Interactive semester range configuration" sandbox="allow-scripts" loading="lazy"></iframe></div></figure>
+      </section>
+      <section class="v12-feature" id="governance">
+        <div class="v12-feature-header"><div><span class="v12-stage">Design / 04</span><h2>Collaboration with clear accountability.</h2></div><p>Planners can contribute to shared curriculum records without compromising ownership. Role-based access, traceable review states, and contextual feedback keep contributors accountable throughout the approval process.</p></div>
+<figure class="curate-figure" data-visual="manage-modules.png" data-alt="Shared submissions table with reviewer feedback"><div class="curate-placeholder"><span class="curate-placeholder-path">manage-modules.png</span></div><figcaption>The submissions table surfaces programme associations, timestamps, review statuses, and permission-dependent actions. Reviewer comments remain attached to their records.</figcaption></figure>
+<figure class="curate-panel case-surface curate-state-figure" aria-label="Review workflow: draft can be submitted; submitted records can be approved, queried, or rejected. Editing an approved record requires review again.">
+<span class="curate-kicker">Review workflow</span>
+<div class="curate-state-diagram"><svg class="curate-state-return" aria-hidden="true"><path class="curate-connectors" fill="none" stroke="#0a2c2e" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"/><path class="curate-return-path" fill="none" stroke="#0a2c2e" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-dasharray="6 5"/><path class="curate-return-arrowhead" fill="none" stroke="#0a2c2e" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"/></svg><span class="curate-state-label curate-submit-label">USER SUBMITS</span><span class="curate-state-label curate-review-label">ADMIN REVIEWS</span><span class="curate-state-label curate-edit-label">USER EDITS</span><div class="curate-state-start"><div class="curate-state-node curate-status-draft">Draft</div><div class="curate-state-node curate-status-submitted">Submitted</div></div>
+<div class="curate-state-branch" aria-hidden="true"></div>
+<div class="curate-state-outcomes">
+<div style="--state:#10b981"><div class="curate-state-node curate-status-approved">Approved</div><p>Ready for downstream use.</p></div>
+<div style="--state:#d97706"><div class="curate-state-node curate-status-queried">Queried</div><p>Reviewer feedback requires attention.</p></div>
+<div style="--state:#e64b64"><div class="curate-state-node curate-status-rejected">Rejected</div><p>Does not proceed as approved data.</p></div>
+</div></div><figcaption>Editing an approved record returns it to <strong>Submitted</strong> for another review.</figcaption></figure>
+<div class="curate-pair curate-media-pair curate-access-pair"><figure class="curate-figure curate-figure--compact" data-visual="access-request.png" data-alt="Request access to a shared submission"><div class="curate-placeholder"><span class="curate-placeholder-path">access-request.png</span></div><figcaption class="curate-access-caption"><span class="case-annotation-arrow curate-access-arrow" aria-hidden="true"></span><span class="curate-access-copy">Planners can browse shared records and request permissions to edit another user’s submission.</span><span class="curate-access-profile">The request appears in the recipient’s inbox on their<br>profile page, where they can grant or deny access.</span></figcaption></figure><figure class="curate-figure curate-figure--compact" data-visual="profile.png" data-alt="User profile"><div class="curate-placeholder"><span class="curate-placeholder-path">profile.png</span></div></figure></div>
+      </section>
+      <section class="v12-feature" id="iteration">
+        <div class="v12-feature-header"><div><span class="v12-stage">Design / 05</span><h2>Safeguards for destructive actions.</h2></div><p>I initially treated deletion as a record-level action before recognizing its wider consequences across the curriculum model. I designed a shared workflow for deleting programmes with linked modules and modules with linked activities, supporting bulk and individual resolution while preserving referential integrity.</p></div>
+        <div class="curate-pair curate-media-pair">
+          <figure class="curate-figure" data-visual="migrate-all.png" data-alt="Bulk resolution for linked modules" data-markers="1:4:28">
+            <span class="curate-media-label">Bulk resolution</span><p class="curate-media-description">Delete or migrate all linked records in a single operation.</p><div class="curate-placeholder"><span class="curate-placeholder-path">migrate-all.png</span></div>
+            <figcaption class="curate-annotation-notes"><span class="curate-annotation-note" aria-label="1. Affected dependencies are surfaced before any destructive action is confirmed."><span class="curate-annotation-number" aria-hidden="true" style="--number-ratio:.309859155;--number-art:var(--handwritten-one)"></span>Affected dependencies are surfaced before any destructive action is confirmed.</span></figcaption>
+          </figure>
+          <figure class="curate-figure" data-visual="granular-control.png" data-alt="Individual resolution for linked modules" data-markers="2:79:24;3:35.2:90">
+            <span class="curate-media-label">Individual resolution</span><p class="curate-media-description">Determine the fate of each linked record independently.</p><div class="curate-placeholder"><span class="curate-placeholder-path">granular-control.png</span></div>
+            <figcaption class="curate-annotation-notes"><span class="curate-annotation-note" aria-label="2. Sole dependencies are flagged, requiring the module to be deleted or migrated."><span class="curate-annotation-number" aria-hidden="true" style="--number-ratio:.921875;--number-art:var(--handwritten-two)"></span>Sole dependencies are flagged, requiring the module to be deleted or migrated.</span><span class="curate-annotation-note" aria-label="3. Unlinking is only available where another valid program association remains. Dashed borders identify associations being removed."><span class="curate-annotation-number" aria-hidden="true" style="--number-ratio:.513513514;--number-art:var(--handwritten-three)"></span>Unlinking is only available where another valid program association remains. Dashed borders identify associations being removed.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="v12-end" id="outcome">
+        <div class="v12-label">Outcome &amp; reflection</div>
+        <div class="v12-two-col"><h2>A unified platform for curriculum administration.</h2><p>The application was deployed for beta use by select client universities as <em>CURATE</em> (Curriculum Administration Template). Its impact on turnaround times and downstream data-cleaning effort has yet to be formally measured.</p></div>
+        <div class="v12-end-notes"><div class="case-grid-divider"><h3>What I learned</h3><p>CURATE shifted my approach from screen-level interaction design toward systems thinking. Relationships, permissions, validation rules, and state transitions underpin each interaction.</p></div><div class="case-grid-divider"><h3>What I’d refine</h3><p>Introduce version history and ownership transfer to better accommodate evolving curricula and changes in staff responsibilities.</p></div><div class="case-grid-divider"><h3>What I’d validate next</h3><p>Measure first-pass approval rates, correction cycles, and downstream data-cleaning hours across institutions, while assessing the need for administrator overrides.</p></div></div>
+      </section>
+    </div>
+  </main>
+  </div>
+</div>
+<dialog id="curate-lightbox" class="case-image-viewer" aria-labelledby="curate-dialog-title"><div class="curate-dialog-head"><strong id="curate-dialog-title"></strong><button type="button" id="curate-dialog-close">Close ×</button></div><span class="curate-dialog-image-wrap"><img id="curate-dialog-image" alt=""><span class="curate-dialog-markers" aria-hidden="true"></span></span></dialog>
+<script src="../case-study-layout.js"></script>
+<script id="portfolio-layout">
+
+
+(() => {
+  const configs=[
+    {shell:document.getElementById('case-study-shell'), scroll:document.getElementById('case-study-scroll'), body:document.getElementById('case-study-content'), type:'website'},
+    {shell:document.getElementById('customDashboards-case-shell'), scroll:document.getElementById('customDashboards-case-scroll'), body:document.querySelector('#customDashboards-case-shell .cd-body'), type:'dashboard'}
+  ].filter(x=>x.shell&&x.scroll&&x.body);
+  let busy=false;
+  function sharedGeometry(W,cell){
+    if(W<=780){const cols=Math.round(W/cell)-4;return {cols,width:cols*cell,left:2*cell,gridPhase:0};}
+    const pad=W<=760?20:36;
+    const maxWidth=Math.min(1100,Math.max(cell*3,W-pad*2));
+    let cols=Math.max(3,Math.floor(maxWidth/cell));
+
+
+
+    const mod=W>1050?12:W>760?6:W>540?2:1;
+    const residue=mod-1;
+    while(cols>3&&cols%mod!==residue)cols--;
+    const width=cols*cell;
+    // Share the homepage grid's x=0 origin; snap the centred column
+    // to the nearest whole cell so boxes and images stay inside its lines.
+    const left=Math.round(((innerWidth-width)/2)/cell)*cell;
+    return {cols,width,left,gridPhase:0};
+  }
+  const infoSelector='.v27-overview-card,.v12-impact,.v27-note,.v12-summary-block,.v33-goal-card,.case-surface,.cd-overview-card,.cd-impact,.cd-goal';
+  const cellCeil=(value,cell)=>Math.ceil((value-.01)/cell)*cell;
+  const gridlineWidth=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gridline-width'))||1;
+  const trailingEdgeClearance=gridlineWidth/2;
+  function infoGeometry(x,cell){
+    const boxes=[...x.body.querySelectorAll(infoSelector)];
+
+
+    for(const el of boxes){
+      el.classList.add('portfolio-info-box');
+      for(const prop of ['--info-height','--info-width','--info-left','--info-top','--info-extra'])
+        el.style.removeProperty(prop);
+    }
+    const sr=x.scroll.getBoundingClientRect();
+    for(const el of boxes){
+      const r=el.getBoundingClientRect();
+      const width=Math.max(1,Math.round(r.width/cell))*cell-gridlineWidth;
+      const localX=r.left-sr.left;
+      const snappedX=x.geom.gridPhase+Math.round((localX-x.geom.gridPhase)/cell)*cell;
+      const innerX=snappedX+gridlineWidth;
+      el.style.setProperty('--info-width',width+'px');
+      el.style.setProperty('--info-left',(innerX-localX)+'px');
+    }
+
+
+    const rows=[];
+    for(const el of boxes){
+      const r=el.getBoundingClientRect();
+      let row=rows.find(row=>row.parent===el.parentElement&&Math.abs(row.y-r.top)<1);
+      if(!row){row={parent:el.parentElement,y:r.top,items:[]};rows.push(row);}
+      row.items.push({el,natural:r.height});
+    }
+    for(const row of rows){
+      const naturalHeight=Math.max(...row.items.map(item=>item.natural));
+      let height=cellCeil(naturalHeight+gridlineWidth,cell)-gridlineWidth;
+      if(height<naturalHeight)height+=cell;
+      for(const {el,natural} of row.items){
+        el.style.setProperty('--info-height',height+'px');
+
+
+        el.style.setProperty('--info-extra',Math.max(0,height-natural)+'px');
+      }
+    }
+  }
+  function paintInfoCells(x,cell){
+    const sr=x.scroll.getBoundingClientRect();
+    for(const el of x.body.querySelectorAll(infoSelector)){
+      const y=el.getBoundingClientRect().top-sr.top+x.scroll.scrollTop;
+      el.style.setProperty('--info-top',(cellCeil(y,cell)+gridlineWidth-y)+'px');
+    }
+  }
+  function alignRowsToGrid(x,cell){
+
+
+    const selectors=x.type==='website'?
+       [['.v27-overview-cards',null],['.v12-impact',null],['.v27-problem-aside','.v27-note']]:
+       [['.cd-overview',null],['.cd-impact',null],['.cd-goals','.cd-goal']];
+    const rows=selectors.map(([selector,inner])=>{
+      const el=x.body.querySelector(selector);
+      return el?{el,inner:inner?el.querySelector(inner):el}:null;
+    }).filter(row=>row&&row.inner);
+
+    rows.forEach(({el})=>el.style.removeProperty('margin-top'));
+    const sr=x.scroll.getBoundingClientRect();
+    for(const {el,inner} of rows){
+      const computed=parseFloat(getComputedStyle(el).marginTop)||0;
+      const y=inner.getBoundingClientRect().top-sr.top+x.scroll.scrollTop;
+
+      const delta=(((cell-(y%cell))%cell)+cell)%cell;
+      if(delta>0.035 && delta<cell-0.035){
+        el.style.setProperty('margin-top',(computed+delta).toFixed(3)+'px','important');
+      }
+    }
+
+
+
+    if(x.type==='website'){
+      const goals=x.body.querySelector('.v12-goals-inner');
+      const card=goals?.querySelector('.v33-goal-card');
+      if(goals&&card){
+        goals.style.removeProperty('margin-top');
+        goals.style.removeProperty('top');
+        goals.style.setProperty('position','relative','important');
+        const y=card.getBoundingClientRect().top-sr.top+x.scroll.scrollTop;
+        const delta=(((cell-(y%cell))%cell)+cell)%cell;
+        if(delta>0.06&&delta<cell-0.06)
+          goals.style.setProperty('top',delta.toFixed(3)+'px','important');
+      }
+    }
+  }
+  function alignMediaTops(x,cell){
+    const selector='.v12-compare,.v12-large-media,.v12-explorer-preview,.brand-unified,.v12-shot,.v12-gallery button,#clients .v12-proof-strip img,.cd-shot,.curate-figure[data-visual] > button,.curate-semester-frame,.curate-process-table,.curate-journey';
+    const frames=[...x.body.querySelectorAll(selector)].filter(el=>!el.parentElement.closest(selector));
+    for(const el of frames){
+      el.classList.remove('portfolio-grid-media');
+      el.style.removeProperty('--media-grid-offset');
+      el.style.removeProperty('--media-base-bottom');
+      el.style.removeProperty('--media-grid-left');
+      el.style.removeProperty('--media-grid-width');
+      if(el.matches('.brand-unified'))el.style.removeProperty('--brand-grid-tail');
+    }
+    const sr=x.scroll.getBoundingClientRect();
+    for(const el of frames){
+      const r=el.getBoundingClientRect();if(!r.width||!r.height)continue;
+
+      const y=el.matches('.brand-unified,#clients .v12-proof-strip img')
+        ?r.top-x.body.getBoundingClientRect().top
+        :r.top-sr.top+x.scroll.scrollTop;
+      const offset=Math.max(0,cellCeil(y,cell)+gridlineWidth-y);
+      const localX=r.left-sr.left;
+      const snappedX=x.geom.gridPhase+Math.round((localX-x.geom.gridPhase)/cell)*cell;
+      const width=Math.max(1,Math.round(r.width/cell))*cell-gridlineWidth;
+      if(el.matches('.brand-unified')){
+        const tail=Math.max(0,cellCeil(r.height-1e-6,cell)-r.height);
+        el.style.setProperty('--brand-grid-tail',tail+'px');
+      }
+      const bottom=parseFloat(getComputedStyle(el).marginBottom)||0;
+      el.style.setProperty('--media-grid-offset',offset+'px');
+      el.style.setProperty('--media-grid-left',(snappedX+gridlineWidth-localX)+'px');
+      el.style.setProperty('--media-grid-width',width+'px');
+      el.style.setProperty('--media-base-bottom',bottom+'px');
+      el.classList.add('portfolio-grid-media');
+    }
+  }
+  function alignCurateNavigation(x,cell){
+    const nav=x.body.querySelector('.curate-intake-nav');
+    if(!nav)return;
+    nav.style.removeProperty('padding-top');
+    const y=nav.getBoundingClientRect().top-x.scroll.getBoundingClientRect().top+x.scroll.scrollTop;
+    nav.style.paddingTop=Math.max(0,cellCeil(y,cell)-y)+'px';
+  }
+  function alignSemesterExplanation(x,cell){
+    const section=x.body.querySelector('.curate-semester-before'),image=section?.querySelector('figure > button'),box=section?.querySelector('.curate-semester-explanation'),text=box?.querySelector('p'),arrow=box?.querySelector('.curate-semester-arrow');
+    if(!image||!text||!arrow)return;
+    text.style.removeProperty('top');arrow.style.removeProperty('top');
+    if(innerWidth<=780)return;
+    const imageRect=image.getBoundingClientRect(),textRect=text.getBoundingClientRect();
+    text.style.top=(imageRect.top+imageRect.height/2-textRect.top-textRect.height/2)+'px';
+    arrow.style.top=(text.getBoundingClientRect().bottom-box.getBoundingClientRect().top+cell+7)+'px';
+  }
+  function alignReviewCaption(x){
+    const figure=x.body.querySelector('.curate-figure[data-visual="manage-modules.png"]');
+    const caption=figure?.querySelector('figcaption'), image=figure?.querySelector('button'), workflow=x.body.querySelector('.curate-state-figure');
+    if(!caption||!image||!workflow)return;
+    if(innerWidth<=780){caption.style.removeProperty('top');return;}
+    caption.style.removeProperty('top');caption.style.position='relative';
+    const gapStart=image.getBoundingClientRect().bottom,gapEnd=workflow.getBoundingClientRect().top,rect=caption.getBoundingClientRect();
+    const style=getComputedStyle(caption),paddingTop=parseFloat(style.paddingTop)||0,paddingBottom=parseFloat(style.paddingBottom)||0;
+    const textCenter=rect.top+paddingTop+(rect.height-paddingTop-paddingBottom)/2;
+    caption.style.top=((gapStart+gapEnd)/2-textCenter)+'px';
+  }
+  function alignCurateLabels(x,cell){
+    window.alignCaseStudyLabels(x,cell,{curate:true});
+  }
+  function alignCurateJourney(x,cell){
+    const journey=x.body.querySelector('.curate-journey');
+    if(!journey)return;
+    const rows=[...journey.querySelectorAll('.curate-journey-row')], path=journey.querySelector('.curate-journey-return');
+    rows.forEach(row=>{row.style.removeProperty('top');row.style.removeProperty('height');row.querySelectorAll('.curate-journey-step').forEach(el=>{el.style.removeProperty('left');el.style.removeProperty('width')})});
+    path.style.removeProperty('left');path.style.removeProperty('width');path.style.removeProperty('top');
+    rows[0].style.removeProperty('grid-template-columns');
+    if(innerWidth<=780){const box=journey.getBoundingClientRect(),first=rows[0].children[0].getBoundingClientRect(),fourth=rows[0].children[3].getBoundingClientRect(),svg=journey.querySelector('.curate-mobile-loop'),x1=first.left-box.left,x2=x1-cell,y1=first.top+first.height/2-box.top,y2=fourth.top+fourth.height/2-box.top;svg.children[0].setAttribute('d',`M ${x1} ${y2} H ${x2} V ${y1} H ${x1}`);svg.children[1].setAttribute('d',`M ${x1-4} ${y1-4} L ${x1} ${y1} L ${x1-4} ${y1+4}`);return;}
+    const scroll=x.scroll.getBoundingClientRect(), snap=n=>Math.round(n/cell)*cell;
+    const steps=[...rows[0].children], total=Math.round(rows[0].getBoundingClientRect().width/cell)-steps.length+1;
+    const context=document.createElement('canvas').getContext('2d');
+    if(context&&total>=12){
+      const lengths=steps.map(step=>{const style=getComputedStyle(step);context.font=`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;return context.measureText(step.textContent.trim()).width/cell});
+      const padding=(total-lengths.reduce((a,b)=>a+b,0))/steps.length;
+      let states=new Map([[0,{cost:0,widths:[]}]]);
+      steps.forEach((step,index)=>{
+        const next=new Map();
+        for(const [used,state] of states)for(let width=2;used+width<=total;width++){
+          if((index===0||index===3)&&width%2)continue;
+          const sum=used+width, cost=state.cost+(width-lengths[index]-padding)**2;
+          if(!next.has(sum)||cost<next.get(sum).cost)next.set(sum,{cost,widths:[...state.widths,width]});
+        }
+        states=next;
+      });
+      const widths=states.get(total)?.widths;
+      if(widths)rows[0].style.gridTemplateColumns=widths.map(width=>`${width*cell}px`).join(' ');
+    }
+    rows.forEach((row,index)=>{
+      let rect=row.getBoundingClientRect();
+      const y=rect.top-scroll.top+x.scroll.scrollTop;
+      row.style.top=(snap(y)-y)+'px';
+      row.style.height=(index===0?4*cell:Math.ceil(rect.height/cell)*cell)+'px';
+      row.querySelectorAll('.curate-journey-step').forEach((el,stepIndex)=>{
+        const r=el.getBoundingClientRect(), left=r.left-scroll.left+x.scroll.scrollLeft, right=r.right-scroll.left+x.scroll.scrollLeft;
+        el.style.left=(snap(left)+gridlineWidth-left)+'px';el.style.width=(snap(right)-snap(left)-gridlineWidth)+'px';
+      });
+    });
+    const first=rows[0].children[0].getBoundingClientRect(), fourth=rows[0].children[3].getBoundingClientRect(), rect=path.getBoundingClientRect();
+    const origin=rect.left-scroll.left+x.scroll.scrollLeft;
+    const left=first.left-scroll.left+x.scroll.scrollLeft+first.width/2, right=fourth.left-scroll.left+x.scroll.scrollLeft+fourth.width/2;
+    path.style.left=(left-origin+gridlineWidth/2)+'px';path.style.width=(right-left)+'px';
+    path.querySelector('.curate-journey-dash').setAttribute('d',`M ${right-left} 0 V ${cell+gridlineWidth/2} H 0 V 0`);
+    path.querySelector('.curate-journey-arrow').setAttribute('d','M -4 4 L 0 0 L 4 4 M 0 0 V 6');
+    path.style.top=(first.bottom+cell-rect.top)+'px';
+  }
+  function alignCurateTable(x,cell){
+    const table=x.body.querySelector('.curate-process-table');
+    if(!table)return;
+    const cols=[...table.querySelectorAll('col')], rows=[...table.querySelectorAll('tr')], cells=[...table.querySelectorAll('tbody td')];
+    rows.forEach(row=>row.style.height='');
+    cells.forEach(td=>td.style.height='');
+    cols.forEach(col=>col.style.width='');
+    if(innerWidth>780){
+      const count=Math.floor(x.geom.cols/4);
+      cols[0].style.width=(count*cell-gridlineWidth)+'px';
+      cols[1].style.width=(count*cell)+'px';
+      cols[2].style.width=(count*cell)+'px';
+      rows[0].style.height=(cellCeil(rows[0].getBoundingClientRect().height+gridlineWidth,cell)-gridlineWidth)+'px';
+      rows.slice(1).forEach(row=>row.style.height=cellCeil(row.getBoundingClientRect().height,cell)+'px');
+    }else{
+      cells.forEach((td,index)=>td.style.height=(cellCeil(td.getBoundingClientRect().height+(index===0?gridlineWidth:0),cell)-(index===0?gridlineWidth:0))+'px');
+    }
+  }
+  function alignCurateReturn(x,cell){
+    const diagram=x.body.querySelector('.curate-state-diagram');
+    if(!diagram)return;
+    if(innerWidth<=780){
+      diagram.querySelectorAll('.curate-state-node').forEach(el=>{for(const prop of ['left','top','height','width','position'])el.style.removeProperty(prop)});
+      const b=diagram.getBoundingClientRect(), nodes=[...diagram.querySelectorAll('.curate-state-node')].map(el=>el.getBoundingClientRect()), [draft,submitted,approved,queried,rejected]=nodes;
+      const left=r=>r.left-b.left, right=r=>r.right-b.left, cy=r=>r.top+r.height/2-b.top, cx=r=>r.left+r.width/2-b.left, top=r=>r.top-b.top, bottom=r=>r.bottom-b.top;
+      const x=cx(submitted), branch=left(approved)-cell, ret=cell/2, arrow=(x,y)=>`M ${x-4} ${y-4} l 4 4 l 4 -4`, rightArrow=(x,y)=>`M ${x-4} ${y-4} l 4 4 l -4 4`;
+      diagram.querySelector('.curate-connectors').setAttribute('d',`M ${x} ${bottom(draft)} V ${top(submitted)} ${arrow(x,top(submitted))} M ${x} ${bottom(submitted)} V ${bottom(submitted)+cell} H ${branch} V ${cy(rejected)} M ${branch} ${cy(approved)} H ${left(approved)} ${rightArrow(left(approved),cy(approved))} M ${branch} ${cy(queried)} H ${left(queried)} ${rightArrow(left(queried),cy(queried))} M ${branch} ${cy(rejected)} H ${left(rejected)} ${rightArrow(left(rejected),cy(rejected))}`);
+      const loopX=cell/2; diagram.querySelector('.curate-return-path').setAttribute('d',`M ${left(approved)} ${cy(approved)} H ${loopX} V ${cy(submitted)} H ${left(submitted)} M ${left(queried)} ${cy(queried)} H ${loopX} V ${cy(approved)}`);
+      diagram.querySelector('.curate-return-arrowhead').setAttribute('d',rightArrow(left(submitted),cy(submitted)));
+      const position=(selector,l,t)=>{const el=diagram.querySelector(selector);el.style.left=l+'px';el.style.top=t+'px'};
+      position('.curate-submit-label',right(draft)+cell/2,(bottom(draft)+top(submitted))/2-7);position('.curate-review-label',right(submitted)+cell/2,bottom(submitted)+cell/2);position('.curate-edit-label',0,cy(queried)+cell/2);return;
+    }
+    const scrollRect=x.scroll.getBoundingClientRect();
+    const nodeElements=[...diagram.querySelectorAll('.curate-state-node')];
+    for(const el of nodeElements){
+      el.style.removeProperty('left');el.style.removeProperty('top');el.style.removeProperty('height');el.style.removeProperty('width');
+      const r=el.getBoundingClientRect();
+      const width=Math.min(14*cell-gridlineWidth,Math.max(cell*2-gridlineWidth,Math.floor((r.width+gridlineWidth)/(cell*2))*cell*2-gridlineWidth));
+      el.style.width=width+'px';
+      el.style.height=(2*cell-gridlineWidth)+'px';
+      el.style.position='relative';
+      const adjusted=el.getBoundingClientRect();
+      const localX=adjusted.left-scrollRect.left+x.scroll.scrollLeft;
+      const localY=adjusted.top-scrollRect.top+x.scroll.scrollTop;
+      el.style.left=(Math.round(localX/cell)*cell+gridlineWidth-localX)+'px';
+      el.style.top=(Math.round(localY/cell)*cell+gridlineWidth-localY)+'px';
+    }
+    const bounds=diagram.getBoundingClientRect();
+    const snapY=y=>Math.round((y+bounds.top-scrollRect.top+x.scroll.scrollTop)/cell)*cell+gridlineWidth/2-(bounds.top-scrollRect.top+x.scroll.scrollTop);
+    const snapX=xPos=>Math.round((xPos+bounds.left-scrollRect.left+x.scroll.scrollLeft)/cell)*cell+gridlineWidth/2-(bounds.left-scrollRect.left+x.scroll.scrollLeft);
+    const nodes=[...diagram.querySelectorAll('.curate-state-node')].map(el=>el.getBoundingClientRect());
+    const [draft,submitted,approved,queried,rejected]=nodes;
+    const cx=r=>snapX(r.left+r.width/2-bounds.left), top=r=>r.top-bounds.top, bottom=r=>r.bottom-bounds.top;
+    const mid=cx(submitted), branch=snapY(bottom(submitted)+3*cell);
+    const arrow=(x,y)=>`M ${x-4} ${y-4} l 4 4 l 4 -4`;
+    diagram.querySelector('.curate-connectors').setAttribute('d',`M ${mid} ${bottom(draft)} V ${top(submitted)} ${arrow(mid,top(submitted))} M ${mid} ${bottom(submitted)} V ${top(queried)} M ${cx(approved)} ${top(approved)} V ${branch} H ${cx(rejected)} V ${top(rejected)} ${arrow(cx(approved),top(approved))} ${arrow(mid,top(queried))} ${arrow(cx(rejected),top(rejected))}`);
+    const left=snapX(cell*.5), endX=submitted.left-bounds.left, endY=snapY(top(submitted)+submitted.height/2), lower=snapY(bottom(approved)+3*cell);
+    diagram.querySelector('.curate-return-path').setAttribute('d',`M ${endX} ${endY} H ${left} V ${lower} H ${cx(queried)} M ${cx(queried)} ${bottom(queried)} V ${lower} M ${cx(approved)} ${bottom(approved)} V ${lower}`);
+    diagram.querySelector('.curate-return-arrowhead').setAttribute('d',`M ${endX-4} ${endY-4} L ${endX} ${endY} L ${endX-4} ${endY+4}`);
+    const position=(selector,left,top)=>{const el=diagram.querySelector(selector);el.style.left=left+'px';el.style.top=top+'px'};
+    position('.curate-submit-label',mid+cell,(bottom(draft)+top(submitted))/2-cell/2);
+    position('.curate-review-label',mid+cell,bottom(submitted)+cell);
+    position('.curate-edit-label',left,lower+cell);
+
+  }
+  function alignCaseStudyGrid(x,cell){
+    const sr=x.scroll.getBoundingClientRect();
+    for(const el of x.body.querySelectorAll('.case-grid-divider')){
+      const y=el.getBoundingClientRect().top-sr.top+x.scroll.scrollTop;
+      el.style.setProperty('--case-divider-offset',(cellCeil(y,cell)-y).toFixed(3)+'px');
+    }
+    for(const arrow of x.body.querySelectorAll('.curate-arrow')){
+      if(innerWidth<=600){arrow.style.removeProperty('--curate-chevron-top');continue;}
+      const article=arrow.nextElementSibling;
+      const heading=article?.querySelector('.curate-entity-heading');
+      const description=article?.querySelector('p');
+      if(!heading||!description)continue;
+      const centre=(heading.getBoundingClientRect().top+description.getBoundingClientRect().bottom)/2;
+      arrow.style.setProperty('--curate-chevron-top',(centre-arrow.getBoundingClientRect().top).toFixed(3)+'px');
+    }
+  }
+  function coverGeometry(x,cell,W){
+    const shell=x.body.querySelector('.v26-hero-shell,.cd-hero-inner');
+    const meta=shell?.querySelector('.v26-hero-eyebrow,.cd-kicker');
+    const title=shell?.querySelector('h1');
+    const deck=shell?.querySelector('.v26-hero-description,.cd-deck');
+    const back=x.shell.querySelector('.case-back,.cd-back');
+    const right=x.shell.querySelector('.case-header-links,.cd-nav-right');
+    if(!shell||!meta||!title||!deck||!back||!right)return;
+
+
+    shell.classList.remove('case-cover-desktop');
+    const viewport=x.scroll.getBoundingClientRect();
+    const H=window.caseStudyCoverHeight(x.scroll);
+    const backRect=back.getBoundingClientRect(),rightRect=right.getBoundingClientRect();
+    const rightLinks=[...right.querySelectorAll('.case-neighbor,.cd-neighbor')];
+    const navBottom=Math.max(backRect.bottom,rightRect.bottom,...rightLinks.map(el=>el.getBoundingClientRect().bottom))-viewport.top;
+    const metaRect=meta.getBoundingClientRect(),center=viewport.left+W/2;
+    const fits=center-metaRect.width/2>=backRect.right+cell*2
+      &&center+metaRect.width/2<=rightRect.left-cell*2;
+    shell.classList.toggle('case-meta-inline',fits);
+    shell.style.setProperty('--case-meta-top',(backRect.top-viewport.top+(backRect.height-metaRect.height)/2)+'px');
+    window.alignCaseStudyHeaderInk(x.shell,right,backRect,rightRect,viewport,cell);
+    const reserve=Math.ceil(navBottom+cell);
+    shell.style.setProperty('--case-nav-reserve',reserve+'px');
+    const style=getComputedStyle(shell);
+    const gap=parseFloat(style.rowGap)||16,bottom=parseFloat(style.paddingBottom)||cell*2;
+    const fixed=reserve+(fits?0:meta.getBoundingClientRect().height)
+      +title.getBoundingClientRect().height+deck.getBoundingClientRect().height+gap*3+bottom;
+    const desired=Math.min(1080,W-cell*2);
+    const ratio=1284/2048;
+
+
+    const landscape=Math.max(0,Math.min(1,(W/H-1.08)/.35));
+    const fitting=Math.max(Math.min(desired,320),Math.min(desired,(H-fixed)/ratio));
+    const width=desired+(fitting-desired)*landscape;
+    shell.style.setProperty('--case-laptop-width',width.toFixed(3)+'px');
+    const flowHeight=Math.max(H,Math.ceil(fixed+width*ratio));
+    shell.style.setProperty('--case-cover-height',flowHeight+'px');
+    const desktop=Math.max(0,Math.min(1,(W-1000)/200))
+      *Math.max(0,Math.min(1,(W/H-1.05)/.35));
+    if(!desktop)return;
+    const laptop=shell.querySelector('.escentral-device-laptop');
+    const device=shell.querySelector('.v26-device-stage,.cd-hero-image');
+    if(!laptop||!device)return;
+    const origin=shell.getBoundingClientRect().top;
+    const metaNow=meta.getBoundingClientRect(),titleNow=title.getBoundingClientRect(),deckNow=deck.getBoundingClientRect();
+    const metaTop=metaNow.top-origin,metaBottom=metaNow.bottom-origin;
+    const laptopRatio=laptop.naturalWidth?laptop.naturalHeight/laptop.naturalWidth:1212/2048;
+    const padding=cell*2;
+
+
+    const maxLaptopHeight=Math.min(
+      H-2*metaBottom-2*titleNow.height-4*padding,
+      H-2*deckNow.height-4*padding
+    );
+    const phoneLimit=(H/4-deckNow.height/2-padding)/(ratio-.75*laptopRatio);
+    const desktopWidth=Math.min(900,W*.58,H*.9,maxLaptopHeight/laptopRatio,phoneLimit,desired);
+    if(desktopWidth<320)return;
+    const targetTop=(H-desktopWidth*laptopRatio)/2;
+    const targetBottom=targetTop+desktopWidth*laptopRatio;
+    const titleMid=(metaBottom+targetTop)/2;
+    const descriptionMid=(targetBottom+H)/2;
+    const mix=(from,to)=>from+(to-from)*desktop;
+    shell.style.setProperty('--case-desktop-meta-top',metaTop+'px');
+    shell.style.setProperty('--case-desktop-title-mid',mix(titleNow.top-origin+titleNow.height/2,titleMid)+'px');
+    shell.style.setProperty('--case-desktop-description-mid',mix(deckNow.top-origin+deckNow.height/2,descriptionMid)+'px');
+    shell.style.setProperty('--case-desktop-device-top',mix(device.getBoundingClientRect().top-origin,targetTop)+'px');
+    shell.style.setProperty('--case-laptop-width',mix(width,desktopWidth).toFixed(3)+'px');
+    shell.style.setProperty('--case-cover-height',mix(flowHeight,H)+'px');
+    shell.classList.add('case-cover-desktop');
+  }
+  function layout(){
+    const mobileWidth=document.getElementById('case-study-scroll').clientWidth;
+    document.documentElement.style.setProperty('--cell',(innerWidth<=780?mobileWidth/Math.round(mobileWidth/12.4):innerWidth<900?15:14.5)+'px');
+    const cell=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cell'))||14.5;
+    for(const x of configs){
+      if(x.shell.hidden || !x.scroll.clientWidth)continue;
+      const W=x.scroll.clientWidth;
+      x.geom=sharedGeometry(W,cell);
+      const g=x.geom;
+      x.scroll.style.setProperty('--portfolio-grid-phase',g.gridPhase.toFixed(3)+'px');
+      x.shell.style.setProperty('--portfolio-scrollbar-width',(innerWidth-W).toFixed(3)+'px');
+      x.body.style.setProperty('--portfolio-case-width',g.width.toFixed(3)+'px');
+      x.body.style.setProperty('--portfolio-case-left',g.left.toFixed(3)+'px');
+      x.body.style.setProperty('--portfolio-three-col',String(Math.floor((g.cols-2)/3)));
+      x.body.style.setProperty('--portfolio-two-col',String(Math.floor((g.cols-1)/2)));
+      if(x.type==='website'){
+
+        x.body.style.setProperty('--v30-shell-width',g.width+'px');
+        x.body.style.setProperty('--v30-shell-left',g.left+'px');
+        x.body.style.setProperty('--v31-aside-cols',String(Math.max(14,Math.floor(g.cols*.33))));
+        x.body.style.setProperty('--v31-goal-cols',String(Math.floor((g.cols-2)/3)));
+        x.body.style.setProperty('--v31-pair-cols',String(Math.floor((g.cols-1)/2)));
+        x.body.style.setProperty('--v31-compare-rows',String(Math.ceil(g.cols*649/2048)));
+        x.body.style.setProperty('--v31-map-rows',String(Math.round(700/cell)));
+        x.body.style.setProperty('--v31-shot-rows',String(Math.round(355/cell)));
+      }
+      window.alignCaseStudySpacing(x,cell,true);
+      coverGeometry(x,cell,W);
+      infoGeometry(x,cell);
+      alignRowsToGrid(x,cell);
+      alignCurateLabels(x,cell);
+      alignCurateNavigation(x,cell);
+      alignMediaTops(x,cell);
+      alignCurateTable(x,cell);
+      alignCurateJourney(x,cell);
+      paintInfoCells(x,cell);
+      window.alignImpactDividers(x,cell);
+      alignCurateReturn(x,cell);
+      alignSemesterExplanation(x,cell);
+      alignReviewCaption(x);
+      alignCaseStudyGrid(x,cell);
+      window.alignCaseStudySpacing(x,cell);
+    }
+  }
+  function schedule(){if(busy)return;busy=true;requestAnimationFrame(()=>{busy=false;layout()})}
+  for(const x of configs){
+    new MutationObserver(schedule).observe(x.shell,{attributes:true,attributeFilter:['hidden']});
+  }
+  window.addEventListener('portfolio-case-ready',schedule);
+  window.addEventListener('resize',schedule,{passive:true});
+  document.fonts?.ready.then(schedule);
+  document.fonts?.addEventListener('loadingdone',schedule);
+  window.addEventListener('load',()=>requestAnimationFrame(schedule),{once:true});
+  window.addEventListener('pageshow',schedule);
+  if(window.ResizeObserver){
+    const observer=new ResizeObserver(schedule);
+    for(const x of configs)observer.observe(x.body);
+  }
+
+
+  let imageLayoutTimer=0;
+  for(const x of configs){
+    x.body.addEventListener('load',()=>{
+      if(x.shell.hidden)return;
+      clearTimeout(imageLayoutTimer);
+      imageLayoutTimer=setTimeout(schedule,120);
+    },true);
+  }
+  schedule();
+})();
+</script>
+<script>
+
+(() => {
+  const roots=[
+    document.querySelector('#case-study-shell .case-body'),
+    document.querySelector('#case-study-shell .case-study-topbar'),
+    document.querySelector('#customDashboards-case-shell .cd-body'),
+    document.querySelector('#customDashboards-case-shell .cd-floating-nav')
+  ].filter(Boolean);
+  const excluded='script,style,noscript,svg,canvas,.portfolio-info-box,.v27-overview-card,.v12-impact,.v27-note,.v12-summary-block,.v33-goal-card,.case-surface,.cd-overview-card,.cd-impact,.cd-goal,.cd-contrast,.cd-block-model,.cd-shot,.cd-wide-shot,.cd-tall,.v12-compare,.v12-shot,.v12-large-media,.v12-explorer-preview,.v12-map-panel,.brand-unified,.brand-tools-dark,.brand-transition';
+  const registered=new WeakSet();
+  const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries)
+      target.classList.toggle('is-glowing',isIntersecting);
+  },{rootMargin:'160px 0px',threshold:0}):null;
+  function registerTextGlow(){
+    for(const root of roots){
+      const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+      let node;
+      while(node=walker.nextNode()){
+        if(!node.textContent.trim())continue;
+        const el=node.parentElement;
+        if(!el||registered.has(el)||el.closest(excluded))continue;
+        registered.add(el);
+        el.classList.add('portfolio-glow-text');
+        if(observer)observer.observe(el);
+        else el.classList.add('is-glowing');
+      }
+    }
+  }
+  window.addEventListener('portfolio-case-ready',registerTextGlow);
+  registerTextGlow();
+})();
+</script>
+<script>
+(() => {
+  const componentFrames=[...document.querySelectorAll('.curate-component-grid iframe')];
+  const inputFrame=componentFrames.find(frame=>frame.getAttribute('src')?.endsWith('/ui-inputs.html'));
+  const semesterFrame=document.querySelector('.curate-semester-demo'),semesterContainer=document.querySelector('.curate-semester-frame'),semesterSurface=document.querySelector('.curate-semester-surface');
+  let semesterGridSettings=null,semesterHeightAnimations=[];
+  window.addEventListener('message',event=>{
+    if(event.source!==semesterFrame?.contentWindow||event.data?.type!=='curate-semester-height')return;
+    const height=Number(event.data.height);
+    if(!Number.isFinite(height)||height<=0)return;
+    const cell=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cell'))||14.5;
+    const gridline=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gridline-width'))||1;
+    const snapped=Math.ceil((height+gridline)/cell)*cell-gridline,snappedHeight=snapped+'px';
+    const gridSettings=cell+','+gridline;if(semesterGridSettings!==gridSettings){semesterGridSettings=gridSettings;semesterFrame.contentWindow.postMessage({type:'curate-semester-grid',cell,line:gridline},'*')}
+    const startTime=performance.timeOrigin+performance.now()+32;
+    if(snapped>semesterFrame.clientHeight)semesterFrame.style.height=snapped+'px';
+    if(semesterContainer.style.height!==snappedHeight){
+      const section=semesterContainer.closest('#validation'),siblings=[...section.parentElement.children],following=siblings.slice(siblings.indexOf(section)+1);
+      const previousHeight=semesterSurface.getBoundingClientRect().height,oldPositions=following.map(el=>el.getBoundingClientRect());
+      semesterHeightAnimations.forEach(animation=>animation.cancel());semesterHeightAnimations=[];
+      semesterContainer.style.height=snappedHeight;
+      const frameHeight=semesterFrame.clientHeight,oldInset=Math.max(0,frameHeight-previousHeight),newInset=Math.max(0,frameHeight-snapped);
+      semesterFrame.style.clipPath=`inset(0 0 ${newInset}px 0)`;
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        const animate=(el,keyframes)=>{const animation=el.animate(keyframes,{duration:180,easing:'ease',fill:'both'});animation.startTime=startTime-performance.timeOrigin;semesterHeightAnimations.push(animation);animation.onfinish=()=>{animation.cancel();semesterHeightAnimations=semesterHeightAnimations.filter(item=>item!==animation)}};
+        animate(semesterSurface,[{transform:`scaleY(${previousHeight/snapped})`},{transform:'scaleY(1)'}]);
+        animate(semesterFrame,[{clipPath:`inset(0 0 ${oldInset}px 0)`},{clipPath:`inset(0 0 ${newInset}px 0)`}]);
+        const viewport=document.getElementById('case-study-scroll').getBoundingClientRect();
+        following.forEach((el,i)=>{const before=oldPositions[i],after=el.getBoundingClientRect(),delta=before.top-after.top;if(Math.abs(delta)>.5&&Math.min(before.top,after.top)<viewport.bottom&&Math.max(before.bottom,after.bottom)>viewport.top)animate(el,[{transform:`translateY(${delta}px)`},{transform:'translateY(0)'}])});
+      }
+      window.dispatchEvent(new Event('portfolio-case-ready'));
+    }
+    semesterFrame.contentWindow.postMessage({type:'curate-semester-resize-start',sequence:event.data.sequence,startTime},'*')
+  });
+  window.addEventListener('message',event=>{
+    if(event.source!==inputFrame?.contentWindow||event.data?.type!=='curate-input-height')return;
+    const cell=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cell'))||14.5;
+    const mobile=innerWidth<=780,baseHeight=mobile?0:270-cell;
+    const height=Math.max(baseHeight,Number(event.data.height)||0);
+    inputFrame.style.height=height+'px';
+    inputFrame.style.marginBottom=mobile?'0px':(baseHeight-height)+'px';
+    inputFrame.style.position='relative';
+    inputFrame.style.zIndex=height>baseHeight?'2':'';
+  });
+  const dialog = document.getElementById('curate-lightbox');
+  const dialogImage = document.getElementById('curate-dialog-image');
+  const dialogTitle = document.getElementById('curate-dialog-title');
+  document.getElementById('curate-dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  window.dispatchEvent(new Event('portfolio-case-ready'));
+  document.querySelectorAll('.curate-figure[data-visual]').forEach(figure => {
+    const capture = new Image();
+    capture.alt = figure.dataset.alt;
+    capture.decoding = 'async';
+    capture.addEventListener('load', () => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', 'Expand ' + capture.alt + ' and zoom');
+      if (figure.hasAttribute('data-crop')) {
+        const crop = document.createElement('span');
+        crop.className = 'curate-crop';
+        crop.append(capture);
+        button.append(crop);
+      } else if (figure.dataset.alternate) {
+        const frame = document.createElement('span');
+        frame.className = 'curate-crossfade';
+        frame.append(capture);
+        const alternate = new Image();
+        alternate.alt = 'Copy settings for an additional intake';
+        alternate.addEventListener('load', () => {
+          const layer = document.createElement('span');
+          layer.className = 'curate-crossfade-alternate';
+          layer.append(alternate);
+          frame.append(layer);
+          const activity=new Image(),activityLayer=document.createElement('span');
+          activity.alt='Activity submission form';activity.src=new URL('../assets/curate/submit-activity.png',location.href).href;
+          activityLayer.className='curate-crossfade-alternate';activityLayer.append(activity);frame.append(activityLayer);
+          const nav=document.querySelector('.curate-intake-nav'), tabs=[...nav.querySelectorAll('[role="tab"]')], line=nav.querySelector('.curate-intake-progress');
+          const captions=[...figure.querySelectorAll('.curate-intake-caption-view')];
+          const markerPositions=[[[87.4,55.2],[26.6,93.55],[73.5,90]],[[82.4,18.3],[46.6,38.7]],[[78.6,53.5],[2.8,83.4],[2.7,94.6],[26.7,94.6]]];
+          const markerNames=['one','two','three','four'];
+          const markerLayers=markerPositions.map((positions,index)=>{const markers=document.createElement('span');markers.className='curate-intake-marker-layer'+(index===0?' is-active':'');markers.setAttribute('aria-hidden','true');positions.forEach(([x,y],i)=>{const marker=document.createElement('span'),art=document.createElement('span');marker.className='curate-intake-marker';marker.style.setProperty('--x',x+'%');marker.style.setProperty('--y',y+'%');art.className='curate-intake-number';art.style.setProperty('--number-art',`var(--handwritten-${markerNames[i]})`);marker.append(art);markers.append(marker)});if(index===0){for(const side of ['left','right']){const bracket=document.createElement('span');bracket.className='curate-intake-field-bracket curate-intake-field-bracket--'+side;markers.append(bracket)}}if(index===2){for(const direction of ['upper','lower']){const bracket=document.createElement('span');bracket.className='curate-intake-bracket curate-intake-bracket--'+direction;markers.append(bracket)}}frame.append(markers);return markers});
+          const motion=matchMedia('(prefers-reduced-motion: reduce)');
+          const durations=[25000,20000,30000];
+          let current=0,elapsed=0,lastTick=null,visible=false,interacting=false,frameRequest=0,stops=[];
+          function select(index){current=index;elapsed=0;lastTick=null;layer.classList.toggle('is-active',index===1);activityLayer.classList.toggle('is-active',index===2);markerLayers.forEach((el,i)=>el.classList.toggle('is-active',i===index));captions.forEach((el,i)=>{el.classList.toggle('is-active',i===index);el.setAttribute('aria-hidden',String(i!==index))});tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1});paintProgress()}
+          const separators=[...nav.querySelectorAll('.curate-intake-tabs > span')];
+          function paintProgress(){
+            if(!stops.length)return;
+            const start=stops[current],end=stops[current+1];
+            line.style.setProperty('--comparison-progress',start+(end-start)*Math.min(elapsed/durations[current],1));
+          }
+          function measureProgress(){
+            const cell=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cell'))||14.5;
+            const navRect=nav.getBoundingClientRect(),lastRect=tabs[tabs.length-1].getBoundingClientRect();
+            const width=Math.max(cell,(Math.ceil((lastRect.right-navRect.left)/cell)-1)*cell);
+            line.style.setProperty('--comparison-line-width',Math.min(width,nav.parentElement.clientWidth)+'px');
+            const lineRect=line.getBoundingClientRect();
+            if(!lineRect.width)return;
+            stops=[0,...separators.map(el=>{
+              const rect=el.getBoundingClientRect();
+              return Math.min(1,Math.max(0,(rect.left+rect.width/2-lineRect.left)/lineRect.width));
+            }),1];
+            paintProgress();
+          }
+          function tick(now){
+            if(lastTick!==null)elapsed+=now-lastTick;
+            if(elapsed>=durations[current])select((current+1)%tabs.length);
+            lastTick=now;
+            paintProgress();
+            frameRequest=requestAnimationFrame(tick);
+          }
+          function updatePlayback(){
+            if(visible&&!interacting&&!document.hidden&&!motion.matches){
+              if(!frameRequest)frameRequest=requestAnimationFrame(tick);
+            }else{
+              cancelAnimationFrame(frameRequest);frameRequest=0;lastTick=null;
+            }
+          }
+          new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;updatePlayback()},{threshold:.1}).observe(figure);
+          const progressResize=new ResizeObserver(measureProgress);
+          progressResize.observe(nav.parentElement);
+          progressResize.observe(nav.querySelector('.curate-intake-tabs'));
+          document.addEventListener('visibilitychange',updatePlayback);
+          motion.addEventListener('change',updatePlayback);
+          nav.addEventListener('pointerenter',()=>{interacting=true;updatePlayback()});
+          nav.addEventListener('pointerleave',()=>{interacting=false;updatePlayback()});
+          nav.addEventListener('focusin',()=>{interacting=true;updatePlayback()});
+          nav.addEventListener('focusout',event=>{if(!nav.contains(event.relatedTarget)){interacting=false;updatePlayback()}});
+          tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>select(index));tab.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[next].focus();select(next)})});
+        }, {once:true});
+        alternate.src = new URL('../assets/curate/' + figure.dataset.alternate, location.href).href;
+        button.append(frame);
+      } else button.append(capture);
+      if (figure.dataset.circle) {
+        const [x,y,w,h]=figure.dataset.circle.split(',');
+        const circle=document.createElement('span');circle.className='curate-validation-circle';circle.setAttribute('aria-hidden','true');
+        for(const [key,value] of Object.entries({x,y,w,h}))circle.style.setProperty('--circle-'+key,value+'%');
+        button.append(circle);
+      }
+      if (figure.dataset.markers) {
+        const ratios=[.309859155,.921875,.513513514], names=['one','two','three'];
+        figure.dataset.markers.split(';').forEach(item=>{
+          const [number,x,y]=item.split(':').map(Number);
+          const marker=document.createElement('span'); marker.className='curate-marker'; marker.setAttribute('aria-hidden','true');
+          marker.style.setProperty('--x',x+'%'); marker.style.setProperty('--y',y+'%');
+          const art=document.createElement('span'); art.className='curate-annotation-number';
+          art.style.setProperty('--number-ratio',ratios[number-1]); art.style.setProperty('--number-art',`var(--handwritten-${names[number-1]})`);
+          marker.append(art); button.append(marker);
+        });
+      }
+      button.addEventListener('click', () => {
+        if (dialog.open) return;
+        const layer = button.querySelector('.curate-crossfade-alternate.is-active');
+        const visible = layer ? layer.querySelector('img') : capture;
+        dialogImage.removeAttribute('src');
+        const dialogMarkers=dialog.querySelector('.curate-dialog-markers');
+        dialogMarkers.replaceChildren();
+        if(innerWidth<=780&&figure.dataset.alternate){
+          const activeMarkers=button.querySelector('.curate-intake-marker-layer.is-active');
+          if(activeMarkers)dialogMarkers.append(...[...activeMarkers.children].map(marker=>marker.cloneNode(true)));
+        }
+        dialogImage.src = visible.src;
+        dialogImage.alt = visible.alt;
+        const selectedTab = figure.dataset.alternate && document.querySelector('.curate-intake-tabs [aria-selected="true"]');
+        dialogTitle.textContent = selectedTab?.textContent.trim() || window.getCaseStudyFigureCaption(figure) || visible.alt;
+        dialog.showModal();
+      });
+      figure.querySelector('.curate-placeholder')?.replaceWith(button);
+      window.dispatchEvent(new Event('portfolio-case-ready'));
+    }, {once:true});
+    capture.addEventListener('error', () => {
+      // Keep the exact filename visible until the asset is supplied.
+    }, {once:true});
+    capture.src = new URL('../assets/curate/' + figure.dataset.visual, location.href).href;
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', event => {
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'start'});
+      target.setAttribute('tabindex','-1');
+      target.focus({preventScroll:true});
+      history.replaceState(null,'',link.hash);
+    });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !dialog.open && !event.defaultPrevented) location.href = '../index.html#curate';
+  });
+})();
+</script>
+</body>
+</html>
