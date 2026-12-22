@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e9efeb">
 <meta name="description" content="Dan Stollenwerk — Product designer, San Francisco. Making complex information easier to understand.">
-<title>Dan Stollenwerk — Product Designer</title>
+<title>Dan Stollenwerk · Product Designer</title>
 <script src="./case-routes.js" data-portfolio></script>
 <link rel="preload" as="image" href="./assets/website/phone.png">
 <link rel="preload" as="image" href="./assets/general/hero.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./shared.css">
-<script src="./case-glyph-transition.js"></script>
+<link rel="stylesheet" href="./shared.css?v=2">
+<script src="./case-glyph-transition.js?v=2"></script>
 <script src="./case-study-layout.js"></script>
 <link rel="icon" href="./favicon.ico">
 <style>
@@ -21,6 +21,8 @@ html.portfolio-dev-restoring :is(#stage,.portfolio-case-shell,#glyph-transition)
 html.case-route-loading #stage{visibility:hidden!important}
 </style>
 <script>
+// Keep the homepage renderer working during a mixed-version cache refresh.
+window.portfolioGlyphCellSize??=(width=>width<620?9:width<=1000?10.5:14.5);
 window.setPortfolioBackgroundInert=inert=>{
  document.getElementById('stage').toggleAttribute('data-case-open',inert);
  document.querySelectorAll('#stage > .site-header,#stage > main > .scene,#stage > .bottom')
@@ -430,7 +432,8 @@ function refreshMockupDissolve(){
  projectMockups.forEach(img=>{
   const source=img.matches('img')?img:img.querySelector('img[data-asset]');
   if(!source?.complete||!source.naturalWidth)return;
-  const rect=img.getBoundingClientRect(),w=Math.round(rect.width),h=Math.round(rect.height);
+  const rect=img.getBoundingClientRect();
+  const w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);
   if(w<2||h<2)return;
   const isEscentralPreview=!!img.closest('#scene-4, #scene-2, #scene-3');
   const isLaptop=isEscentralPreview&&img.classList.contains('escentral-device-laptop');
@@ -442,7 +445,7 @@ function refreshMockupDissolve(){
    img.style.removeProperty('-webkit-mask-image');
    return;
   }
-  const geometry=[rect.left,rect.top,rect.bottom,w,h,cell].join();
+  const geometry=[rect.left,rect.top,rect.width,rect.height,w,h,cell].join();
   if(mockupMasks.get(img)===geometry)return;
   mockupMasks.set(img,geometry);
   const mask=document.createElement('canvas');
@@ -454,17 +457,19 @@ function refreshMockupDissolve(){
   // An opaque base with a per-*pixel* alpha cut only along the LEFT edge avoids
   // all seams while retaining irregular cell-aligned opacity at that boundary.
   p.fillStyle='#fff';p.fillRect(0,0,w,h);
-  const bandSize=Math.ceil(cell*23);
-  const bandWidth=isLaptop?Math.min(w,bandSize):w;
-  const bandHeight=isLaptop?h:Math.min(h,bandSize);
+  // Map the raster pixels back to CSS pixels so fractional image sizes
+  // and display density cannot shift the mask relative to the page grid.
+  const pixelWidth=rect.width/w,pixelHeight=rect.height/h;
+  const bandWidth=isLaptop?Math.min(w,Math.ceil(cell*23/pixelWidth)):w;
+  const bandHeight=isLaptop?h:Math.min(h,Math.ceil(cell*23/pixelHeight));
   const bandTop=h-bandHeight;
   const pixels=p.createImageData(bandWidth,bandHeight),rgba=pixels.data;
-  const columns=Int32Array.from({length:bandWidth},(_,x)=>Math.floor((rect.left+x+.5)/cell));
+  const columns=Int32Array.from({length:bandWidth},(_,x)=>Math.floor((rect.left+(x+.5)*pixelWidth)/cell));
   const cellAlpha=isLaptop?escentralLeftCellAlpha:mockupCellAlpha;
   const alpha=new Uint8Array(bandWidth);
   let lastRow=null;
   for(let y=0;y<bandHeight;y++){
-   const row=Math.floor((rect.top+bandTop+y+.5)/cell);
+   const row=Math.floor((rect.top+(bandTop+y+.5)*pixelHeight)/cell);
    if(row!==lastRow){
     lastRow=row;
     let lastColumn=null,value;
@@ -847,9 +852,10 @@ function draw(time,covered=false){
  if(document.hidden||(!covered&&fieldAnimation)||stage.hasAttribute('data-case-open')||stage.getAttribute('aria-hidden')==='true'){
   last=time;return;
  }
- const dt=Math.min(Math.max(0,time-last),150);
+ const elapsedSinceDraw=Math.max(0,time-last);
  if(glyphFade&&time-glyphFade.start>=glyphFadeDuration)glyphFade=null;
- if(!sceneChanged&&dt<(reduce?800:glyphFade?15:47))return;
+ if(!sceneChanged&&elapsedSinceDraw<(reduce?800:glyphFade?15:47))return;
+ const dt=Math.min(elapsedSinceDraw,150);
  last=time;sceneChanged=false;
  ctx.clearRect(0,0,W,artH);
  const darkTarget=active>0&&active<5?1:0;dark+=(darkTarget-dark)*Math.min(1,dt*.0045);
@@ -1061,7 +1067,7 @@ scheduleMockupDissolve();
   return true;
  }
  window.addEventListener('hashchange',followProjectHash);
- resize();if(!followProjectHash())sceneForScroll(true);last=-100;drawFrame(performance.now());
+ resize();if(!followProjectHash())sceneForScroll(true);sceneChanged=true;last=-100;drawFrame(performance.now());
  requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.add('theme-ready')));
 })();
 </script>
@@ -1155,11 +1161,18 @@ scheduleMockupDissolve();
   const veil=document.getElementById('glyph-transition');
   const aboutLink=document.getElementById('about-rtcl-link');
   const routes=window.portfolioCaseRoutes;
-  const studies=new Map(['rtcl','dashboards','curate','website'].map((id,index)=>{
+  const homeTitle=document.title;
+  const studyNames={
+    rtcl:'Language Learning Application',
+    dashboards:'University Analytics Platform',
+    curate:'Curriculum Management System',
+    website:'Corporate Marketing Website'
+  };
+  const studies=new Map(Object.entries(studyNames).map(([id,name],index)=>{
     const link=document.getElementById(id==='website'?'open-escentral-case-study':`open-${id}-case-study`);
     const scene=index+1;
     return [scene,{
-      id,scene,link,shell:document.getElementById(link.getAttribute('aria-controls')),
+      id,scene,link,title:`${name} · Dan Stollenwerk`,shell:document.getElementById(link.getAttribute('aria-controls')),
       frame:document.getElementById(`${id}-case-frame`),url:routes.documentURL(id).href,framed:id!=='website'
     }];
   }));
@@ -1217,6 +1230,7 @@ scheduleMockupDissolve();
     }
     study.shell.hidden=false;
     study.shell.classList.add('open');
+    document.title=study.title;
     if(study.framed)study.frame.contentWindow.postMessage({type:'portfolio-case-open'},'*');
     else{
       websiteScroll.scrollTo({top:0,behavior:'instant'});
@@ -1278,6 +1292,7 @@ scheduleMockupDissolve();
       await glyphSwap(landing,()=>{
         window.jumpToPortfolioScene(landing);
         hide(study);
+        document.title=homeTitle;
         window.setPortfolioBackgroundInert(false);
         stage.removeAttribute('aria-hidden');
         document.body.style.overflow='';
@@ -1305,7 +1320,10 @@ scheduleMockupDissolve();
       opener=incoming.link;
     }catch(error){
       console.error('Could not switch case studies:',error);
-      if(!outgoing.shell.hidden)hide(incoming);
+      if(!outgoing.shell.hidden){
+        hide(incoming);
+        document.title=outgoing.title;
+      }
       return false;
     }finally{
       outgoing.shell.classList.remove('case-switch-outgoing');

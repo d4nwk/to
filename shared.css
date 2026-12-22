@@ -9,7 +9,7 @@
   --case-font-label:'Space Mono',monospace;
   --case-text-muted:#536b68;
   --case-surface:rgba(255,255,255,.65);
-  --handwritten-less-than-1s:url("./assets/general/%3C1s.svg");
+  --handwritten-less-than-1s:url("./assets/general/less-than-1s.svg");
   --handwritten-32:url("./assets/general/32.svg");
   --handwritten-0:url("./assets/general/0.svg");
   --case-label-size:10px;
@@ -33,7 +33,7 @@ body:has(> #stage.dark){background-color:var(--ink)}
 body:has(> #stage.about){background-color:var(--coral-paper)}
 /* Keep each palette on a fixed surface so an outgoing veil never changes its gradient mid-fade. */
 #grid{position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--paper)}
-#grid::before,.scene-backdrop::before{content:"";position:absolute;inset:0;--grid-ink:rgba(10,44,46,.087);background-image:linear-gradient(to right,var(--grid-ink) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-ink) 1px,transparent 1px);background-size:var(--cell) var(--cell);opacity:.67}
+#grid::before,.scene-backdrop::before{content:"";position:absolute;inset:0;--grid-ink:rgba(10,44,46,.087);background-image:repeating-linear-gradient(to right,var(--grid-ink) 0 1px,transparent 1px var(--cell)),repeating-linear-gradient(to bottom,var(--grid-ink) 0 1px,transparent 1px var(--cell));opacity:.67}
 .scene-backdrop,.scene-veil{position:absolute;inset:0;opacity:0}
 #stage.theme-ready :is(.scene-backdrop,.scene-veil){transition:opacity var(--theme-duration) var(--motion)}
 .scene-backdrop--work{background:var(--ink)}
