@@ -13,6 +13,15 @@
 
   window.caseStudyMobileViewport=mobileViewport;
   window.caseStudyCoverHeight=scroll=>isCanvas?canvasHeight:scroll.clientHeight||innerHeight;
+  window.watchCaseStudyViewport=layout=>{
+    let width=document.documentElement.clientWidth;
+    window.addEventListener('resize',()=>{
+      const next=document.documentElement.clientWidth;
+      if(isCanvas&&next===width)return;
+      width=next;
+      layout();
+    },{passive:true});
+  };
 
   if(isCanvas){
     document.documentElement.classList.add('case-mobile-canvas');
@@ -121,7 +130,6 @@
     url.search=location.search;
     url.hash=location.hash;
     url.searchParams.set('case-canvas','');
-    frame.src=url.href;
     frame.style.width=canvasWidth+'px';
     let endClearance=0;
     const sendClearance=()=>frame.contentWindow.postMessage({type:'case-mobile-clearance',space:endClearance},'*');
@@ -129,7 +137,6 @@
       frame.contentWindow.postMessage({type:'portfolio-case-preload'},'*');
       sendClearance();
     },{once:true});
-    stage.append(frame);
     document.body.append(view);
     let markReady;
     window.caseMobileRevealReady=new Promise(resolve=>{markReady=resolve});
@@ -148,18 +155,32 @@
         markReady();
       }
     });
-    new ResizeObserver(([entry])=>{
-      const {width}=entry.contentRect;
+    let dimensions;
+    function sizeCanvas(){
+      const width=stage.clientWidth;
       const height=stage.clientHeight;
       if(!width||!height)return;
+      const safeHeight=height-parseFloat(getComputedStyle(stage).paddingBottom);
+      const next=[width,height,safeHeight].join();
+      if(next===dimensions)return;
+      dimensions=next;
       const scale=width/mobileCropWidth;
-      endClearance=Math.max(0,height-entry.contentRect.height)/scale;
+      endClearance=Math.max(0,height-safeHeight)/scale;
       frame.style.height=(height/scale)+'px';
       frame.style.left=(-mobileCropLeft*scale)+'px';
       frame.style.setProperty('--case-mobile-scale',scale);
       view.style.setProperty('--case-grid-scale',scale);
-      sendClearance();
-    }).observe(stage);
+      if(frame.isConnected)sendClearance();
+    }
+    const observer=new ResizeObserver(sizeCanvas);
+    observer.observe(stage);
+    // The active class is set by the caller. Size the frame before its first
+    // navigation so the child never lays out at the default iframe width.
+    requestAnimationFrame(()=>{
+      sizeCanvas();
+      frame.src=url.href;
+      stage.append(frame);
+    });
     return view;
   }
 
@@ -311,6 +332,15 @@
       const desired=parseFloat(getComputedStyle(section).paddingBottom);
       adjust(section,'--case-section-grid-adjustment',desired,start-end);
     }
+    const notes=item.body.querySelector('#outcome .v12-end-notes');
+    if(!notes)return;
+    const intro=notes.previousElementSibling;
+    const introBox=rect(intro);
+    const introBottom=Math.max(introBox.bottom,...inFlow(intro).map(column=>rect(column).bottom));
+    const scrollOrigin=rect(item.scroll).top-item.scroll.scrollTop;
+    const gap=parseFloat(getComputedStyle(notes).marginTop)||0;
+    const divider=cellCeil(introBottom-scrollOrigin+gap,cell)+scrollOrigin;
+    notes.style.setProperty('--case-reflection-top',`${divider-introBox.bottom-gap}px`);
   };
   window.sizeWebsiteGridFrame=(element,cell,gridlineWidth)=>{
     const type=element.dataset.websiteGridFrame;

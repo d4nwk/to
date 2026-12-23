@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared.css?v=2">
+<link rel="stylesheet" href="../shared.css?v=3">
 <script src="../case-routes.js"></script>
 <script src="../case-glyph-transition.js?v=2"></script>
 <link rel="icon" href="../favicon.ico">
@@ -337,8 +337,6 @@ html,body{height:100%}body{overflow:hidden}
  #case-study-shell .curate-artifact-table td{padding:calc(var(--cell)*.65) var(--cell)!important}
  #case-study-shell .curate-artifact-table td:first-child{font-weight:400}
  #case-study-shell .curate-artifact-table td:first-child::before{display:block}
- #case-study-shell .case-body .v12-end-notes > .case-grid-divider{border-left:1px solid rgba(10,44,46,.2);padding:0 0 0 var(--cell)!important}
- #case-study-shell .case-body .v12-end-notes > .case-grid-divider::before{display:none}
  #case-study-shell .curate-semester-after .curate-semester-frame{height:auto!important;min-height:0;padding:calc(var(--cell)*2);background:rgba(255,255,255,.65)}
  #case-study-shell .curate-semester-after .curate-semester-demo,#case-study-shell .curate-semester-after .curate-semester-surface{display:none}
  #case-study-shell .curate-semester-fallback{display:block;font:400 14px/1.6 Inter,sans-serif;color:#405d5a}
@@ -355,7 +353,7 @@ html,body{height:100%}body{overflow:hidden}
 </style>
 <script src="../disable-image-context-menu.js" defer></script>
 <script src="../case-study-image-viewer.js" defer></script>
-<script src="../case-study-media.js" defer></script>
+<script src="../case-study-media.js?v=3" defer></script>
 </head>
 <body>
 <a class="curate-skip" href="#overview">Skip to project overview</a>
@@ -378,7 +376,7 @@ html,body{height:100%}body{overflow:hidden}
           <h1 id="case-title">Designing quality into curriculum planning.</h1>
         </div>
         <div class="v26-device-stage curate-hero-art">
-          <div class="escentral-device-pair"><img class="escentral-device-laptop curate-hero-image" src="../assets/curate/hero.png" width="5312" height="3123" alt="CURATE curriculum management application on a MacBook" decoding="async" fetchpriority="high"></div>
+          <div class="escentral-device-pair"><img class="escentral-device-laptop curate-hero-image" loading="lazy" data-case-desktop-eager data-case-preview="../assets/curate/hero-mobile.webp" src="../assets/curate/hero.png" width="5312" height="3123" alt="CURATE curriculum management application on a MacBook" decoding="async" fetchpriority="high"></div>
         </div></div>
         <p class="v26-hero-description">I designed a curriculum management platform that brings data collection, contextual validation, and approval into one connected experience, addressing data-quality issues before they reach timetabling.</p>
       </div>
@@ -484,7 +482,7 @@ html,body{height:100%}body{overflow:hidden}
   </div>
 </div>
 <dialog id="curate-lightbox" class="case-image-viewer" aria-labelledby="curate-dialog-title"><div class="curate-dialog-head"><strong id="curate-dialog-title"></strong><button type="button" id="curate-dialog-close">Close ×</button></div><span class="curate-dialog-image-wrap"><img id="curate-dialog-image" alt=""><span class="curate-dialog-markers" aria-hidden="true"></span></span></dialog>
-<script src="../case-study-layout.js"></script>
+<script src="../case-study-layout.js?v=3"></script>
 <script id="portfolio-layout">
 
 
@@ -911,7 +909,7 @@ html,body{height:100%}body{overflow:hidden}
     new MutationObserver(schedule).observe(x.shell,{attributes:true,attributeFilter:['hidden']});
   }
   window.addEventListener('portfolio-case-ready',schedule);
-  window.addEventListener('resize',schedule,{passive:true});
+  window.watchCaseStudyViewport(schedule);
   document.fonts?.ready.then(schedule);
   document.fonts?.addEventListener('loadingdone',schedule);
   window.addEventListener('load',()=>requestAnimationFrame(schedule),{once:true});
@@ -1017,7 +1015,13 @@ html,body{height:100%}body{overflow:hidden}
   document.getElementById('curate-dialog-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   window.dispatchEvent(new Event('portfolio-case-ready'));
-  document.querySelectorAll('.curate-figure[data-visual]').forEach(figure => {
+  const mobileCanvas=document.documentElement.classList.contains('case-mobile-canvas');
+  function setScreenshot(image,name){
+    const source=new URL('../assets/curate/'+name,location.href);
+    if(mobileCanvas)image.srcset=source.href.replace(/\.png$/,'-mobile.webp');
+    image.src=source.href;
+  }
+  function loadScreenshot(figure){
     const capture = new Image();
     capture.alt = figure.dataset.alt;
     capture.decoding = 'async';
@@ -1042,7 +1046,7 @@ html,body{height:100%}body{overflow:hidden}
           layer.append(alternate);
           frame.append(layer);
           const activity=new Image(),activityLayer=document.createElement('span');
-          activity.alt='Activity submission form';activity.src=new URL('../assets/curate/submit-activity.png',location.href).href;
+          activity.alt='Activity submission form';setScreenshot(activity,'submit-activity.png');
           activityLayer.className='curate-crossfade-alternate';activityLayer.append(activity);frame.append(activityLayer);
           const nav=document.querySelector('.curate-intake-nav'), tabs=[...nav.querySelectorAll('[role="tab"]')], line=nav.querySelector('.curate-intake-progress');
           const captions=[...figure.querySelectorAll('.curate-intake-caption-view')];
@@ -1098,7 +1102,7 @@ html,body{height:100%}body{overflow:hidden}
           nav.addEventListener('focusout',event=>{if(!nav.contains(event.relatedTarget)){interacting=false;updatePlayback()}});
           tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>select(index));tab.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[next].focus();select(next)})});
         }, {once:true});
-        alternate.src = new URL('../assets/curate/' + figure.dataset.alternate, location.href).href;
+        setScreenshot(alternate,figure.dataset.alternate);
         button.append(frame);
       } else button.append(capture);
       if (figure.dataset.circle) {
@@ -1141,8 +1145,12 @@ html,body{height:100%}body{overflow:hidden}
     capture.addEventListener('error', () => {
       // Keep the exact filename visible until the asset is supplied.
     }, {once:true});
-    capture.src = new URL('../assets/curate/' + figure.dataset.visual, location.href).href;
-  });
+    setScreenshot(capture,figure.dataset.visual);
+  }
+  const loadScreenshots=()=>document.querySelectorAll('.curate-figure[data-visual]').forEach(loadScreenshot);
+  if(window.parent===window&&window.caseStudyMobileViewport.matches){
+    window.caseStudyMobileViewport.addEventListener('change',loadScreenshots,{once:true});
+  }else loadScreenshots();
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener('click', event => {
       const target = document.getElementById(link.hash.slice(1));

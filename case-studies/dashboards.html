@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared.css?v=2">
+<link rel="stylesheet" href="../shared.css?v=3">
 <script src="../case-routes.js"></script>
 <script src="../case-glyph-transition.js?v=2"></script>
 <link rel="icon" href="../favicon.ico">
@@ -123,7 +123,7 @@
 </style>
 <script src="../disable-image-context-menu.js" defer></script>
 <script src="../case-study-image-viewer.js" defer></script>
-<script src="../case-study-media.js" defer></script>
+<script src="../case-study-media.js?v=3" defer></script>
 </head>
 <body>
 <a class="dashboards-skip" href="#overview">Skip to project overview</a>
@@ -147,7 +147,7 @@
               <h1 id="case-title">Rethinking how universities<br>analyze data.</h1>
             </div>
             <div class="v26-device-stage dashboards-hero-stage" aria-label="Custom dashboard builder shown on a MacBook">
-              <div class="escentral-device-pair dashboards-device"><img class="escentral-device-laptop" src="../assets/dashboards/hero.png" width="5312" height="3123" alt="Dashboard builder with charts arranged on an editable canvas" fetchpriority="high" decoding="async"></div>
+              <div class="escentral-device-pair dashboards-device"><img class="escentral-device-laptop" loading="lazy" data-case-desktop-eager data-case-preview="../assets/dashboards/hero-mobile.webp" src="../assets/dashboards/hero.png" width="5312" height="3123" alt="Dashboard builder with charts arranged on an editable canvas" fetchpriority="high" decoding="async"></div>
             </div>
           </div>
           <p class="v26-hero-description">I led the design of a modular analytics platform for universities, replacing increasingly constrained Power BI reports with a sophisticated system for building, exploring, and sharing analyses.</p>
@@ -191,8 +191,8 @@
         <section class="v12-feature" id="process">
           <div class="v12-feature-header"><div><span class="v12-stage">Process</span><h2>Breaking reports into reusable components.</h2></div><p>I first color-coded legacy report visuals in Figma, consolidating variations of each type into distinct blocks. This defined an initial <em>Block Library</em> capable of recreating our existing reports, while laying the foundation for new analysis types previously limited by Power BI.</p></div>
           <div class="dashboards-pair dashboards-audits">
-            <figure class="dashboards-figure"><button class="dashboards-view" type="button" data-fullsize="../assets/dashboards/optima-audit.png"><img src="../assets/dashboards/optima-audit.png" alt="Block audit for space utilization report OPTIMA" decoding="async"></button><figcaption>Block audit for space utilization report <em>OPTIMA</em></figcaption></figure>
-            <figure class="dashboards-figure"><button class="dashboards-view" type="button" data-fullsize="../assets/dashboards/step-audit.png"><img src="../assets/dashboards/step-audit.png" alt="Block audit for student experience report STEP" decoding="async"></button><figcaption>Block audit for student experience report <em>STEP</em></figcaption></figure>
+            <figure class="dashboards-figure"><button class="dashboards-view" type="button" data-fullsize="../assets/dashboards/optima-audit.png"><img loading="lazy" data-case-desktop-eager data-case-preview="../assets/dashboards/optima-audit-mobile.webp" src="../assets/dashboards/optima-audit.png" alt="Block audit for space utilization report OPTIMA" decoding="async"></button><figcaption>Block audit for space utilization report <em>OPTIMA</em></figcaption></figure>
+            <figure class="dashboards-figure"><button class="dashboards-view" type="button" data-fullsize="../assets/dashboards/step-audit.png"><img loading="lazy" data-case-desktop-eager data-case-preview="../assets/dashboards/step-audit-mobile.webp" src="../assets/dashboards/step-audit.png" alt="Block audit for student experience report STEP" decoding="async"></button><figcaption>Block audit for student experience report <em>STEP</em></figcaption></figure>
           </div>
           <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
   <symbol id="i-diverging" viewBox="0 0 16 16">
@@ -279,10 +279,10 @@
             <colgroup><col><col><col></colgroup>
             <thead><tr><th scope="col">Challenge</th><th scope="col">My approach</th><th scope="col">Result</th></tr></thead>
             <tbody>
-              <tr><td data-label="Challenge"><strong>Inconsistent chart designs</strong>Different block types needed uniform aesthetics and alignment.</td><td data-label="Approach"><strong>Debug the geometry</strong>I standardized styling and layout rules across blocks and introduced a diagnostic overlay to verify spacing for axes, legends, and plots.<button class="dashboards-view dashboards-zone-view" type="button" data-fullsize="../assets/dashboards/zone-fill.png" data-title="Chart layout regions"><img src="../assets/dashboards/zone-fill.png" alt="Charts showing colored layout zones for axes, labels and plotting areas" decoding="async"></button></td><td data-label="Result"><strong>One visual system</strong>A single source of truth made charts more visually consistent and predictable.<br><br><em>Zone Fill</em> also established a framework for generating and validating future block types.</td></tr>
+              <tr><td data-label="Challenge"><strong>Inconsistent chart designs</strong>Different block types needed uniform aesthetics and alignment.</td><td data-label="Approach"><strong>Debug the geometry</strong>I standardized styling and layout rules across blocks and introduced a diagnostic overlay to verify spacing for axes, legends, and plots.<button class="dashboards-view dashboards-zone-view" type="button" data-fullsize="../assets/dashboards/zone-fill.png" data-title="Chart layout regions"><img loading="lazy" data-case-desktop-eager data-case-preview="../assets/dashboards/zone-fill-mobile.webp" src="../assets/dashboards/zone-fill.png" alt="Charts showing colored layout zones for axes, labels and plotting areas" decoding="async"></button></td><td data-label="Result"><strong>One visual system</strong>A single source of truth made charts more visually consistent and predictable.<br><br><em>Zone Fill</em> also established a framework for generating and validating future block types.</td></tr>
               <tr><td data-label="Challenge"><strong>Poor scalability of visuals</strong>Dense charts and tables became difficult to read or interact with at smaller sizes.</td><td data-label="Approach"><strong>Set boundaries</strong>I defined minimum dimensions and overflow behavior, using drag indicators and gradient alpha masks to convey resizability and scrollability, respectively. Below a readability threshold, visuals collapse into expandable previews, preserving access while prioritizing more relevant content.<button class="dashboards-view dashboards-collapse-view" type="button" data-fullsize="../assets/dashboards/collapse.webp" data-title="Block resizing and overflow"><img src="../assets/dashboards/collapse.webp" alt="Dashboard block demonstrating resizing and overflow" decoding="async"></button></td><td data-label="Result"><strong>Flexible, legible dashboards</strong>Blocks adapt to available space without sacrificing readability or access to controls.</td></tr>
               <tr><td data-label="Challenge"><strong>Controls competing for space</strong>An increasingly powerful canvas demanded more options, crowding the interface.</td><td data-label="Approach"><strong>Reveal controls when needed</strong>I moved secondary settings into modals and expandable menus.<button class="dashboards-view dashboards-menu-view" type="button" data-fullsize="../assets/dashboards/display-menu.webp" data-title="Display settings menu"><img src="../assets/dashboards/display-menu.webp" alt="Dashboard display settings menu" decoding="async"></button></td><td data-label="Result"><strong>A clearer canvas</strong>The data remains prominent and the options accessible.</td></tr>
-              <tr><td data-label="Challenge"><strong>Disconnected blocks</strong>Users needed to filter and explore related data directly through the canvas.</td><td data-label="Approach"><strong>Connect shared fields</strong>I consolidated fragmented datasets and standardized field names and types, then linked compatible blocks so their field selections could sync.<button class="dashboards-view dashboards-linked-view" type="button" data-fullsize="../assets/dashboards/unlinked.png" data-title="Independent blocks"><span class="dashboards-linked-images"><img class="is-active" src="../assets/dashboards/unlinked.png" width="1638" height="1325" alt="Two unlinked analytics blocks with independent fields" decoding="async"><img src="../assets/dashboards/linked-blocks.png" width="1638" height="1325" alt="" aria-hidden="true" decoding="async"></span></button></td><td data-label="Result"><strong>Interrogation across blocks</strong>Selections filter relevant blocks, while synced blocks share compatible axis fields.</td></tr>
+              <tr><td data-label="Challenge"><strong>Disconnected blocks</strong>Users needed to filter and explore related data directly through the canvas.</td><td data-label="Approach"><strong>Connect shared fields</strong>I consolidated fragmented datasets and standardized field names and types, then linked compatible blocks so their field selections could sync.<button class="dashboards-view dashboards-linked-view" type="button" data-fullsize="../assets/dashboards/unlinked.png" data-title="Independent blocks"><span class="dashboards-linked-images"><img class="is-active" loading="lazy" data-case-desktop-eager data-case-preview="../assets/dashboards/unlinked-mobile.webp" src="../assets/dashboards/unlinked.png" width="1638" height="1325" alt="Two unlinked analytics blocks with independent fields" decoding="async"><img loading="lazy" data-case-desktop-eager data-case-preview="../assets/dashboards/linked-blocks-mobile.webp" src="../assets/dashboards/linked-blocks.png" width="1638" height="1325" alt="" aria-hidden="true" decoding="async"></span></button></td><td data-label="Result"><strong>Interrogation across blocks</strong>Selections filter relevant blocks, while synced blocks share compatible axis fields.</td></tr>
             </tbody>
           </table>
         </section>
@@ -295,17 +295,17 @@
             <button type="button" role="tab" aria-selected="false" aria-controls="dashboards-comparison" tabindex="-1" data-image="optima-comp2.png">Timetable bookings</button><span aria-hidden="true">/</span>
             <button type="button" role="tab" aria-selected="false" aria-controls="dashboards-comparison" tabindex="-1" data-image="step-comp.png">Student experience</button>
           </div></div>
-          <figure class="dashboards-figure" id="dashboards-comparison" role="tabpanel"><button class="dashboards-view" type="button" data-fullsize="../assets/dashboards/optima-comp.png"><span class="dashboards-comparison-images"><img class="is-active" src="../assets/dashboards/optima-comp.png" width="3420" height="2042" alt="Space utilization comparison report" decoding="async"><img src="../assets/dashboards/optima-comp2.png" width="3420" height="2042" alt="" aria-hidden="true" decoding="async"><img src="../assets/dashboards/step-comp.png" width="3420" height="2042" alt="" aria-hidden="true" decoding="async"><img src="../assets/dashboards/step-comp2.png" width="3420" height="2042" alt="" aria-hidden="true" decoding="async"></span></button><figcaption class="dashboards-comparison-notes" aria-live="polite"></figcaption></figure>
+          <figure class="dashboards-figure" id="dashboards-comparison" role="tabpanel"><button class="dashboards-view" type="button" data-fullsize="../assets/dashboards/optima-comp.png"><span class="dashboards-comparison-images"><img class="is-active" loading="lazy" data-case-desktop-eager data-case-preview="../assets/dashboards/optima-comp-mobile.webp" src="../assets/dashboards/optima-comp.png" width="3420" height="2042" alt="Space utilization comparison report" decoding="async"><img loading="lazy" data-case-desktop-eager data-case-preview="../assets/dashboards/optima-comp2-mobile.webp" src="../assets/dashboards/optima-comp2.png" width="3420" height="2042" alt="" aria-hidden="true" decoding="async"><img loading="lazy" data-case-desktop-eager data-case-preview="../assets/dashboards/step-comp-mobile.webp" src="../assets/dashboards/step-comp.png" width="3420" height="2042" alt="" aria-hidden="true" decoding="async"><img loading="lazy" data-case-desktop-eager data-case-preview="../assets/dashboards/step-comp2-mobile.webp" src="../assets/dashboards/step-comp2.png" width="3420" height="2042" alt="" aria-hidden="true" decoding="async"></span></button><figcaption class="dashboards-comparison-notes" aria-live="polite"></figcaption></figure>
         </section>
 
         <section class="v12-feature" id="sharing">
           <div class="v12-feature-header"><div><span class="v12-stage">Design / 03</span><h2>Share the living data, not another PDF.</h2></div><p>Two sharing models balance collaboration with ownership: preserved filter states for Escentral reports and view or edit permissions for custom dashboards. Recipients can explore reports without altering the shared filter state or save independent copies.  <em>Saved</em>, <em>Inbox</em>, and <em>Outbox</em> centralize both models, with cards opening directly in their respective environments.</p></div>
-          <figure class="dashboards-figure"><button class="dashboards-view" type="button" data-fullsize="../assets/dashboards/sharing.png"><img src="../assets/dashboards/sharing.png" alt="Saved, received, and sent dashboard views in the platform" decoding="async"></button></figure>
+          <figure class="dashboards-figure"><button class="dashboards-view" type="button" data-fullsize="../assets/dashboards/sharing.png"><img loading="lazy" data-case-desktop-eager data-case-preview="../assets/dashboards/sharing-mobile.webp" src="../assets/dashboards/sharing.png" alt="Saved, received, and sent dashboard views in the platform" decoding="async"></button></figure>
         </section>
 
         <section class="v12-feature" id="homepage">
           <div class="v12-feature-header"><div><span class="v12-stage">Design / 04</span><h2>Keep users coming back.</h2></div><p>Escentral set out to create a central hub for clients’ data needs, encouraging regular engagement rather than sporadic use of individual dashboards. The homepage supports this by surfacing changes since a user’s last visit, shortcuts to saved analyses, and product updates. It gives clients a starting point to explore their data, rather than another static report index.</p></div>
-          <figure class="dashboards-figure"><button class="dashboards-view" type="button" data-fullsize="../assets/dashboards/home.png"><img src="../assets/dashboards/home.png" alt="Homepage with changes since last visit, quick access, and feedback panels" decoding="async"></button></figure>
+          <figure class="dashboards-figure"><button class="dashboards-view" type="button" data-fullsize="../assets/dashboards/home.png"><img loading="lazy" data-case-desktop-eager data-case-preview="../assets/dashboards/home-mobile.webp" src="../assets/dashboards/home.png" alt="Homepage with changes since last visit, quick access, and feedback panels" decoding="async"></button></figure>
         </section>
 
         <section class="v12-end" id="outcome">
@@ -322,8 +322,8 @@
   </div>
 </div>
 <dialog id="dashboards-lightbox" class="case-image-viewer" aria-labelledby="dashboards-dialog-title"><div class="dashboards-dialog-heading"><strong id="dashboards-dialog-title"></strong><button id="dashboards-dialog-close" type="button">Close ×</button></div><img id="dashboards-dialog-image" alt=""></dialog>
-<script src="../case-study-layout.js" defer></script>
-<script src="standalone-grid.js" defer></script>
+<script src="../case-study-layout.js?v=3" defer></script>
+<script src="standalone-grid.js?v=3" defer></script>
 <script>
 (() => {
   for(const container of document.querySelectorAll('.dashboards-chips')){

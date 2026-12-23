@@ -383,7 +383,7 @@
     if(frame)return;
     frame=requestAnimationFrame(layout);
   }
-  window.addEventListener('resize',scheduleLayout,{passive:true});
+  window.watchCaseStudyViewport(scheduleLayout);
   window.addEventListener('load',scheduleLayout,{once:true});
   document.addEventListener('load',event=>{
     if(event.target.matches?.('#dashboards-comparison img'))return;

@@ -2844,10 +2844,19 @@ background-size:18.5px 18.5px;color:#0a2c2e;font-family:'Inter',Arial,sans-serif
 /* Three concise reflections, one per column on wide screens. */
 #case-study-shell .case-body .v12-end-notes{
   grid-template-columns:repeat(2,calc((var(--portfolio-three-col,23) - 1) * var(--cell))) minmax(0,1fr);
-  gap:calc(var(--cell) * 2);
+  column-gap:calc(var(--cell) * 2);
+  row-gap:0;
 }
 @media(max-width:880px){
   #case-study-shell .case-body .v12-end-notes{grid-template-columns:1fr;gap:var(--cell)}
+}
+@media(min-width:881px){
+  #case-study-shell .case-body .v12-end-notes > .case-grid-divider{
+    display:grid;
+    grid-row:span 2;
+    grid-template-rows:subgrid;
+    align-items:start;
+  }
 }
 
 
@@ -5595,8 +5604,15 @@ button:focus-visible,a:focus-visible{text-decoration:none!important}
 }
 
 /* Reflection dividers follow the same grid treatment as other sections. */
-#case-study-shell .case-body .v12-end-notes{border-top:0!important}
-#case-study-shell .case-body .v12-end-notes > .case-grid-divider{padding-top:var(--case-reflection-divider-padding)}
+#case-study-shell .case-body .v12-end-notes{
+  border-top:0!important;
+  margin-top:var(--case-introduction-gap)!important;
+  padding-top:var(--case-reflection-top,0px);
+}
+#case-study-shell .case-body .v12-end-notes > .case-grid-divider{
+  --case-divider-offset:0px!important;
+  padding-top:var(--case-reflection-divider-padding);
+}
 
 /* Shared case-study overlines use the same size and CSS capitalization. */
 #case-study-shell#case-study-shell .case-body :is(.v12-stage,.cd-index,.curate-kicker,.curate-media-label,.rtcl-kicker,.dashboards-kicker,.case-meta-label,.v33-goal-label,.v12-label,.v26-hero-eyebrow,.brand-kicker,.v12-compare-label,.rtcl-assets-label,.cd-beta-label){font-size:var(--case-label-size)!important;text-transform:uppercase!important}
@@ -5797,6 +5813,7 @@ button:focus-visible,a:focus-visible{text-decoration:none!important}
   --case-mobile-row:clamp(22px,7.45vw,29px);
   --case-mobile-grid-cell:calc(14.5px * var(--case-grid-scale,1));
   --case-mobile-gridline:calc(1px * var(--case-grid-scale,1));
+  --case-mobile-grid-y:calc(var(--portfolio-safe-top,0px) - 1px * var(--case-grid-offset,0) * var(--case-grid-scale,1));
   --case-mobile-veil-limit:calc(var(--portfolio-safe-top,0px) + var(--case-mockup-top,1000px) * var(--case-grid-scale,1) - 2px);
   position:absolute;
   inset:0 0 auto;
@@ -5820,10 +5837,8 @@ button:focus-visible,a:focus-visible{text-decoration:none!important}
   height:min(var(--case-mobile-veil-limit),calc(var(--portfolio-safe-top,0px) + var(--case-mobile-row) + 36px));
   background-color:var(--paper);
   background-image:
-    linear-gradient(to right,rgba(10,44,46,.087) var(--case-mobile-gridline),transparent var(--case-mobile-gridline)),
-    linear-gradient(to bottom,rgba(10,44,46,.087) var(--case-mobile-gridline),transparent var(--case-mobile-gridline));
-  background-size:var(--case-mobile-grid-cell) var(--case-mobile-grid-cell);
-  background-position:0 calc(var(--portfolio-safe-top,0px) - 1px * var(--case-grid-offset,0) * var(--case-grid-scale,1));
+    repeating-linear-gradient(to right,rgba(10,44,46,.087) 0 var(--case-mobile-gridline),transparent var(--case-mobile-gridline) var(--case-mobile-grid-cell)),
+    repeating-linear-gradient(to bottom,rgba(10,44,46,.087) var(--case-mobile-grid-y) calc(var(--case-mobile-grid-y) + var(--case-mobile-gridline)),transparent calc(var(--case-mobile-grid-y) + var(--case-mobile-gridline)) calc(var(--case-mobile-grid-y) + var(--case-mobile-grid-cell)));
   mask-image:linear-gradient(to bottom,
     #000 calc(100% - var(--case-mobile-veil-feather)),
     rgb(0 0 0 / .93) calc(100% - var(--case-mobile-veil-feather) * .8333),
@@ -5833,10 +5848,10 @@ button:focus-visible,a:focus-visible{text-decoration:none!important}
     rgb(0 0 0 / .07) calc(100% - var(--case-mobile-veil-feather) * .1667),
     transparent);
   opacity:.9;
-  transition:height 210ms var(--motion),opacity 180ms ease,--case-mobile-veil-feather 210ms var(--motion);
+  transition:height 360ms ease-in-out,opacity 340ms ease,--case-mobile-veil-feather 360ms ease-in-out;
 }
 .case-mobile-header.is-expanded::before{
-  --case-mobile-veil-feather:clamp(40px,12vw,64px);
+  --case-mobile-veil-feather:clamp(52px,15vw,74px);
   height:min(var(--case-mobile-veil-limit),calc(var(--portfolio-safe-top,0px) + var(--case-mobile-row) * 4 + 48px));
   opacity:1;
 }
@@ -5903,27 +5918,25 @@ button:focus-visible,a:focus-visible{text-decoration:none!important}
   display:block;
   max-width:none;
   border:0;
-  transform:scale(var(--case-mobile-scale,0));
+  transform:scale(var(--case-mobile-scale,1));
   transform-origin:top left;
 }
 .case-mobile-canvas{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .case-mobile-canvas #case-study-shell .case-study-topbar{visibility:hidden}
 .case-mobile-canvas #case-study-shell .case-study-scroll{scrollbar-width:none;scrollbar-gutter:auto}
-.case-mobile-canvas #case-study-shell .case-study-scroll{
-  background-image:
-    linear-gradient(to right,rgba(10,44,46,.087) var(--gridline-width),transparent var(--gridline-width)),
-    linear-gradient(to bottom,rgba(10,44,46,.087) var(--gridline-width),transparent var(--gridline-width))!important;
-  background-size:var(--cell) var(--cell)!important;
-  background-attachment:local!important;
-}
 .case-mobile-canvas #case-study-shell .case-body{
-  background-color:transparent!important;
-  background-image:none!important;
+  background-image:
+    repeating-linear-gradient(to right,rgba(10,44,46,.087) 0 var(--gridline-width),transparent var(--gridline-width) var(--cell)),
+    repeating-linear-gradient(to bottom,rgba(10,44,46,.087) 0 var(--gridline-width),transparent var(--gridline-width) var(--cell))!important;
+  background-size:auto!important;
+  background-position:0 0!important;
+  background-attachment:scroll!important;
+  padding-bottom:var(--case-end-clearance,0px)!important;
 }
-.case-mobile-canvas #case-title{transition:opacity 180ms ease}
-.case-mobile-canvas.case-directory-open #case-title{opacity:0}
-/* Scroll the opening clearance away in whole cells to preserve grid registration. */
-.case-mobile-canvas .case-study-scroll::before{
+.case-mobile-canvas #case-title{transition:opacity 280ms ease-in-out}
+.case-mobile-canvas.case-directory-open #case-title{opacity:0;transition-delay:70ms}
+/* Place the opening clearance on the same surface as the scrolling grid. */
+.case-mobile-canvas .case-body::before{
   content:"";
   display:block;
   height:calc(8 * var(--cell));
@@ -6087,12 +6100,6 @@ button:focus-visible,a:focus-visible{text-decoration:none!important}
   #stage.mobile-compact .site-nav .contact-wrap{min-height:21px}
 }
 
-/* Let the last case-study content scroll above the expanded browser controls. */
-.case-mobile-canvas .case-study-scroll::after{
-  content:"";
-  display:block;
-  height:var(--case-end-clearance,0px);
-}
 /* The desktop-sized render should use the same type metrics for every cover. */
 .case-mobile-canvas #case-study-shell .case-body .v26-cover h1{
   font:700 58px/1.08 Ubuntu,Arial,sans-serif!important;

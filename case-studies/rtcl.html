@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared.css?v=2">
+<link rel="stylesheet" href="../shared.css?v=3">
 <script src="../case-routes.js"></script>
 <script src="../case-glyph-transition.js?v=2"></script>
 <link rel="icon" href="../favicon.ico">
@@ -297,6 +297,10 @@ html,body{height:100%}body{overflow:hidden}
   background:none;
   box-shadow:none;
 }
+#case-study-shell.rtcl-shell .case-body #discovery .rtcl-editorial-row--reverse .rtcl-expand {
+  margin-inline-start:var(--gridline-width);
+  width:calc(100% - var(--gridline-width));
+}
 #case-study-shell.rtcl-shell .case-body :is(#discovery,#vocabulary,#speech) .rtcl-editorial-media :is(img,video) {
   display:block;
   width:100%;
@@ -497,7 +501,7 @@ html,body{height:100%}body{overflow:hidden}
 </style>
 <script src="../disable-image-context-menu.js" defer></script>
 <script src="../case-study-image-viewer.js" defer></script>
-<script src="../case-study-media.js" defer></script>
+<script src="../case-study-media.js?v=3" defer></script>
 </head>
 <body>
 <a class="rtcl-skip" href="#overview">Skip to project overview</a>
@@ -519,7 +523,7 @@ html,body{height:100%}body{overflow:hidden}
           <p class="v26-hero-eyebrow"><span class="case-eyebrow-ink">PRODUCT DESIGN <span class="v30-sep" aria-hidden="true">•</span> SWIFTUI APP <span class="v30-sep" aria-hidden="true">•</span> IN DEVELOPMENT <span class="v30-sep" aria-hidden="true">•</span> 2025–26</span></p>
           <h1 id="case-title">Turning everyday reading into language practice.</h1>
         </div>
-        <div class="v26-device-stage rtcl-hero-stage"><div class="rtcl-hero-composition"><img class="rtcl-hero-side rtcl-hero-side--left" src="../assets/rtcl/hero-l.png" width="909" height="2116" alt="" decoding="async"><img class="rtcl-hero-phone" src="../assets/rtcl/hero.png" width="980" height="2040" alt="rtcl’s multilingual news feed on an iPhone" fetchpriority="high" decoding="async"><img class="rtcl-hero-side rtcl-hero-side--right" src="../assets/rtcl/hero-r.png" width="909" height="2116" alt="" decoding="async"></div></div></div>
+        <div class="v26-device-stage rtcl-hero-stage"><div class="rtcl-hero-composition"><img class="rtcl-hero-side rtcl-hero-side--left" loading="lazy" data-case-desktop-eager data-case-preview="../assets/rtcl/hero-l-mobile.webp" src="../assets/rtcl/hero-l.png" width="909" height="2116" alt="" decoding="async"><img class="rtcl-hero-phone" loading="lazy" data-case-desktop-eager data-case-preview="../assets/rtcl/hero-mobile.webp" src="../assets/rtcl/hero.png" width="980" height="2040" alt="rtcl’s multilingual news feed on an iPhone" fetchpriority="high" decoding="async"><img class="rtcl-hero-side rtcl-hero-side--right" loading="lazy" data-case-desktop-eager data-case-preview="../assets/rtcl/hero-r-mobile.webp" src="../assets/rtcl/hero-r.png" width="909" height="2116" alt="" decoding="async"></div></div></div>
         <p class="v26-hero-description">I founded, designed, and am developing a native iOS app that connects real-world articles with contextual vocabulary study and audio tools for listening and pronunciation practice.</p>
       </div>
     </section>
@@ -536,8 +540,8 @@ html,body{height:100%}body{overflow:hidden}
         <div class="v12-label">Context</div>
         <div class="v12-two-col"><h2>Intermediate learners need more vocabulary to keep progressing.</h2><p>After some years learning Korean, I faced the dreaded “intermediate plateau”: the foundations were all there, but the vocabulary was lacking. I spoke with fellow language learners about their study habits and frustrations with existing products in the market.</p></div>
         <div class="rtcl-supporting-notes">
-          <div class="rtcl-note case-grid-divider"><img class="rtcl-context-mark" src="../assets/rtcl/duolingo.png" alt="Duolingo" width="74" height="74"><span class="rtcl-kicker">Learner interviews / Duolingo</span><h3>Another activity to fit into the day.</h3><p>Learners I spoke with said they lacked the time or energy for a separate language-learning routine. They also described Duolingo’s language as textbook-like: written for learners, with phrasing that felt removed from what people actually use. I wanted to integrate learning into their existing routines with as little friction as possible.</p></div>
-          <div class="rtcl-note case-grid-divider"><img class="rtcl-context-mark" src="../assets/rtcl/toucan.png" alt="Toucan" width="74" height="74"><span class="rtcl-kicker">My experience / Toucan</span><h3>Word substitutions lost the sentence’s meaning.</h3><p>I liked naturally encountering target-language words during normal browsing. But Toucan sometimes substituted the wrong sense of a word. A single translated word surrounded by my source language also felt unnatural; it didn’t show how that word works in a full target-language sentence.</p></div>
+          <div class="rtcl-note case-grid-divider"><img class="rtcl-context-mark" loading="lazy" data-case-desktop-eager data-case-preview="../assets/rtcl/duolingo-mobile.webp" src="../assets/rtcl/duolingo.png" alt="Duolingo" width="74" height="74"><span class="rtcl-kicker">Learner interviews / Duolingo</span><h3>Another activity to fit into the day.</h3><p>Learners I spoke with said they lacked the time or energy for a separate language-learning routine. They also described Duolingo’s language as textbook-like: written for learners, with phrasing that felt removed from what people actually use. I wanted to integrate learning into their existing routines with as little friction as possible.</p></div>
+          <div class="rtcl-note case-grid-divider"><img class="rtcl-context-mark" loading="lazy" data-case-desktop-eager data-case-preview="../assets/rtcl/toucan-mobile.webp" src="../assets/rtcl/toucan.png" alt="Toucan" width="74" height="74"><span class="rtcl-kicker">My experience / Toucan</span><h3>Word substitutions lost the sentence’s meaning.</h3><p>I liked naturally encountering target-language words during normal browsing. But Toucan sometimes substituted the wrong sense of a word. A single translated word surrounded by my source language also felt unnatural; it didn’t show how that word works in a full target-language sentence.</p></div>
           <div class="rtcl-note case-grid-divider"><img class="rtcl-context-mark rtcl-context-mark--news" src="../assets/rtcl/news.svg" alt="News" width="74" height="74"><span class="rtcl-kicker">A conversation about news</span><h3>Unfamiliar terms were only part of the problem.</h3><p>A friend wanted to read more news but often felt he was missing too much context. Specialist terms made articles difficult to follow, and references to earlier events assumed knowledge he didn’t have. That made understanding the news itself a second goal for rtcl.</p></div>
         </div>
       </section>
@@ -568,10 +572,10 @@ html,body{height:100%}body{overflow:hidden}
             </div>
             <div class="rtcl-evolution-gallery rtcl-evolution-gallery--paired">
               <button class="rtcl-expand rtcl-evolution-image" type="button" data-image="../assets/rtcl/react-prototype.png">
-                <img width="1206" height="2468" src="../assets/rtcl/react-prototype.png" alt="React Native feed prototype with live articles" loading="lazy" decoding="async">
+                <img width="1206" height="2468" data-case-preview="../assets/rtcl/react-prototype-mobile.webp" src="../assets/rtcl/react-prototype.png" alt="React Native feed prototype with live articles" loading="lazy" decoding="async">
               </button>
               <button class="rtcl-expand rtcl-evolution-image" type="button" data-image="../assets/rtcl/react-prototype2.png">
-                <img width="1206" height="2468" src="../assets/rtcl/react-prototype2.png" alt="React Native reading prototype showing word lookup" loading="lazy" decoding="async">
+                <img width="1206" height="2468" data-case-preview="../assets/rtcl/react-prototype2-mobile.webp" src="../assets/rtcl/react-prototype2.png" alt="React Native reading prototype showing word lookup" loading="lazy" decoding="async">
               </button>
             </div>
             <figcaption>Live articles in the feed, and basic word lookup in the reader.</figcaption>
@@ -583,7 +587,7 @@ html,body{height:100%}body{overflow:hidden}
             </div>
             <div class="rtcl-evolution-gallery rtcl-evolution-gallery--single">
               <button class="rtcl-expand rtcl-evolution-image" type="button" data-image="../assets/rtcl/web-prototype.png">
-                <img width="1160" height="1284" src="../assets/rtcl/web-prototype.png" alt="Web app proof of concept with reading, translation and vocabulary quiz interactions" loading="lazy" decoding="async">
+                <img width="1160" height="1284" data-case-preview="../assets/rtcl/web-prototype-mobile.webp" src="../assets/rtcl/web-prototype.png" alt="Web app proof of concept with reading, translation and vocabulary quiz interactions" loading="lazy" decoding="async">
               </button>
             </div>
             <figcaption>A web app proof of concept exploring vocabulary translation and quiz interactions.</figcaption>
@@ -595,10 +599,10 @@ html,body{height:100%}body{overflow:hidden}
             </div>
             <div class="rtcl-evolution-gallery rtcl-evolution-gallery--paired">
               <button class="rtcl-expand rtcl-evolution-image" type="button" data-image="../assets/rtcl/swift-prototype.png">
-                <img width="1206" height="2468" src="../assets/rtcl/swift-prototype.png" alt="First screen from the native SwiftUI prototype" loading="lazy" decoding="async">
+                <img width="1206" height="2468" data-case-preview="../assets/rtcl/swift-prototype-mobile.webp" src="../assets/rtcl/swift-prototype.png" alt="First screen from the native SwiftUI prototype" loading="lazy" decoding="async">
               </button>
               <button class="rtcl-expand rtcl-evolution-image" type="button" data-image="../assets/rtcl/swift-prototype2.png">
-                <img width="1206" height="2468" src="../assets/rtcl/swift-prototype2.png" alt="Second screen from the native SwiftUI prototype" loading="lazy" decoding="async">
+                <img width="1206" height="2468" data-case-preview="../assets/rtcl/swift-prototype2-mobile.webp" src="../assets/rtcl/swift-prototype2.png" alt="Second screen from the native SwiftUI prototype" loading="lazy" decoding="async">
               </button>
             </div>
             <figcaption>A shared iOS design system, contextual vocabulary, and speech integration supporting eight languages.</figcaption>
@@ -617,19 +621,19 @@ html,body{height:100%}body{overflow:hidden}
           <div class="rtcl-editorial-media" aria-label="Language preferences and multilingual feed screenshots">
             <figure>
               <button type="button" class="rtcl-expand" data-image="../assets/rtcl/language-selection.png">
-                <img width="1206" height="2468" src="../assets/rtcl/language-selection.png" alt="rtcl onboarding screen with language choices in their native scripts and colors" loading="lazy" decoding="async">
+                <img width="1206" height="2468" data-case-preview="../assets/rtcl/language-selection-mobile.webp" src="../assets/rtcl/language-selection.png" alt="rtcl onboarding screen with language choices in their native scripts and colors" loading="lazy" decoding="async">
               </button>
               <figcaption>Choose languages at onboarding.</figcaption>
             </figure>
             <figure>
               <button type="button" class="rtcl-expand" data-image="../assets/rtcl/language-settings.png">
-                <img width="1206" height="2468" src="../assets/rtcl/language-settings.png" alt="Language settings showing which languages and publishers appear in the feed" loading="lazy" decoding="async">
+                <img width="1206" height="2468" data-case-preview="../assets/rtcl/language-settings-mobile.webp" src="../assets/rtcl/language-settings.png" alt="Language settings showing which languages and publishers appear in the feed" loading="lazy" decoding="async">
               </button>
               <figcaption>Refine languages and publishers.</figcaption>
             </figure>
             <figure>
               <button type="button" class="rtcl-expand" data-image="../assets/rtcl/multilingual-feed.png">
-                <img width="1206" height="2468" src="../assets/rtcl/multilingual-feed.png" alt="rtcl feed combining articles in different languages with topic tabs" loading="lazy" decoding="async">
+                <img width="1206" height="2468" data-case-preview="../assets/rtcl/multilingual-feed-mobile.webp" src="../assets/rtcl/multilingual-feed.png" alt="rtcl feed combining articles in different languages with topic tabs" loading="lazy" decoding="async">
               </button>
               <figcaption>Explore topics in one feed.</figcaption>
             </figure>
@@ -665,19 +669,19 @@ html,body{height:100%}body{overflow:hidden}
           <div class="rtcl-editorial-media" aria-label="Publisher links, publisher page and saved articles screenshots">
             <figure>
               <button type="button" class="rtcl-expand" data-image="../assets/rtcl/outlet-link.png">
-                <img width="1206" height="2468" src="../assets/rtcl/outlet-link.png" alt="An in-feed link directing readers to a publisher’s own website" loading="lazy" decoding="async">
+                <img width="1206" height="2468" data-case-preview="../assets/rtcl/outlet-link-mobile.webp" src="../assets/rtcl/outlet-link.png" alt="An in-feed link directing readers to a publisher’s own website" loading="lazy" decoding="async">
               </button>
               <figcaption>Publisher links in the feed.</figcaption>
             </figure>
             <figure>
               <button type="button" class="rtcl-expand" data-image="../assets/rtcl/outlet-page.png">
-                <img width="1206" height="2468" src="../assets/rtcl/outlet-page.png" alt="Publisher detail screen listing the outlet’s articles by recency" loading="lazy" decoding="async">
+                <img width="1206" height="2468" data-case-preview="../assets/rtcl/outlet-page-mobile.webp" src="../assets/rtcl/outlet-page.png" alt="Publisher detail screen listing the outlet’s articles by recency" loading="lazy" decoding="async">
               </button>
               <figcaption>Browse one publisher by recency.</figcaption>
             </figure>
             <figure>
               <button type="button" class="rtcl-expand" data-image="../assets/rtcl/saved-articles.png">
-                <img width="1206" height="2468" src="../assets/rtcl/saved-articles.png" alt="Revisit showing saved articles in multiple languages and topics" loading="lazy" decoding="async">
+                <img width="1206" height="2468" data-case-preview="../assets/rtcl/saved-articles-mobile.webp" src="../assets/rtcl/saved-articles.png" alt="Revisit showing saved articles in multiple languages and topics" loading="lazy" decoding="async">
               </button>
               <figcaption>Revisit saved articles by topic.</figcaption>
             </figure>
@@ -693,19 +697,19 @@ html,body{height:100%}body{overflow:hidden}
           <div class="rtcl-editorial-media" aria-label="Contextual word card and saved vocabulary screenshots">
             <figure>
               <button type="button" class="rtcl-expand" data-image="../assets/rtcl/source-card.png">
-                <img width="1206" height="2468" src="../assets/rtcl/source-card.png" alt="Word card showing an explanation tied to the source sentence in the reader" loading="lazy" decoding="async">
+                <img width="1206" height="2468" data-case-preview="../assets/rtcl/source-card-mobile.webp" src="../assets/rtcl/source-card.png" alt="Word card showing an explanation tied to the source sentence in the reader" loading="lazy" decoding="async">
               </button>
               <figcaption>Look up a word in its article.</figcaption>
             </figure>
             <figure>
               <button type="button" class="rtcl-expand" data-image="../assets/rtcl/saved-card.png">
-                <img width="1206" height="2468" src="../assets/rtcl/saved-card.png" alt="A saved word card retaining its original meaning and usage details" loading="lazy" decoding="async">
+                <img width="1206" height="2468" data-case-preview="../assets/rtcl/saved-card-mobile.webp" src="../assets/rtcl/saved-card.png" alt="A saved word card retaining its original meaning and usage details" loading="lazy" decoding="async">
               </button>
               <figcaption>Save to your personal vocabulary.</figcaption>
             </figure>
             <figure>
               <button type="button" class="rtcl-expand" data-image="../assets/rtcl/saved-card2.png">
-                <img width="1206" height="2468" src="../assets/rtcl/saved-card2.png" alt="A saved vocabulary card ready to revisit with its source sentence" loading="lazy" decoding="async">
+                <img width="1206" height="2468" data-case-preview="../assets/rtcl/saved-card2-mobile.webp" src="../assets/rtcl/saved-card2.png" alt="A saved vocabulary card ready to revisit with its source sentence" loading="lazy" decoding="async">
               </button>
               <figcaption>Original context in all its glory.</figcaption>
             </figure>
@@ -734,8 +738,8 @@ html,body{height:100%}body{overflow:hidden}
         <div class="rtcl-editorial-row rtcl-editorial-row--standard rtcl-speech-row">
           <div class="rtcl-editorial-media" aria-label="Playback controls and Echo practice screenshots">
             <figure><button type="button" class="rtcl-expand" data-image="../assets/rtcl/playback-controls.webp"><video class="rtcl-demo" width="1206" height="2468" muted playsinline loop preload="none" poster="../assets/rtcl/playback-controls-poster.png" data-video="../assets/rtcl/playback-controls.mp4" data-webp="../assets/rtcl/playback-controls.webp" role="img" aria-label="Playback controls for selecting a listening or speaking mode"></video></button><figcaption>Choose a mode and customize playback.</figcaption></figure>
-            <figure><button type="button" class="rtcl-expand" data-image="../assets/rtcl/echo-during.png"><img src="../assets/rtcl/echo-during.png" width="1206" height="2468" alt="Echo practice in progress while the reader repeats a sentence" loading="lazy" decoding="async"></button><figcaption>Repeat a sentence during <em>Echo</em> practice.</figcaption></figure>
-            <figure><button type="button" class="rtcl-expand" data-image="../assets/rtcl/echo-complete.png"><img src="../assets/rtcl/echo-complete.png" width="1206" height="2468" alt="Completed Echo attempt with feedback against the source transcript" loading="lazy" decoding="async"></button><figcaption>Review the attempt against the source.</figcaption></figure>
+            <figure><button type="button" class="rtcl-expand" data-image="../assets/rtcl/echo-during.png"><img data-case-preview="../assets/rtcl/echo-during-mobile.webp" src="../assets/rtcl/echo-during.png" width="1206" height="2468" alt="Echo practice in progress while the reader repeats a sentence" loading="lazy" decoding="async"></button><figcaption>Repeat a sentence during <em>Echo</em> practice.</figcaption></figure>
+            <figure><button type="button" class="rtcl-expand" data-image="../assets/rtcl/echo-complete.png"><img data-case-preview="../assets/rtcl/echo-complete-mobile.webp" src="../assets/rtcl/echo-complete.png" width="1206" height="2468" alt="Completed Echo attempt with feedback against the source transcript" loading="lazy" decoding="async"></button><figcaption>Review the attempt against the source.</figcaption></figure>
           </div>
           <div class="rtcl-editorial-copy">
             <div class="rtcl-editorial-note">
@@ -780,9 +784,9 @@ html,body{height:100%}body{overflow:hidden}
           <div class="rtcl-note case-grid-divider"><span class="rtcl-kicker">Activity</span><h3>Trace progress back to individual activities.</h3><p>A filterable chronological history connects progress to specific learning activities, with direct access to results from previous <em>Speak</em> and <em>Echo</em> sessions.</p></div>
         </div>
         <div class="rtcl-progress-gallery">
-          <figure><button type="button" class="rtcl-expand rtcl-progress-cycle" data-image="../assets/rtcl/daily-goals.png"><span class="rtcl-progress-fade"><img class="is-active" src="../assets/rtcl/daily-goals.png" width="1206" height="2468" alt="Daily checklist, points, and current level" loading="lazy" decoding="async"><img src="../assets/rtcl/language-progress.png" width="1206" height="2468" alt="Language level milestones and progress" aria-hidden="true" loading="lazy" decoding="async"></span></button><figcaption>Level names extend rtcl’s vowel-stripped branding.</figcaption></figure>
-          <figure><button type="button" class="rtcl-expand" data-image="../assets/rtcl/stats.png"><img src="../assets/rtcl/stats.png" width="1206" height="2468" alt="Statistics chart and summary cards filtered by language and week" loading="lazy" decoding="async"></button><figcaption>Consistent color encoding distinguishes languages across the chart and legend.</figcaption></figure>
-          <figure><button type="button" class="rtcl-expand" data-image="../assets/rtcl/activity.png"><img src="../assets/rtcl/activity.png" width="1206" height="2468" alt="Activity history showing reading, speaking and vocabulary events" loading="lazy" decoding="async"></button><figcaption>Distinct icons distinguish activity types at a glance.</figcaption></figure>
+          <figure><button type="button" class="rtcl-expand rtcl-progress-cycle" data-image="../assets/rtcl/daily-goals.png"><span class="rtcl-progress-fade"><img class="is-active" data-case-preview="../assets/rtcl/daily-goals-mobile.webp" src="../assets/rtcl/daily-goals.png" width="1206" height="2468" alt="Daily checklist, points, and current level" loading="lazy" decoding="async"><img data-case-preview="../assets/rtcl/language-progress-mobile.webp" src="../assets/rtcl/language-progress.png" width="1206" height="2468" alt="Language level milestones and progress" aria-hidden="true" loading="lazy" decoding="async"></span></button><figcaption>Level names extend rtcl’s vowel-stripped branding.</figcaption></figure>
+          <figure><button type="button" class="rtcl-expand" data-image="../assets/rtcl/stats.png"><img data-case-preview="../assets/rtcl/stats-mobile.webp" src="../assets/rtcl/stats.png" width="1206" height="2468" alt="Statistics chart and summary cards filtered by language and week" loading="lazy" decoding="async"></button><figcaption>Consistent color encoding distinguishes languages across the chart and legend.</figcaption></figure>
+          <figure><button type="button" class="rtcl-expand" data-image="../assets/rtcl/activity.png"><img data-case-preview="../assets/rtcl/activity-mobile.webp" src="../assets/rtcl/activity.png" width="1206" height="2468" alt="Activity history showing reading, speaking and vocabulary events" loading="lazy" decoding="async"></button><figcaption>Distinct icons distinguish activity types at a glance.</figcaption></figure>
         </div>
       </section>
 
@@ -805,9 +809,9 @@ html,body{height:100%}body{overflow:hidden}
         <div class="rtcl-assets-group" aria-labelledby="rtcl-assets-icons">
           <h3 class="rtcl-assets-label" id="rtcl-assets-icons">App icons</h3>
           <div class="rtcl-assets-grid rtcl-assets-grid--icons">
-            <figure class="rtcl-assets-item"><div class="rtcl-assets-stage rtcl-assets-stage--icon"><img width="1024" height="1024" src="../assets/rtcl/icon.png" alt="Black letter r on rtcl’s yellow app icon" loading="lazy" decoding="async"></div><figcaption>Default</figcaption></figure>
-            <figure class="rtcl-assets-item rtcl-assets-item--dark"><div class="rtcl-assets-stage rtcl-assets-stage--icon rtcl-assets-stage--dark"><img width="1024" height="1024" src="../assets/rtcl/icon-dark.png" alt="Yellow letter r on the dark app icon" loading="lazy" decoding="async"></div><figcaption>Dark</figcaption></figure>
-            <figure class="rtcl-assets-item rtcl-assets-item--neutral"><div class="rtcl-assets-stage rtcl-assets-stage--icon rtcl-assets-stage--neutral"><img width="1024" height="1024" src="../assets/rtcl/icon-clear.png" alt="Monochrome tinted rtcl app icon" loading="lazy" decoding="async"></div><figcaption>Clear</figcaption></figure>
+            <figure class="rtcl-assets-item"><div class="rtcl-assets-stage rtcl-assets-stage--icon"><img width="1024" height="1024" data-case-preview="../assets/rtcl/icon-mobile.webp" src="../assets/rtcl/icon.png" alt="Black letter r on rtcl’s yellow app icon" loading="lazy" decoding="async"></div><figcaption>Default</figcaption></figure>
+            <figure class="rtcl-assets-item rtcl-assets-item--dark"><div class="rtcl-assets-stage rtcl-assets-stage--icon rtcl-assets-stage--dark"><img width="1024" height="1024" data-case-preview="../assets/rtcl/icon-dark-mobile.webp" src="../assets/rtcl/icon-dark.png" alt="Yellow letter r on the dark app icon" loading="lazy" decoding="async"></div><figcaption>Dark</figcaption></figure>
+            <figure class="rtcl-assets-item rtcl-assets-item--neutral"><div class="rtcl-assets-stage rtcl-assets-stage--icon rtcl-assets-stage--neutral"><img width="1024" height="1024" data-case-preview="../assets/rtcl/icon-clear-mobile.webp" src="../assets/rtcl/icon-clear.png" alt="Monochrome tinted rtcl app icon" loading="lazy" decoding="async"></div><figcaption>Clear</figcaption></figure>
           </div>
         </div>
         <div class="rtcl-assets-group" aria-labelledby="rtcl-assets-motion">
@@ -835,7 +839,7 @@ html,body{height:100%}body{overflow:hidden}
 </div>
 <dialog id="rtcl-lightbox" class="case-image-viewer" aria-labelledby="rtcl-dialog-title"><div class="rtcl-dialog-head"><strong id="rtcl-dialog-title"></strong><button type="button" id="rtcl-dialog-close">Close ×</button></div><div class="rtcl-dialog-scroll"><img id="rtcl-dialog-image" alt=""><video id="rtcl-dialog-video" muted playsinline loop preload="none" hidden></video></div></dialog>
 
-<script src="../case-study-layout.js"></script>
+<script src="../case-study-layout.js?v=3"></script>
 <script id="portfolio-layout">
 
 
@@ -1156,7 +1160,7 @@ html,body{height:100%}body{overflow:hidden}
     }).observe(x.body);
   }
   window.addEventListener('portfolio-case-ready',schedule);
-  window.addEventListener('resize',schedule,{passive:true});
+  window.watchCaseStudyViewport(schedule);
   document.fonts?.ready.then(schedule);
   document.fonts?.addEventListener('loadingdone',schedule);
 
@@ -1215,7 +1219,7 @@ html,body{height:100%}body{overflow:hidden}
  const supportsVideo=!!dialogVideo.canPlayType('video/mp4; codecs="avc1.640034"');
  function loadDemo(video){
   if(video.hasAttribute('src'))return;
-  video.preload='auto';
+  video.preload=document.documentElement.classList.contains('case-mobile-canvas')?'metadata':'auto';
   video.src=video.dataset.video;
  }
  function useWebP(video){
@@ -1223,7 +1227,7 @@ html,body{height:100%}body{overflow:hidden}
   const image=new Image(video.width,video.height);
   image.alt=video.getAttribute('aria-label');
   image.decoding='async';
-  image.loading='lazy';
+ image.loading=document.documentElement.classList.contains('case-mobile-canvas')?'eager':'lazy';
   image.src=video.dataset.webp;
   video.replaceWith(image);
   demoObserver.unobserve(video);
