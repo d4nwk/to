@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./shared.css?v=3">
+<link rel="stylesheet" href="./shared.css?v=4">
 <script src="./case-glyph-transition.js?v=2"></script>
 <script src="./case-study-layout.js?v=3"></script>
 <link rel="icon" href="./favicon.ico">
@@ -684,7 +684,10 @@ function applyActive(i){
  }
  const wasDark=previous>0&&previous<5,willDark=i>0&&i<5;
  stage.classList.toggle('dark',willDark);stage.classList.toggle('about',i===5);stage.classList.toggle('hero-view',i===0);
- if(i!==0)stage.style.setProperty('--intro-ui-opacity','1');
+ if(i!==0){
+  stage.style.setProperty('--intro-ui-opacity','1');
+  stage.style.setProperty('--intro-marker-opacity','0');
+ }
  const workNav=document.getElementById('work-nav'),aboutNav=document.getElementById('about-nav'),logo=document.getElementById('logo');
  workNav.classList.toggle('is-current',i>0&&i<5);
  aboutNav.classList.toggle('is-current',i===5);
