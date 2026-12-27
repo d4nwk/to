@@ -69,7 +69,7 @@ body:has(> #stage.about){background-color:var(--coral-paper)}
 .wordmark:is(:hover,:focus-visible) .brand-s{transform:translate3d(-1ch,0,0)}
 .wordmark:is(:hover,:focus-visible) .brand-period{opacity:1}
 .location{width:15ch;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:4px;font-family:'Space Mono',ui-monospace,monospace;font-size:clamp(13px,1.22vw,18px);white-space:nowrap;color:var(--sf-color);line-height:1.1}
-.location-label{display:block;color:var(--sf-color);font-weight:700;font-size:inherit;white-space:nowrap;letter-spacing:0}.location-icon{display:block;width:14px;height:14px;flex:0 0 14px;object-fit:contain;pointer-events:none;opacity:var(--intro-marker-opacity,0)}
+.location-label{display:block;color:var(--sf-color);font-weight:700;font-size:inherit;white-space:nowrap;letter-spacing:0}.location-icon{display:block;width:14px;height:14px;flex:0 0 14px;object-fit:contain;pointer-events:none;opacity:0}
 .site-nav{display:flex;gap:clamp(13px,2.15vw,32px);align-items:center;opacity:var(--intro-ui-opacity,0)}
 .site-nav button,.site-nav a{font-family:'Space Mono',ui-monospace,monospace;font-weight:700;font-size:clamp(13px,1.22vw,18px);letter-spacing:0;border:0;background:transparent;padding:9px 0;opacity:1;color:#637e7b;text-transform:uppercase;transition:color .2s}
 .site-nav button:hover,.site-nav a:hover{color:var(--teal)}#stage.dark .site-nav button,#stage.dark .site-nav a{color:#a6bcb6}#stage.dark .site-nav button:hover,#stage.dark .site-nav a:hover{color:#d0f1e8}
@@ -135,6 +135,7 @@ body:has(> #stage.about){background-color:var(--coral-paper)}
 #stage.hero-view .wordmark .brand-period{opacity:1}
 /* On leaving the hero, the S slides home and the period fades in reverse. */
 .location-icon{transition:opacity 420ms var(--motion)}
+#stage.hero-view .location-icon{opacity:var(--intro-marker-opacity,0)}
 .headline-period{font-family:Ubuntu,Arial,sans-serif;font-size:.92em;font-weight:700;vertical-align:baseline;letter-spacing:0;margin-left:.045em;position:static}
 /* Descriptive titles need significantly less scale than the old one-word names. */
 .project-scene{width:min(77vw,1050px);top:50.5%;transform:translateY(-43%)}
@@ -478,7 +479,8 @@ html.direct-jump{scroll-behavior:auto!important}
 
 
 @media (min-width:621px) and (max-width:1000px){
-  #stage .hero{translate:0 18px}
+  #stage{--stacked-copy-offset:18px}
+  #stage .hero{translate:0 var(--stacked-copy-offset)}
   .hero-heading{line-height:1.12}
   .hero .support{width:100%;line-height:1.58}
   .scene-veil--home{
@@ -4660,19 +4662,22 @@ background-size:18.5px 18.5px;color:#0a2c2e;font-family:'Inter',Arial,sans-serif
 
 /* Three complementary halo scales replace eight overlapping blur passes.
    The effect stays attached to text; only nearby text receives it. */
-#case-study-shell .case-body,
-#customDashboards-case-shell .cd-body,
-#case-study-shell .case-study-topbar,
-#customDashboards-case-shell .cd-floating-nav{
+:root{
   --portfolio-text-glow:
     0 0 5px rgba(233,239,235,1),
     0 0 12px rgba(233,239,235,1),
     0 0 24px rgba(233,239,235,.85);
+}
+#case-study-shell .case-body,
+#customDashboards-case-shell .cd-body,
+#case-study-shell .case-study-topbar,
+#customDashboards-case-shell .cd-floating-nav{
   text-shadow:none;
 }
 :is(#case-study-shell,#customDashboards-case-shell) .portfolio-glow-text{
   text-shadow:none;
 }
+#stage .hero .support,
 :is(#case-study-shell,#customDashboards-case-shell) .portfolio-glow-text.is-glowing{
   text-shadow:var(--portfolio-text-glow);
 }
@@ -5976,7 +5981,9 @@ button:focus-visible,a:focus-visible{text-decoration:none!important}
     right:var(--portfolio-gutter-right);
     width:auto;
   }
-  #stage :is(.hero,.project-scene){top:var(--mobile-content-top,136px)}
+  #stage .site-nav{opacity:1}
+  #stage .hero{top:var(--mobile-content-top,136px)}
+  #stage .project-scene{top:calc(var(--mobile-content-top,136px) + var(--stacked-copy-offset,0px))}
   #stage .hero-heading{font-size:var(--hero-responsive-font,clamp(27px,9.7vw,62px))}
   #stage #explore{opacity:var(--intro-ui-opacity,0)}
   #stage .hero :is(.support,.cta){margin-top:clamp(14px,2.75svh,23px)}

@@ -684,7 +684,7 @@ function applyActive(i){
  }
  const wasDark=previous>0&&previous<5,willDark=i>0&&i<5;
  stage.classList.toggle('dark',willDark);stage.classList.toggle('about',i===5);stage.classList.toggle('hero-view',i===0);
- if(i!==0){stage.style.setProperty('--intro-ui-opacity','1');stage.style.setProperty('--intro-marker-opacity','0');}
+ if(i!==0)stage.style.setProperty('--intro-ui-opacity','1');
  const workNav=document.getElementById('work-nav'),aboutNav=document.getElementById('about-nav'),logo=document.getElementById('logo');
  workNav.classList.toggle('is-current',i>0&&i<5);
  aboutNav.classList.toggle('is-current',i===5);
@@ -855,10 +855,8 @@ function draw(time,covered=false){
   // A staged but coordinated reveal. Once navigating past hero, all UI is visible.
   // Only the icon fades under the still-visible SAN FRANCISCO label.
   const uiProgress=active!==0?1:smooth((intro-.15)/.72);
-  const markerEntrance=smooth((intro-.60)/.35);
-   const markerProgress=active===0?markerEntrance:0;
   if(active===0){
-   const ui=uiProgress.toFixed(4),marker=markerProgress.toFixed(4);
+   const ui=uiProgress.toFixed(4),marker=smooth((intro-.60)/.35).toFixed(4);
    if(stage.style.getPropertyValue('--intro-ui-opacity')!==ui)stage.style.setProperty('--intro-ui-opacity',ui);
    if(stage.style.getPropertyValue('--intro-marker-opacity')!==marker)stage.style.setProperty('--intro-marker-opacity',marker);
   }
@@ -922,11 +920,15 @@ function drawGlyphLayer(ctx,layer,rect,time,intro,blend,fade,elapsed){
          if(suppress)intensity=0;
          tile=intensity>.03&&fringe>-2&&fringe<edgeWidth+4&&vertical>-1&&vertical<rect.height/cell+1;
        }else{
-         const dx=Math.max(rect.left-x,0,x-rect.right)/cell,dy=Math.max(rect.top-y,0,y-rect.bottom)/cell;
-         const distance=Math.hypot(dx,dy);
-         if(occupancy&&distance<8){
+         // The phone composition includes transparent space on both sides.
+         // Feather the field around the visible devices with a soft, uneven edge.
+         if(occupancy){
+           const dx=(x-rect.left-rect.width/2)/(rect.width*.38+cell*6);
+           const dy=(y-rect.top-rect.height/2)/(rect.height*.5+cell*6);
+           const distance=Math.hypot(dx,dy)+(g.seed-.5)*.14;
+           const falloff=1-smooth((distance-.65)/.65);
            const grain=.48+.52*hash(g.col*271+g.row*83+5);
-           intensity=Math.min(.18,Math.exp(-Math.pow(distance/4.3,1.65))*grain*.22*pulse);
+           intensity=Math.min(.18,falloff*grain*.22*pulse);
          }
        }
      }
