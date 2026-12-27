@@ -98,7 +98,7 @@ window.loadPortfolioCaseFrame=(frame,url)=>new Promise((resolve,reject)=>{
   <a class="wordmark" id="logo" href="#" aria-label="Dan Stollenwerk, hover to reveal dans.to"><span class="brand-dan">DAN</span><span class="brand-s">S</span><span class="brand-period" aria-hidden="true">.</span><span class="brand-to">TO</span><span class="brand-tail">LLENWERK</span></a>
   <span class="location"><span class="location-label" id="location-label">SAN FRANCISCO</span><img id="location-icon" class="location-icon" width="14" height="14" alt="" aria-hidden="true"></span>
  </div>
- <nav class="site-nav" aria-label="Primary navigation"><button id="work-nav" type="button">WORK</button><button id="about-nav" type="button">ABOUT</button><a id="resume-nav" href="./assets/general/Dan%20Stollenwerk.pdf" target="_blank" rel="noopener" aria-label="Open résumé PDF in a new tab">RÉSUMÉ</a><div class="contact-wrap" id="contact-wrap">
+ <nav class="site-nav" aria-label="Primary navigation"><button id="work-nav" type="button">WORK</button><button id="about-nav" type="button">ABOUT</button><a id="resume-nav" href="./resume" target="_blank" rel="noopener" aria-label="Open résumé PDF in a new tab">RÉSUMÉ</a><div class="contact-wrap" id="contact-wrap">
     <button class="contact-trigger" id="contact-trigger" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="contact-menu">CONTACT</button>
     <div class="contact-menu" id="contact-menu" aria-label="Contact details">
       <a class="contact-option" href="mailto:dan@dans.to">dan@dans.to</a>
@@ -156,7 +156,7 @@ window.loadPortfolioCaseFrame=(frame,url)=>new Promise((resolve,reject)=>{
     <div class="project-topline"><div class="project-count" role="group" aria-label="Project 4 of 4"><button class="project-step project-step-prev" type="button" data-step="3" aria-label="Previous project: Curate"><span class="count-chevron" aria-hidden="true">‹</span><span>04</span></button><span class="count-slash" aria-hidden="true">/</span><span class="project-step project-step-static"><span>04</span></span></div></div>
     <h2 class="project-name">I redesigned a company’s website to clarify its market positioning and strengthen its brand identity.</h2>
     <p class="project-description">Reworked the site’s information architecture, navigation, and visual hierarchy to help prospective university clients better understand Escentral’s services.</p>
-    <a class="cta project-cta project-cta--open" id="open-escentral-case-study" href="./website/" aria-haspopup="dialog" aria-controls="case-study-shell">VIEW PROJECT ›</a>
+    <a class="cta project-cta project-cta--open" id="open-escentral-case-study" href="./escentral" aria-haspopup="dialog" aria-controls="case-study-shell">VIEW PROJECT ›</a>
     <div class="project-visual project-visual--escentral" aria-hidden="true">
       <div class="mockup-frame mockup-frame--escentral escentral-device-pair">
         <img class="project-mockup escentral-device-laptop" width="2048" height="1284" data-asset="website" alt="">
@@ -276,22 +276,7 @@ function getGeom(type){
    const {radius,bottom}=mobileGlobe;
    return {cx:W*.5/cell-1,cy:(bottom-radius)/cell,r:radius/cell,size:radius/cell};
  }
- const phone=W<621,stacked=W>=621&&W<=1240;
- const cx=phone?.52:stacked?.51:.765;
- // Stacked desktop: share a single globe radius with the responsive hero layout.
- // Keep its lower edge anchored to the same location while scaling its diameter.
- let r=phone?Math.min(W*.43,H*.255,355):stacked?Math.min(W*.42,H*.245,350):wideGlobeRadius();
- // The hero is stacked in these widths. Keep the globe's lower edge anchored,
- // but never let its top occupy the headline, description or CTA rows.
- const constrained=stacked||(phone&&W>520);
- if(constrained){
-   const cta=document.querySelector('.hero .cta');
-   const copyBottom=cta?.getBoundingClientRect().bottom||H*.43;
-   r=Math.min(r,Math.max(86,(H-22-copyBottom-22)/2));
- }
- const cy=constrained?(H-22-r)/H:(phone?.725:.525);
- const size=phone?Math.min(W*.40,H*.235,335):stacked?r*.95:Math.min(W*.23,H*.32,335);
- return {cx:cx*W/cell-1,cy:cy*H/cell,size:size/cell,r:r/cell};
+ return {cx:W*.765/cell-1,cy:H*.525/cell,r:wideGlobeRadius()/cell,size:Math.min(W*.23,H*.32,335)/cell};
 }
 function wideGlobeRadius(){return Math.min(W*.253,H*.37,355)}
 function mobileHeaderInk(){
@@ -497,12 +482,15 @@ function refreshMockupDissolve(){
  refreshVisualSlot();
 }
 
+const splitDesktop=matchMedia('(min-width:621px) and (max-width:1000px) and (hover:hover) and (pointer:fine)');
 function fitMobilePreview(scene,footer,wide){
  const visual=scene.querySelector('.project-visual');
  const phone=visual.classList.contains('project-visual--phone');
  const ratio=phone?2040/980:1284/2048;
  const column=wide?(scene.clientWidth-24)*.9/1.9:scene.clientWidth;
- const desired=phone?Math.min(122,Math.max(78,W*.26),column/2.8):Math.min(435,column*.96);
+ const columnLimit=phone?column/2.8:column*.96;
+ const mobileLimit=phone?Math.min(122,Math.max(78,W*.26)):435;
+ const desired=splitDesktop.matches?columnLimit:Math.min(mobileLimit,columnLimit);
  const available=footer-visual.getBoundingClientRect().top-14;
  const width=Math.max(1,Math.min(desired,available/ratio));
  visual.style.setProperty('--mobile-device-width',width.toFixed(2)+'px');
@@ -526,7 +514,8 @@ function layoutMobileComposition(){
  for(const scene of scenes.slice(1,5))fitMobilePreview(scene,footer,wide);
  mobileWorkTexture=scenes[1].querySelector('.phone-composition').getBoundingClientRect();
 
- const copyEnd=stage.querySelector('.hero .cta').getBoundingClientRect().bottom;
+ // Measure from the header baseline so the copy offset doesn't move the globe.
+ const copyEnd=top+stage.querySelector('.hero').getBoundingClientRect().height;
  const globeBottom=footer-12;
  const radius=Math.max(22,Math.min(W*.44,350,(globeBottom-copyEnd-12)/2));
  mobileGlobe={radius,bottom:globeBottom};
@@ -971,6 +960,7 @@ function drawGlyphLayer(ctx,layer,rect,time,intro,blend,fade,elapsed){
 }
 function drawFrame(time){requestAnimationFrame(drawFrame);draw(time)}
 document.fonts?.ready.then(()=>{if(W<=1000)updateMobileArtwork();scheduleMockupDissolve()});
+splitDesktop.addEventListener('change',()=>{if(W<=1000)updateMobileArtwork()});
 window.addEventListener('scroll',onScroll,{passive:true});
 const syncViewport=()=>{if(resize())sceneForScroll()};
 window.addEventListener('resize',syncViewport,{passive:true});
@@ -1062,7 +1052,7 @@ scheduleMockupDissolve();
 
  document.getElementById('logo').setAttribute('aria-current','page');
  // Standalone case studies link back to a named project in the portfolio.
- const projectScenes={rtcl:1,dashboards:2,curate:3,website:4};
+ const projectScenes={rtcl:1,dashboards:2,curate:3,escentral:4,website:4};
  window.portfolioMobileRevealReady=mockupDecodes.get(projectScenes[location.hash.slice(1)]);
  function followProjectHash(){
   const scene=projectScenes[location.hash.slice(1)];
@@ -1077,22 +1067,17 @@ scheduleMockupDissolve();
 </script>
 
 <script>
-/* v24 — single-pass responsive composition. The headline shares the globe's
-   actual diameter; a bounded search only reduces BOTH when vertical room needs
-   it. No recursive/synthetic window resize feedback. */
 (() => {
  const hero=document.querySelector('.hero');
  const heading=hero?.querySelector('.hero-heading');
  const line=heading?.querySelector('.line:last-child');
- const cta=hero?.querySelector('.cta');
- if(!hero||!heading||!line||!cta)return;
+ if(!hero||!heading||!line)return;
  const range=document.createRange();
  range.selectNodeContents(line);
  const scrollTrack=document.getElementById('scroll-track');
  const stableDimensions=()=>`${document.documentElement.clientWidth}:${scrollTrack.offsetHeight}`;
  let pending=false,measuredDimensions;
  function layout(){
-  const W=window.innerWidth,H=window.innerHeight;
   if(window.caseStudyMobileViewport.matches){
    if(window.visualViewport?.scale>1.01)return;
    measuredDimensions=stableDimensions();
@@ -1104,51 +1089,9 @@ scheduleMockupDissolve();
    window.dispatchEvent(new Event('hero-geometry-changed'));
    return;
   }
-  const stacked=W<=1240;
-  // Always measure the live Ubuntu + handwritten SVG line; no guessed em widths.
-  // The ratio is independent of the current font-size, avoiding breakpoint drift.
-  if(!stacked){
-   hero.style.removeProperty('--hero-responsive-font');
-   const measured=range.getBoundingClientRect().width;
-   hero.style.setProperty('--hero-line-width', Math.min(measured,hero.clientWidth).toFixed(2)+'px');
-   window.dispatchEvent(new Event('hero-geometry-changed'));
-   return;
-  }
-  const oldFont=parseFloat(getComputedStyle(heading).fontSize);
-  const ratio=range.getBoundingClientRect().width/oldFont;
-  if(!Number.isFinite(ratio)||ratio<=0)return;
-  const baseRadius=Math.min(W*.42,H*.245,350);
-  const contentRoom=Math.max(180,hero.getBoundingClientRect().width-3);
-  const maxRadius=Math.min(baseRadius,(contentRoom-2)/2);
-  // One cell of optical allowance compensates for whitespace in the lettering's
-  // inline bounds, so its visible right edge matches the globe silhouette.
-  const cell=window.portfolioGlyphCellSize(W);
-  function setFor(radius){
-   const headlineWidth=Math.min(contentRoom,2*radius+cell*.72);
-   hero.style.setProperty('--hero-responsive-font',(headlineWidth/ratio).toFixed(4)+'px');
-   hero.style.setProperty('--hero-line-width',headlineWidth.toFixed(2)+'px');
-  }
-  const fits=radius=>{
-    setFor(radius);
-    return cta.getBoundingClientRect().bottom+22 <= H-22-2*radius;
-  };
-  let selected=maxRadius;
-  if(!fits(selected)){
-    let low=86,high=maxRadius;
-    // If the viewport is exceptionally short, honor the stage's 86px floor.
-    // Otherwise solve for the largest non-overlapping globe/headline pair.
-    if(!fits(low)){selected=low;}
-    else {
-      for(let n=0;n<12;n++){
-        const mid=(low+high)/2;
-        if(fits(mid))low=mid;else high=mid;
-      }
-      selected=low;
-    }
-  }
-  setFor(selected);
-  // The existing globe renderer reads the final CTA position. Only its cached
-  // geometry needs refreshing; no scroll or section state is touched.
+  hero.style.removeProperty('--hero-responsive-font');
+  const measured=range.getBoundingClientRect().width;
+  hero.style.setProperty('--hero-line-width', Math.min(measured,hero.clientWidth).toFixed(2)+'px');
   window.dispatchEvent(new Event('hero-geometry-changed'));
  }
  function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;layout()})}
@@ -1393,8 +1336,9 @@ scheduleMockupDissolve();
     if(busy||openStudy()||window.isPortfolioGlyphTransitionActive())return;
     const mockup=study.link.closest('.scene')?.querySelector('.project-mockup');
     const source=event.currentTarget===aboutLink?aboutLink:mockup;
-    const url=routes.supported?routes.route(study.id):study.url;
-    if(window.playMobileCaseNavigation(url,source))return;
+    // Carry the wave origin straight to the standalone page. Its route script
+    // restores the public URL before the second half of the wave starts.
+    if(window.playMobileCaseNavigation(routes.caseDocument(study.id),source))return;
     opener=event.currentTarget;
     pushStudy(study,opener===aboutLink?5:study.scene);
   }
@@ -1407,7 +1351,7 @@ scheduleMockupDissolve();
       const depth=history.state?.portfolioCaseDepth??0;
       if(depth&&openedFromThisDocument){history.go(-depth);return}
       const home=new URL(routes.site);
-      if(closeLanding!==5)home.hash=study.id;
+      if(closeLanding!==5)home.hash=study===website?'escentral':study.id;
       history.pushState({portfolioScene:closeLanding},'',home);
     }else{
       localStudy=undefined;

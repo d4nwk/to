@@ -385,8 +385,8 @@ html.direct-jump{scroll-behavior:auto!important}
 
 /* v18 — spatial composition only. Keep v17 scene transitions/navigation intact. */
 /* On wide desktop, give the hero description the breathing room for two balanced lines. */
-@media (min-width:1241px){
-  .hero .support{max-width:min(735px,58vw);font-size:clamp(17px,1.15vw,19px);line-height:1.65}
+@media (width > 1000px){
+  .hero .support{width:100%;max-width:var(--hero-line-width,735px);font-size:clamp(17px,1.15vw,19px);line-height:1.65}
 }
 /* The project illustrations share the visual center of the hero globe.
    Positioning is independent of individual heading/description lengths. */
@@ -406,10 +406,6 @@ html.direct-jump{scroll-behavior:auto!important}
 /* In stacked view, float the copy above a bottom-centered globe, instead of
    allowing the sphere to occupy the same rows as the headline/CTA. */
 @media (min-width:621px) and (max-width:1240px){
-  .hero{left:7%;width:86%;top:clamp(100px,13.5vh,170px);transform:none}
-  .hero-heading{font-size:clamp(45px,5.3vw,66px);line-height:1.12}
-  .hero .support{max-width:min(580px,78vw);margin-top:22px;font-size:clamp(16px,1.45vw,19px);line-height:1.58}
-  .hero .cta{margin-top:22px}
   .project-scene{padding-right:min(34vw,350px)}
   .project-visual{top:50%;bottom:auto;left:calc(75vw - 7%);right:auto;transform:translate(-50%,-50%);justify-content:center}
   .project-visual--phone{width:min(22vw,215px,calc((100svh - 240px) / 2.7))}
@@ -457,7 +453,7 @@ html.direct-jump{scroll-behavior:auto!important}
 .hint{gap:0;align-items:center}
 .hint .scroll-glyph{display:none}
 .hint-desktop{display:none}
-@media(max-width:1000px){
+@media(max-width:1000px) and (pointer:coarse) and (any-pointer:coarse) and (any-hover:none){
   .hint-copy{display:grid;gap:3px}
   .hint-desktop{display:block}
 }
@@ -476,59 +472,25 @@ html.direct-jump{scroll-behavior:auto!important}
 }
 
 
-/* v20 — compact hero rhythm. The globe diameter and hero's offset share
-   the same responsive values; text stays above the sphere at varied heights. */
-@media (min-width:621px) and (max-width:1240px){
-  .hero{
-    top:auto;
-    bottom:calc(min(84vw,49vh,700px) + 58px);
-    transform:none;
-  }
-  .hero-heading{
-    font-size:clamp(44px, min(7vw,6vh), 75px);
-    line-height:1.12;
-  }
-  .hero .support{
-    max-width:min(680px,87vw);
-    margin-top:clamp(18px,2.2vh,28px);
-    line-height:1.58;
-  }
-  .hero .cta{margin-top:clamp(18px,2.2vh,28px)}
-}
 /* The hover bridge must never sit on top of the first (email) link. */
 .contact-menu::before{pointer-events:none!important}
 .contact-menu .contact-option{position:relative;z-index:1}
 
 
-/* v21 — one responsive geometry for the stacked hero and globe.
-   Deliberately leave all section transition, glyph animation and project styles intact. */
-@media (min-width:621px) and (max-width:1240px){
-  /* Match the globe's stacked breakpoint; never wash over it horizontally. */
+@media (min-width:621px) and (max-width:1000px){
+  #stage .hero{translate:0 18px}
+  .hero-heading{line-height:1.12}
+  .hero .support{width:100%;line-height:1.58}
   .scene-veil--home{
     background:linear-gradient(180deg,rgba(233,239,235,.985) 0%,rgba(233,239,235,.90) 19%,rgba(233,239,235,.49) 33%,rgba(233,239,235,0) 47%);
   }
+}
+@media (min-width:621px) and (max-width:1240px){
   .scene-veil--work{
     background:linear-gradient(180deg,rgba(10,44,46,.985) 0%,rgba(10,44,46,.90) 19%,rgba(10,44,46,.49) 33%,rgba(10,44,46,0) 47%);
   }
-  /* Avoid the old height cap that made the headline suddenly shrink while
-     its description independently grew to a completely different width. */
-  .hero-heading{
-    font-size:clamp(45px,5.65vw,70px);
-    line-height:1.12;
-  }
-  .hero .support{
-    width:100%;
-    max-width:var(--hero-line-width, 660px);
-    margin-top:clamp(18px,2.2vh,28px);
-  }
 }
-@media (min-width:621px) and (max-width:1240px) and (max-height:760px){
-  .hero-heading{font-size:clamp(42px,min(5.65vw,7vh),70px)}
-}
-@media (min-width:1241px){
-  .hero .support{width:100%;max-width:var(--hero-line-width,735px)}
-}
-@media (min-width:1241px) and (max-height:760px){
+@media (width > 1000px) and (max-height:760px){
   .hero-heading{font-size:clamp(48px,min(5.25vw,7vh),87px)}
 }
 /* Once navigation changes to four rows, take advantage of the space
@@ -542,13 +504,6 @@ html.direct-jump{scroll-behavior:auto!important}
 }
 @media (max-width:620px) and (max-height:740px){
   .hero{top:clamp(132px,19.3vh,147px)}
-}
-
-
-/* v22 — protect the header and let the globe respond to the real copy height.
-   This avoids collisions in short and intermediate-width desktop viewports. */
-@media (min-width:621px) and (max-width:1240px){
- .hero{top:clamp(135px,16.5vh,195px);bottom:auto;transform:none}
 }
 
 
@@ -566,11 +521,6 @@ html.direct-jump{scroll-behavior:auto!important}
 #stage.dark .site-nav .contact-menu .contact-option:active,
 #stage.dark .site-nav .contact-menu .contact-option:focus-visible {
   color:var(--sf-color);
-}
-/* The font tracks the globe across mobile and stacked-desktop layouts,
-   eliminating the old 521–620px shrink before navigation un-stacks. */
-@media (min-width:521px) and (max-width:1240px){
-  .hero-heading { font-size:var(--hero-responsive-font, clamp(45px, 5.65vw, 70px)); }
 }
 
 
@@ -5925,13 +5875,18 @@ button:focus-visible,a:focus-visible{text-decoration:none!important}
 .case-mobile-canvas #case-study-shell .case-study-topbar{visibility:hidden}
 .case-mobile-canvas #case-study-shell .case-study-scroll{scrollbar-width:none;scrollbar-gutter:auto}
 .case-mobile-canvas #case-study-shell .case-body{
-  background-image:
-    repeating-linear-gradient(to right,rgba(10,44,46,.087) 0 var(--gridline-width),transparent var(--gridline-width) var(--cell)),
-    repeating-linear-gradient(to bottom,rgba(10,44,46,.087) 0 var(--gridline-width),transparent var(--gridline-width) var(--cell))!important;
-  background-size:auto!important;
-  background-position:0 0!important;
-  background-attachment:scroll!important;
   padding-bottom:var(--case-end-clearance,0px)!important;
+}
+/* Reuse the desktop grid tiles inside scaled frames on desktop. */
+@media (hover:none), (pointer:coarse){
+  .case-mobile-canvas #case-study-shell .case-body{
+    background-image:
+      repeating-linear-gradient(to right,rgba(10,44,46,.087) 0 var(--gridline-width),transparent var(--gridline-width) var(--cell)),
+      repeating-linear-gradient(to bottom,rgba(10,44,46,.087) 0 var(--gridline-width),transparent var(--gridline-width) var(--cell))!important;
+    background-size:auto!important;
+    background-position:0 0!important;
+    background-attachment:scroll!important;
+  }
 }
 .case-mobile-canvas #case-title{transition:opacity 280ms ease-in-out}
 .case-mobile-canvas.case-directory-open #case-title{opacity:0;transition-delay:70ms}
@@ -6023,6 +5978,7 @@ button:focus-visible,a:focus-visible{text-decoration:none!important}
   }
   #stage :is(.hero,.project-scene){top:var(--mobile-content-top,136px)}
   #stage .hero-heading{font-size:var(--hero-responsive-font,clamp(27px,9.7vw,62px))}
+  #stage #explore{opacity:var(--intro-ui-opacity,0)}
   #stage .hero :is(.support,.cta){margin-top:clamp(14px,2.75svh,23px)}
   #stage .about-scene{
     top:calc(var(--portfolio-safe-top) + 62px);
