@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e9efeb">
-<meta name="description" content="Dan Stollenwerk — rtcl. Designing a native iOS reading experience that connects articles, contextual vocabulary and speech practice.">
+<meta name="description" content="Dan Stollenwerk · rtcl: language learning application">
 <title>Language Learning Application · Dan Stollenwerk</title>
 <style>@view-transition{navigation:auto}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -501,7 +501,7 @@ html,body{height:100%}body{overflow:hidden}
 </style>
 <script src="../disable-image-context-menu.js" defer></script>
 <script src="../case-study-image-viewer.js" defer></script>
-<script src="../case-study-media.js?v=3" defer></script>
+<script src="../case-study-media.js?v=4" defer></script>
 </head>
 <body>
 <a class="rtcl-skip" href="#overview">Skip to project overview</a>
@@ -839,7 +839,7 @@ html,body{height:100%}body{overflow:hidden}
 </div>
 <dialog id="rtcl-lightbox" class="case-image-viewer" aria-labelledby="rtcl-dialog-title"><div class="rtcl-dialog-head"><strong id="rtcl-dialog-title"></strong><button type="button" id="rtcl-dialog-close">Close ×</button></div><div class="rtcl-dialog-scroll"><img id="rtcl-dialog-image" alt=""><video id="rtcl-dialog-video" muted playsinline loop preload="none" hidden></video></div></dialog>
 
-<script src="../case-study-layout.js?v=3"></script>
+<script src="../case-study-layout.js?v=4"></script>
 <script id="portfolio-layout">
 
 
@@ -1216,10 +1216,11 @@ html,body{height:100%}body{overflow:hidden}
  const dialogVideo=document.getElementById('rtcl-dialog-video');
  const demos=[...document.querySelectorAll('.rtcl-demo')];
  const visibleDemos=new Set();
+ const mobileCanvas=document.documentElement.classList.contains('case-mobile-canvas');
  const supportsVideo=!!dialogVideo.canPlayType('video/mp4; codecs="avc1.640034"');
  function loadDemo(video){
   if(video.hasAttribute('src'))return;
-  video.preload=document.documentElement.classList.contains('case-mobile-canvas')?'metadata':'auto';
+  video.preload=mobileCanvas?'metadata':'auto';
   video.src=video.dataset.video;
  }
  function useWebP(video){
@@ -1227,7 +1228,7 @@ html,body{height:100%}body{overflow:hidden}
   const image=new Image(video.width,video.height);
   image.alt=video.getAttribute('aria-label');
   image.decoding='async';
- image.loading=document.documentElement.classList.contains('case-mobile-canvas')?'eager':'lazy';
+  image.loading='lazy';
   image.src=video.dataset.webp;
   video.replaceWith(image);
   demoObserver.unobserve(video);
@@ -1243,7 +1244,14 @@ html,body{height:100%}body{overflow:hidden}
  const demoObserver=new IntersectionObserver(entries=>{
   for(const {target,isIntersecting} of entries){
    if(isIntersecting)visibleDemos.add(target);
-   else{visibleDemos.delete(target);target.pause()}
+   else{
+    visibleDemos.delete(target);
+    target.pause();
+    if(mobileCanvas&&target.hasAttribute('src')){
+     target.removeAttribute('src');
+     target.load();
+    }
+   }
   }
   updateDemos();
  });
@@ -1271,7 +1279,11 @@ html,body{height:100%}body{overflow:hidden}
  dialogVideo.addEventListener('error',restoreExpandedWebP);
  dialog.addEventListener('close',()=>{
   dialogVideo.pause();
-  if(picture.getAttribute('src')?.endsWith('.webp'))picture.removeAttribute('src');
+  if(mobileCanvas&&dialogVideo.hasAttribute('src')){
+   dialogVideo.removeAttribute('src');
+   dialogVideo.load();
+  }
+  if(mobileCanvas||picture.getAttribute('src')?.endsWith('.webp'))picture.removeAttribute('src');
   updateDemos();
  });
  const progressCycle=document.querySelector('.rtcl-progress-cycle');

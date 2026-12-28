@@ -134,7 +134,6 @@
     let endClearance=0;
     const sendClearance=()=>frame.contentWindow.postMessage({type:'case-mobile-clearance',space:endClearance},'*');
     frame.addEventListener('load',()=>{
-      frame.contentWindow.postMessage({type:'portfolio-case-preload'},'*');
       sendClearance();
     },{once:true});
     document.body.append(view);
@@ -157,6 +156,9 @@
     });
     let dimensions;
     function sizeCanvas(){
+      // Keep the iframe's layout viewport stable during a pinch. Safari can
+      // report intermediate sizes while it is scaling the visual viewport.
+      if(dimensions&&window.visualViewport?.scale>1.01)return;
       const width=stage.clientWidth;
       const height=stage.clientHeight;
       if(!width||!height)return;
@@ -174,6 +176,7 @@
     }
     const observer=new ResizeObserver(sizeCanvas);
     observer.observe(stage);
+    window.visualViewport?.addEventListener('resize',sizeCanvas,{passive:true});
     // The active class is set by the caller. Size the frame before its first
     // navigation so the child never lays out at the default iframe width.
     requestAnimationFrame(()=>{

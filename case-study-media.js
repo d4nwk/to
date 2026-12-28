@@ -20,9 +20,8 @@
     for (const image of document.querySelectorAll('.case-body img[data-case-preview]')) {
       image.srcset = image.dataset.casePreview;
     }
-    // Start requests before the glyph reveal. Keep the sources attached so
-    // scrolling back can reuse the same images and their decoded data.
-    for (const image of document.querySelectorAll('.case-body img')) image.loading = 'eager';
+    // Let the browser load previews near the scroll viewport. Decoding the
+    // entire study competes with the backing surfaces used during pinch zoom.
   } else {
     for (const image of document.querySelectorAll('.case-body img[data-case-desktop-eager]')) image.loading = 'eager';
   }
@@ -57,7 +56,7 @@
   document.documentElement.setAttribute('data-portfolio-media', '');
   window.addEventListener('message', event => {
     if (event.source !== window.parent) return;
-    if (event.data?.type === 'portfolio-case-preload') preload();
+    if (event.data?.type === 'portfolio-case-preload' && !mobileCanvas) preload();
     if (event.data?.type === 'portfolio-case-open') {
       scroll.scrollTo({top:0, behavior:'instant'});
       window.dispatchEvent(new Event('resize'));
@@ -69,12 +68,5 @@
     for (const image of cover) image.loading = 'eager';
     await Promise.allSettled([...cover].map(image => image.decode()));
     window.parent.postMessage({type:'portfolio-case-prepared'}, '*');
-    if (mobileCanvas) {
-      // Warm the small previews in document order without issuing a burst of
-      // simultaneous decodes or holding the opening transition for the page.
-      for (const image of document.querySelectorAll('.case-body img[data-case-preview]')) {
-        if (!image.closest('.v26-device-stage')) await image.decode().catch(() => {});
-      }
-    }
   }, {once:true});
 })();
