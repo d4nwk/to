@@ -386,16 +386,14 @@ html,body{height:100%}body{overflow:hidden}
 
 
 /* Compact identity gallery — designed as a set of assets, not another case-study chapter. */
+#case-study-shell.rtcl-shell .case-body #assets .v12-feature-header{margin-bottom:var(--cell)}
+#case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-group{display:grid}
 #case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-group + .rtcl-assets-group{margin-top:var(--cell)}
 #case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-label{
     margin:0 0 var(--cell);color:#007782!important;
     font:700 11px/var(--cell) 'Space Mono',monospace!important;letter-spacing:.13em!important;text-transform:uppercase;
-    transform:translateY(1.5px);
 }
 #case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid{display:grid;gap:var(--cell);align-items:stretch;min-width:0}
-#case-study-shell.rtcl-shell .case-body #assets :is(.rtcl-assets-grid--wordmarks,.rtcl-assets-grid--icons){
-  translate:0 calc(-1 * var(--cell));
-}
 #case-study-shell.rtcl-shell .case-body #assets .rtcl-assets-grid--wordmarks{
   grid-template-columns:
       calc(var(--rtcl-wordmark-first-cols,20) * var(--cell) - var(--gridline-width))
@@ -975,6 +973,7 @@ html,body{height:100%}body{overflow:hidden}
       el.style.removeProperty('--media-base-bottom');
       el.style.removeProperty('--media-grid-left');
       el.style.removeProperty('--media-grid-width');
+      if(el.matches('.rtcl-assets-grid'))el.previousElementSibling.style.removeProperty('padding-top');
       if(el.matches('.brand-unified'))el.style.removeProperty('--brand-grid-tail');
     }
     const sr=x.scroll.getBoundingClientRect();
@@ -984,7 +983,12 @@ html,body{height:100%}body{overflow:hidden}
       const y=el.matches('.brand-unified,#clients .v12-proof-strip img')
         ?r.top-x.body.getBoundingClientRect().top
         :r.top-sr.top+x.scroll.scrollTop;
-      const offset=x.grid.topOffset(y);
+      let offset=x.grid.topOffset(y);
+      if(el.matches('.rtcl-assets-grid')){
+        // Snap the heading and grid together, leaving one empty row on each side.
+        el.previousElementSibling.style.paddingTop=(offset-gridlineWidth)+'px';
+        offset=gridlineWidth;
+      }
       const localX=r.left-sr.left+x.scroll.scrollLeft;
       const rightX=r.right-sr.left+x.scroll.scrollLeft;
       const frame=x.grid.frame(localX,rightX);
